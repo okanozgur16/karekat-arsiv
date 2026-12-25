@@ -1,0 +1,14 @@
+{
+ "surum": "3.3",
+ "tarih": "2026-12-26",
+ "dosya": "KareKatKurulum-3.3.exe",
+ "boyut": 1585664,
+ "sha256": "3c8cfe6bdd4201fe6e51d4496fe2f2aafcf9441deff051b0f748b262ec148a42",
+ "yenilikler": [
+  "Yükleyici DLL artık otomatik seçiliyor. Oyunu bir kez açıp kapatınca hangi adın tuttuğu öğreniliyor.",
+  "Modun hiç çalışamayacağı oyunlar kurmadan önce anlaşılıyor, boşuna denemiyorsun.",
+  "KareKat kendini uygulama içinden güncelliyor.",
+  "Oyunun EXE dosyası elle gösterilebiliyor.",
+  "Görünüm Windows 11'e göre yenilendi, açık ve koyu tema var."
+ ]
+}

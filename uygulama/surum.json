@@ -1,14 +1,13 @@
 {
- "surum": "3.3",
+ "surum": "3.4",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-3.3.exe",
- "boyut": 1585664,
- "sha256": "3c8cfe6bdd4201fe6e51d4496fe2f2aafcf9441deff051b0f748b262ec148a42",
+ "dosya": "KareKatKurulum-3.4.exe",
+ "boyut": 1599488,
+ "sha256": "e44bbeda88c0ebbbe3201d24e91289e50a26bcea0f41c48b9e7000a64337643e",
  "yenilikler": [
-  "Yükleyici DLL artık otomatik seçiliyor. Oyunu bir kez açıp kapatınca hangi adın tuttuğu öğreniliyor.",
-  "Modun hiç çalışamayacağı oyunlar kurmadan önce anlaşılıyor, boşuna denemiyorsun.",
-  "KareKat kendini uygulama içinden güncelliyor.",
-  "Oyunun EXE dosyası elle gösterilebiliyor.",
-  "Görünüm Windows 11'e göre yenilendi, açık ve koyu tema var."
+  "Kaydırma ve geçişler ekranının yenileme hızında çalışıyor (60 yerine örneğin 165 ya da 240 Hz).",
+  "Başlatıcıyla açılan oyunlarda (Bannerlord gibi) çalışan mod artık \"çalışmadı\" diye görünmüyor.",
+  "Sayfalar daha hızlı açılıyor, aynı dosyalar her seferinde yeniden okunmuyor.",
+  "Modun görüntüye bağlanamadığı oyunlar (Assassin's Creed Mirage gibi) baştan tanınıyor."
  ]
 }

@@ -106,6 +106,83 @@
    "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.0/karekat-0.4.0.zip",
    "boyut": 13959226,
    "sha256": "9111a0e1873b3da96265a16dbf4f98aeeaa786b918b06a76d83bf757c5c59e74"
+  },
+  {
+   "etiket": "0.3.5",
+   "kaynak_etiket": "0.3.5",
+   "tarih": "2026-09-19",
+   "parmak": "kaynak:0.3.5",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "修复自 0.3.0 起存在的一个缺陷：游戏重建帧生成特性（切菜单、改分辨率或画质设置、开关帧生成）之后，有概率用错已优化的推理内核，表现为生成帧花屏，也可能导致玩一段时间后随机崩溃 / 显卡驱动重置（issue #561 可能与此有关；`Optimized=0` 不受影响）。0.3.x 用户直接替换 `version.dll` 即可。\n\nFixes a defect present since 0.3.0: after the game re-creates the frame-generation feature (menu changes, a resolution or quality change, toggling frame generation), the wrong optimized inference kernel could be used, seen as corrupted generated frames, and possibly as a random crash / GPU driver reset after playing for a while (issue #561 may be related; `Optimized=0` is not affected). On 0.3.x, just replace `version.dll`.\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.3.5/depo-0.3.5.zip",
+   "tam_sha256": "375038c877570fffece6a8ed1854fcb5a6490839c8fe1f12e315be7a3fd5b64a"
+  },
+  {
+   "etiket": "0.3.4",
+   "kaynak_etiket": "0.3.4",
+   "tarih": "2026-09-18",
+   "parmak": "kaynak:0.3.4",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "修复 0.3.3 在 RTX 30 上的崩溃（启动或开启 DLSS 后显卡驱动重置，issue #535 / #538 / #540 / #542）：NVIDIA App 的 DLSS 覆盖或 NGX 在线更新生效时，DLSS 超分模型也收到了给 Streamline 的显卡架构改写，导致 GPU 挂起；现在 NVIDIA 自己的组件一律得到真实架构。0.3.3 用户直接替换 `version.dll` 即可。\n\nFixes the 0.3.3 crash on RTX 30 (GPU driver reset at startup or once DLSS is on, issues #535 / #538 / #540 / #542): with the NVIDIA App DLSS override or an NGX OTA model update active, the DLSS Super Resolution model also received the GPU-architecture rewrite meant for Streamline and hung the GPU; NVIDIA's own components now always get the real architecture. On 0.3.3, just replace `version.dll`.\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.3.4/depo-0.3.4.zip",
+   "tam_sha256": "e276ba8fb04e58e5d6cb83bfbf453deac34cda3e4eadb21670fb399f2b8cbe4a"
+  },
+  {
+   "etiket": "0.3.3",
+   "kaynak_etiket": "0.3.3",
+   "tarih": "2026-09-17",
+   "parmak": "kaynak:0.3.3",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "RTX 20 / 30：显卡架构改写提前到游戏启动并改报 RTX 50，Streamline 2.8 游戏（如《最终幻想 7 重生》）不再在启动时卸掉帧生成插件（#509 / #528）；`Optimized=1` 不再跳过重复的真实帧拷贝（0.3.2 闪烁报告 #532）。\nRTX 20 / 30: the GPU-architecture rewrite is armed at game start and reports RTX 50, so Streamline 2.8 games (e.g. Final Fantasy VII Rebirth) keep the frame-generation plugin (#509 / #528); `Optimized=1` no longer skips the repeated real-frame copy (0.3.2 flicker report #532).\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.3.3/depo-0.3.3.zip",
+   "tam_sha256": "bfa74a5ecd6faa55315321d96cce2c50b056687b34b7bb7ce8b11ee71d2efe94"
+  },
+  {
+   "etiket": "0.3.2",
+   "kaynak_etiket": "0.3.2",
+   "tarih": "2026-09-17",
+   "parmak": "kaynak:0.3.2",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "重写部分推理内核：画面与官方 DLSS-G 完全一致、不再有损、略快；`Optimized` 改为 0–3 等级（1 = 逐位一致，默认；2/3 有损更快）。\nRewritten inference kernels: image identical to the official DLSS-G, no longer lossy, slightly faster; `Optimized` is now a 0–3 level (1 = bit-identical, default; 2/3 lossy and faster).\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.3.2/depo-0.3.2.zip",
+   "tam_sha256": "5b32582a37949116cbe75787bde5e16d52c68a6b572569909e6931265bae7b37"
+  },
+  {
+   "etiket": "0.3.1",
+   "kaynak_etiket": "0.3.1",
+   "tarih": "2026-09-15",
+   "parmak": "kaynak:0.3.1",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "修复 RTX 20 系（Turing）开不了帧生成的问题；20 系现在和 30 系一样直接用出厂 INI，同样支持 6X（310.9 版，`MaxGeneratedFrames=5`，需游戏自带插件支持）。出厂 `MaxGeneratedFrames` 改为 `3`（4X），要 6X 改成 `5`。\n\nFixed frame generation not enabling on RTX 20-series (Turing); RTX 20 now works with the factory INI like RTX 30, including 6X (310.9 build, `MaxGeneratedFrames=5`, game plugin permitting). Factory `MaxGeneratedFrames` is now `3` (4X); set `5` for 6X.",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.3.1/depo-0.3.1.zip",
+   "tam_sha256": "99eab0f3228d81286c3dbffa70b6487de93d17f468dbd6b692347ad1dba87952"
+  },
+  {
+   "etiket": "0.3.0",
+   "kaynak_etiket": "0.3.0",
+   "tarih": "2026-09-14",
+   "parmak": "kaynak:0.3.0",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "**Full Changelog**: https://github.com/sdli1995/dlssg_for_sm86/compare/0.1.0...0.3.0",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.3.0/depo-0.3.0.zip",
+   "tam_sha256": "2842ae36697ed285cf7fb1251245ba217001b7a3a9bfc99e49cab4e86c66135d"
+  },
+  {
+   "etiket": "0.1.0",
+   "kaynak_etiket": "0.1.0",
+   "tarih": "2026-09-14",
+   "parmak": "kaynak:0.1.0",
+   "turkce": [],
+   "uyari": null,
+   "notlar": "**Full Changelog**: https://github.com/sdli1995/dlssg_for_sm86/commits/0.1.0",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.1.0/depo-0.1.0.zip",
+   "tam_sha256": "249dc5c9fd1419d32997b4483a1e58373a01d24ec80825e4258da20787f922f8"
   }
  ]
 }

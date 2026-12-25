@@ -1,0 +1,33 @@
+name: Yapımcının sürümlerini arşivle
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"      # günde 4 kez
+  workflow_dispatch:            # Actions sayfasındaki "Run workflow" düğmesi
+  push:
+    branches: [main]
+    paths: ["arsivle.py", ".github/workflows/arsivle.yml"]
+
+permissions:
+  contents: write               # yalnızca bu depoya sürüm ve liste yazmak için
+  issues: write                 # tanınmayan bir değişiklik olursa sana haber vermek için
+
+concurrency:
+  group: arsivle
+
+jobs:
+  arsivle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 arsivle.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Listeyi kaydet
+        if: always()
+        run: |
+          git config user.name "karekat-arsiv"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add surumler.json durum.json
+          git diff --cached --quiet || (git commit -m "Sürüm listesi güncellendi" && git push)

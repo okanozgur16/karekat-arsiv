@@ -190,6 +190,11 @@ def main():
             print(f"::warning::{etiket} arşivlenemedi: {e}")
         yaz("surumler.json", {**liste, "surumler": sirala(bilinen)})
 
+    # turkce.json'a sonradan yazılan Türkçe notlar da listeye girsin.
+    for s in bilinen.values():
+        t = turkce.get(s["etiket"]) or turkce.get(s.get("kaynak_etiket"))
+        if t:
+            s["turkce"], s["uyari"] = t.get("maddeler", []), t.get("uyari")
     yaz("surumler.json", {**liste, "surumler": sirala(bilinen)})
     # GitHub 60 gün hareketsiz depoda zamanlanmış işleri durdurur; ayda bir tarih yazmak bunu önler.
     durum["son_hareket"] = simdi.strftime("%Y-%m")

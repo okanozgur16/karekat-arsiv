@@ -1,0 +1,48 @@
+{
+ "0.4.3-bugfix2": {
+  "uyari": null,
+  "maddeler": [
+   "Önceki sürümdeki paketleme hatası giderildi. Mod bazı Windows 10 bilgisayarlarda ve OptiScaler ile birlikte hiç yüklenmiyordu.",
+   "0.4.3-bugfix'teki bütün düzeltmeleri de içerir."
+  ]
+ },
+ "0.4.3-bugfix": {
+  "uyari": "Yapımcı bu sürümde yükleme hatası buldu ve bugfix2'ye geçilmesini istiyor.",
+  "maddeler": [
+   "Performans modundaki çökme ve bellek hataları giderildi.",
+   "21:9 ekranlarda XeSS kare üretimindeki titreme giderildi.",
+   "Birden çok ekran kartı olan bilgisayarlarda ve yeni oyun eklentilerinde uyumluluk arttı.",
+   "Önbellek oyun klasörüne taşındı, kaldırınca geride dosya kalmıyor."
+  ]
+ },
+ "0.4.3": {
+  "uyari": null,
+  "maddeler": [
+   "Oyun içinde kare üretimini ve süresini gösteren sayaç eklendi.",
+   "RTX 20 ve 30 için DLSS görüntü büyütmeyi hızlandıran modlar eklendi.",
+   "Paket küçüldü."
+  ]
+ },
+ "0.4.2": {
+  "uyari": null,
+  "maddeler": [
+   "Bazı oyunlarda 3x ve 4x'i engelleyen hata giderildi.",
+   "4K'da kare üretimi biraz hızlandı.",
+   "RTX 50'de XeSS kare üretimi hızlandı."
+  ]
+ },
+ "0.4.1": {
+  "uyari": null,
+  "maddeler": [
+   "XeSS kare üretimine 3x ve 4x geldi.",
+   "580'den eski NVIDIA sürücüleri artık desteklenmiyor."
+  ]
+ },
+ "0.4.0": {
+  "uyari": null,
+  "maddeler": [
+   "Daha hızlı çalışan hafif model eklendi.",
+   "Dosya düzeni yenilendi, mod kendi klasörüne taşındı."
+  ]
+ }
+}

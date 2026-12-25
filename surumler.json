@@ -1,0 +1,111 @@
+{
+ "yapimci": "acik",
+ "surumler": [
+  {
+   "etiket": "0.4.3-bugfix2",
+   "kaynak_etiket": "0.4.3-bugfix2",
+   "tarih": "2026-12-06",
+   "parmak": "sha256:032735c063d372d52961ca4583d449fa2f800be74d5d6373da3ee9b574bc0860",
+   "turkce": [
+    "Önceki sürümdeki paketleme hatası giderildi. Mod bazı Windows 10 bilgisayarlarda ve OptiScaler ile birlikte hiç yüklenmiyordu.",
+    "0.4.3-bugfix'teki bütün düzeltmeleri de içerir."
+   ],
+   "uyari": null,
+   "notlar": "## v0.4.3-bugfix2（紧急修复版本 / Critical Hotfix）\r\n\r\n> **⚠️ 强烈建议所有已下载 `0.4.3-bugfix` 的用户立即更新至 `0.4.3-bugfix2`！**\r\n> All users who installed `0.4.3-bugfix` should update to `0.4.3-bugfix2` immediately.\r\n\r\n### 修复内容 / What's Fixed\r\n- **修复 `0.4.3-bugfix` 的链接回归问题（#742 / #743 / #744）**：`0.4.3-bugfix` 打包时代理 DLL 的同名导入库（`d3d12.lib` / `dxgi.lib`）遮蔽了系统 SDK 库，导致 `sm86_backend.dll` 误按**序号（Ordinal）**而非按函数名导入 `D3D12CreateVersionedRootSignatureDeserializer` 与 `CreateDXGIFactory1`：\r\n  - 修复 Windows 10（`19045`）等系统开启 `[FrameGeneration] Engine=XeSS` 时报错 `setup: root signature deserializer failed: 0x80004002` → `0xbad00001` 的问题（#742 / #743 / #744）。\r\n  - 修复搭配 OptiScaler（接管 `dxgi.dll`）以 `.asi` 部署时加载 `sm86_backend.dll` 失败（`load_error: 182` / `ERROR_INVALID_ORDINAL`，`No DLSSG Support`）的问题（#742）。\r\n- **构建防复发门禁**：隔离 CMake 代理导入库输出路径并加上前缀，同时在 `payload_check` 测试中强制检查所有发布 DLL 零序号导入（64/64 CTest 全数通过）。\r\n- **包含 `0.4.3-bugfix` 的全部修复**：DLSS-G & XeSS-FG `Performance` 稳定性修复、OptiScaler XeSS 黑屏（#734）、21:9 超宽屏 XeSS-FG 黑边（#699）、多卡 `0xBAD00002` 与 Streamline 2 `kernelbase` 挂钩（#674 / #727）、CET `.asi` 子目录回退（#732 / #740）及 UE5/621.x 驱动与常见配置 FAQ。\r\n\r\n---\r\n\r\n### 安装与校验 / Install & Verification\r\n- **压缩包 / Archive**: `dlssg-release-0.4.3-bugfix2-x64.zip` (145,644,848 bytes)\r\n- **SHA-256**: `032735c063d372d52961ca4583d449fa2f800be74d5d6373da3ee9b574bc0860`\r\n- **升级方法**：完全退出游戏后，直接覆盖 `version.dll`（或对应备用代理）、`dlssg_sm86.ini` 与整个 `dlssg_sm86\\` 目录即可。\r\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.3-bugfix2/dlssg-release-0.4.3-bugfix2-x64.zip",
+   "tam_sha256": "032735c063d372d52961ca4583d449fa2f800be74d5d6373da3ee9b574bc0860",
+   "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.3-bugfix2/karekat-0.4.3-bugfix2.zip",
+   "boyut": 30544781,
+   "sha256": "b303ac24a1f9ba10249f93bb33d9fcf9d22d19f70adcfd3d7dca3c409a10493f"
+  },
+  {
+   "etiket": "0.4.3-bugfix",
+   "kaynak_etiket": "0.4.3-bugfix",
+   "tarih": "2026-12-06",
+   "parmak": "sha256:e36771be0c5e49b63cd54532d6adcc99b285c1f8ab30cdcc8c2265f7e357aa44",
+   "turkce": [
+    "Performans modundaki çökme ve bellek hataları giderildi.",
+    "21:9 ekranlarda XeSS kare üretimindeki titreme giderildi.",
+    "Birden çok ekran kartı olan bilgisayarlarda ve yeni oyun eklentilerinde uyumluluk arttı.",
+    "Önbellek oyun klasörüne taşındı, kaldırınca geride dosya kalmıyor."
+   ],
+   "uyari": "Yapımcı bu sürümde yükleme hatası buldu ve bugfix2'ye geçilmesini istiyor.",
+   "notlar": "### 0.4.3-bugfix 更新说明\n\n本版本为 `0.4.3` 的稳定性修复与常见问题补充版本（全部 **11 个自研 DLL** 均已附带 SHA-256 Authenticode 代码签名与 DigiCert RFC3161 时间戳；3 份随包 NVIDIA 原厂运行库保持原样未动）：\n\n- **DLSS-G & XeSS-FG `Mode=Performance` 崩溃与显存隐患修复**：修复帧生成性能档下的资源复用 / 别名屏障、Staging 上传缓冲生命周期及句柄竞态问题（已通过 40/40 真机 D3D12 Debug Layer 端到端零报错验证）。\n- **OptiScaler 兼容修复（#734）**：修复 0.4.3 在 `[FrameGeneration] Engine=XeSS` 搭配 OptiScaler 时，合成句柄 ID 超过 OptiScaler 内部阈值（`1,000,000`）导致 `EvaluateFeature` 被截断、游戏 3D 画面黑屏的问题。\n- **21:9 超宽屏黑边修复（#699）**：修复 21:9 比例游戏启用 XeSS-FG 时的黑边闪烁与画面偏移问题（处理 `OutputInterpolatedSubrect` 偏移与边框拷贝）。\n- **多卡同架构与 Streamline 2 兼容加固（#674 / #727）**：修复双同架构 NVIDIA 显卡环境下部分适配器 `GetFeatureRequirements` 未桥接导致的 `0xBAD00002`；代理与后端延迟监听统一直接挂载 `kernelbase!LoadLibrary{W,ExW,A,ExA}`。\n- **子目录 `.asi` 部署兼容与超分/光线重建巩固（#688 / #732 / #740）**：当代理作为子目录 `.asi`（如 CET `bin\\x64\\plugins\\`）加载且同目录缺少随包资产时，自动回退查找游戏 EXE 同目录的 `dlssg_sm86\\` 与 `dlssg_sm86.ini`；超分 / 光线重建运行库已固定拦截后直接复用同一模块句柄。\n- **PTX JIT 缓存迁入游戏目录**：PTX 编译缓存由 `%LOCALAPPDATA%\\DlssgSm86` 迁至游戏内 `dlssg_sm86\\jit\\`，避免跨版本冲突。\n- **新增 FAQ（Q13–Q17）**：补充说明 **UE5 游戏在新版 NVIDIA 621.x 驱动下与 Streamline 的随机闪烁 / 绿点 / 帧节奏异常排查**（用 `ToggleOfficialKey` 对比官方 FP16 并通过 DDU 回退稳定驱动）、Capcom RE 引擎启动崩溃需装 REFramework、CET `.asi` 部署、FG `Mode` 与 RR 预设行为等常见问题。\n\n`dlssg-release-0.4.3-bugfix-x64.zip` SHA-256: `E36771BE0C5E49B63CD54532D6ADCC99B285C1F8AB30CDCC8C2265F7E357AA44`\n\n---\n\n### 0.4.3-bugfix Release Notes\n\nA targeted bugfix & FAQ update for `0.4.3` (all **11 project DLLs** are SHA-256 Authenticode signed with DigiCert RFC3161 timestamps; the 3 bundled NVIDIA runtimes remain untouched):\n\n- **DLSS-G & XeSS-FG `Mode=Performance` Stability Fixes**: Fixed D3D12 resource aliasing barriers, staging upload buffer lifetimes, and feature-recreation races in Performance mode (verified 40/40 with zero D3D12 Debug Layer errors).\n- **OptiScaler Compatibility Fix (#734)**: Fixed 0.4.3 `Engine=XeSS` black screen (`evaluates=0`) when paired with OptiScaler by bounding synthetic NGX handle IDs strictly below OptiScaler's `1,000,000` internal threshold.\n- **21:9 Ultrawide Letterbox Fix (#699)**: Fixed XeSS-FG flickering and subrect offsets when games render with 21:9 letterbox borders (`OutputInterpolatedSubrect` & border copy).\n- **Multi-GPU & Streamline 2 Hardening (#674 / #727)**: Fixed `GetFeatureRequirements` bridging across dual/multi same-SM GPUs (`0xBAD00002`), and detoured `kernelbase!LoadLibrary{W,ExW,A,ExA}` directly in both the proxy and `fg_gate`'s deferred `_nvngx.dll` watcher.\n- **Subdirectory `.asi` Fallback & Snippet Pinning (#688 / #732 / #740)**: Automatically falls back to the game EXE folder when a subdirectory proxy (such as CET `bin\\x64\\plugins\\*.asi`) lacks local `dlssg_sm86\\` or `dlssg_sm86.ini`; reuses already-pinned SR/RR snippet handles directly.\n- **Per-Game PTX JIT Cache**: Moved the PTX JIT cubin cache from `%LOCALAPPDATA%\\DlssgSm86` into the game's `dlssg_sm86\\jit\\` folder.\n- **Expanded FAQ (Q13–Q17)**: Added guidance for **UE5 games exhibiting random flickering / white flashes / green dots / pacing issues on newer NVIDIA 621.x drivers with Streamline** (check with `ToggleOfficialKey` against Official FP16 and clean-install a stable driver via DDU), Capcom RE Engine + REFramework, CET `.asi` plugin placement, FG `Mode`, and RR/Preset interactions.\n\n`dlssg-release-0.4.3-bugfix-x64.zip` SHA-256: `E36771BE0C5E49B63CD54532D6ADCC99B285C1F8AB30CDCC8C2265F7E357AA44`\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.3-bugfix/dlssg-release-0.4.3-bugfix-x64.zip",
+   "tam_sha256": "e36771be0c5e49b63cd54532d6adcc99b285c1f8ab30cdcc8c2265f7e357aa44",
+   "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.3-bugfix/karekat-0.4.3-bugfix.zip",
+   "boyut": 30544725,
+   "sha256": "420f87ac079c13d44f47d502902a6c8b48acdec328863404cac37ecfa8696bf3"
+  },
+  {
+   "etiket": "0.4.3",
+   "kaynak_etiket": "0.4.3",
+   "tarih": "2026-12-03",
+   "parmak": "sha256:abc7ea3813d95558d6d46f5618145d35e413d897f61409e507e5ea951c009560",
+   "turkce": [
+    "Oyun içinde kare üretimini ve süresini gösteren sayaç eklendi.",
+    "RTX 20 ve 30 için DLSS görüntü büyütmeyi hızlandıran modlar eklendi.",
+    "Paket küçüldü."
+   ],
+   "uyari": null,
+   "notlar": "### 0.4.3 更新说明\n\n- **DLSS 光线重建（RR）精确档 / 性能档与实机帧率预估**：新增 `[RayReconstruction] Mode=Performance`（性能档）与 `Mode=Mixed`（精确档，RTX 30 / 20 且驱动 ≥ R580 生效）。性能档相对官方 FP16 单次降噪提速 **1.41×–1.42×**（4K 单帧净省约 **4.9 ms**），重点消除人物皮肤/金属高光偶发闪点、块状噪点与远景毛玻璃模糊；在《赛博朋克 2077》与《影之刃零》4K 性能 + 光追下开启光线重建，**可提升约 7 原始帧（接近 +15%）**，叠加帧生成后流畅度提升更明显。\n- **DLSS 超分辨率（SR）精确档 / 性能档与智能按档位调度**：新增 `Mode=Auto-PERF`（性能档）与 `Mode=Auto-INT8`（精确档），默认与 DLSS 4.5 一致——DLAA / 质量 / 平衡自动保持游戏原生，仅在性能（预设 M，单次 AI Pass **1.57×–1.60×**）与超级性能（预设 L，单次 **1.64×–1.77×**）档启用加速；因为超分本身占整帧比重较小，**M 与 L 在默认调度下整机实机帧率提升约 10% 左右**（例如《影之刃零》测试场景从 **50 帧涨到约 55 帧**）。也可用 `M-PERF` / `L-PERF` / `M-INT8` / `L-INT8` 全局固定预设。\n- **画质与快速退回说明**：本次各性能档的额外提速来自多游戏蒸馏训练与模型稀疏/精简，少数未被训练集覆盖的场景、材质或极限光照下可能出现轻微画面小 bug；游戏内可随时按 `ToggleOfficialKey`（如 `F9`）与官方 FP16 对比，如有需要只需将对应配置改回精确档 / 质量档（`[RayReconstruction] Mode=Mixed`、`[SuperResolution] Mode=Auto-INT8` 或 `[DLSSG]`/`[XeSSFG]` `Mode=Quality`）。\n- **统一两行式 Debug HUD 与免重启热切官方 FP16**：延迟毫秒统计与帧节奏标记统一合并为 `[Debug] DebugHud=1`（默认缩放倍率放大 1.5 倍至 `MarkerScale=3`）。第 1 行专显 SR / RR 当前模式与平滑耗时，第 2 行固定宽度展示 `DL/XE  N.NMS` 与 `[RL] [G1] [G2] [G3]` 帧节奏条；配合 `[Debug] ToggleOfficialKey=F9` 可在帧边界零重启实时切换官方 FP16 与加速档。\n- **体积直降 ~90% 与完整签名**：光线重建散文件收口为单个 `rr_kernels.dll`，`sr_kernels.dll` 与 `rr_kernels.dll` 启用内置 zlib 压缩，自研内核包由 `295.3 MB` 降至 `30.8 MB`（完整 zip 约 `138.88 MB`）；随包全部 11 个自研 DLL 均附带 SHA-256 代码签名与 RFC3161 时间戳（三份随包 NVIDIA 原厂运行库保持原样未动）。\n- **升级提示**：从 `0.4.0`–`0.4.2` 升级文件结构不变，退出游戏后直接用新包根目录的 `version.dll`（或对应备用代理）、`dlssg_sm86.ini` 与整个 `dlssg_sm86\\` 覆盖即可；从 `0.3.x` 升级请先删除全部旧代理 DLL、旧 INI 与 `dlssg_sm86\\` 文件夹。\n\n`dlssg-release-0.4.3-x64.zip` SHA-256: `ABC7EA3813D95558D6D46F5618145D35E413D897F61409E507E5EA951C009560`\n\n---\n\n### 0.4.3 Release Notes\n\n- **DLSS Ray Reconstruction (RR) Precision & Performance Tiers**: Added `[RayReconstruction] Mode=Performance` and `Mixed` (RTX 30 / 20, driver ≥ R580). Performance runs **1.41×–1.42×** faster per AI pass than Official FP16 (~**4.9 ms** saved per 4K frame) while eliminating skin/specular fireflies, block mottling, and distant frosted-glass blur. In *Cyberpunk 2077* and *Phantom Blade Zero* at 4K Performance + Ray Tracing with RR enabled, native frame rate typically rises by **~7 FPS (nearly +15%)**.\n- **DLSS Super Resolution (SR) Precision & Performance Tiers**: Added `Mode=Auto-PERF` and `Auto-INT8`, keeping DLAA / Quality / Balanced Native while accelerating Performance (Preset M, **1.57×–1.60×** pass speedup) and Ultra Performance (Preset L, **1.64×–1.77×** pass speedup). Because SR itself is a modest share of total frame time, overall in-game FPS gain under default M/L scheduling is a modest **~10%** (e.g. **50 → ~55 FPS** in the *Phantom Blade Zero* test scene). Global locks (`M-PERF` / `L-PERF` / `M-INT8` / `L-INT8`) remain available.\n- **Visual Quality & Easy Fallback**: Because Performance tiers gain extra speed through multi-game distillation training and network sparsification/pruning, minor visual glitches may appear in rare uncovered scenes or lighting edge cases. Use `ToggleOfficialKey` (e.g. `F9`) to compare against Official FP16 live in-game, and switch any affected pass back to the Precision / Quality tier (`[RayReconstruction] Mode=Mixed`, `[SuperResolution] Mode=Auto-INT8`, or `[DLSSG]`/`[XeSSFG]` `Mode=Quality`) whenever needed.\n- **Unified Two-Row Debug HUD & Live Official FP16 Hot-Switch**: GPU latency timing and cadence markers are now unified under `[Debug] DebugHud=1` (default scale enlarged 1.5× to `MarkerScale=3`). Row 0 displays SR / RR mode & GPU ms while Row 1 shows fixed-width `DL/XE  N.NMS` + `[RL] [G1] [G2] [G3]` cadence pills; pair with `[Debug] ToggleOfficialKey=F9` for zero-restart frame-boundary A/B comparison against Official FP16.\n- **~90% Smaller Kernel Packs & Signed Binaries**: Consolidated loose RR files into single-file `rr_kernels.dll` with built-in zlib compression for both `sr_kernels.dll` and `rr_kernels.dll` (`295.3 MB -> 30.8 MB`; full zip ~`138.88 MB`). All 11 project DLLs are SHA-256 Authenticode signed with RFC3161 timestamps while the 3 bundled NVIDIA DLLs remain untouched.\n- **Upgrading**: From `0.4.0`–`0.4.2`, overwrite `version.dll` (or your active alternative proxy), `dlssg_sm86.ini`, and `dlssg_sm86\\`; from `0.3.x`, remove all old proxy DLLs, old INI, and `dlssg_sm86\\` before copying the new package.\n\n`dlssg-release-0.4.3-x64.zip` SHA-256: `ABC7EA3813D95558D6D46F5618145D35E413D897F61409E507E5EA951C009560`\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.3/dlssg-release-0.4.3-x64.zip",
+   "tam_sha256": "abc7ea3813d95558d6d46f5618145d35e413d897f61409e507e5ea951c009560",
+   "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.3/karekat-0.4.3.zip",
+   "boyut": 30525154,
+   "sha256": "dbcb37b1b329321cce6b02d3aca885f203be8a90cbedfbaf9a9bde900477c87b"
+  },
+  {
+   "etiket": "0.4.2",
+   "kaynak_etiket": "0.4.2",
+   "tarih": "2026-11-14",
+   "parmak": "sha256:492bbd0c8429af27cf74dabcd51f733c56993d0e2ccf176c503c19ef090b2133",
+   "turkce": [
+    "Bazı oyunlarda 3x ve 4x'i engelleyen hata giderildi.",
+    "4K'da kare üretimi biraz hızlandı.",
+    "RTX 50'de XeSS kare üretimi hızlandı."
+   ],
+   "uyari": null,
+   "notlar": "XeSS-FG 在 RTX 50（Blackwell）上的性能修复（为 26 个内核单独编 `.bw` 镜像，赛博朋克 2077 3440×1440 的 RTX 5070 上 4X 每真实帧 6.54 → 4.68 ms、2X 2.43 → 1.69 ms）、抖动运动矢量支持（`DLSSG.MvecJittered=1`，3X / 4X 不再以 `unsupported_input` 结束）、4K 优化（自研 MV splat CUDA 内核 + 散射缓冲前缀清理，每真实帧再快 3.0–5.6 %、输出逐位不变）、新增单文件 INI 配置器 `dlssg_sm86ini_Configurator.html`、`[XeSSFG] UseHudless=Auto` 改为与 `0` 相同（整幅画面含 UI 一起插值）。**从 0.4.1 升级：文件结构没变，直接用新包覆盖 `version.dll`、`dlssg_sm86.ini` 和整个 `dlssg_sm86\\` 目录即可。** 附件是完整包（含超分文件），说明见 README。\r\n\r\nXeSS-FG performance fix on RTX 50 (Blackwell) (dedicated `.bw` images for 26 kernels; Cyberpunk 2077 at 3440×1440 on RTX 5070: 4X 6.54 → 4.68 ms per real frame, 2X 2.43 → 1.69 ms), jittered motion vector support (`DLSSG.MvecJittered=1`; 3X / 4X no longer terminate with `unsupported_input`), 4K optimization (own MV splat CUDA kernel + scatter-buffer prefix clearing; another 3.0–5.6 % faster per real frame with bit-identical output), a new single-file INI configurator `dlssg_sm86ini_Configurator.html`, and `[XeSSFG] UseHudless=Auto` now behaving like `0` (whole image including UI interpolated). **Upgrading from 0.4.1: the layout is unchanged - copy the new `version.dll`, `dlssg_sm86.ini` and the whole `dlssg_sm86\\` directory over the old ones.** The attachment is the complete package (with the super-resolution files); see the README.",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.2/dlssg-release-0.4.2-x64.zip",
+   "tam_sha256": "492bbd0c8429af27cf74dabcd51f733c56993d0e2ccf176c503c19ef090b2133",
+   "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.2/karekat-0.4.2.zip",
+   "boyut": 23153743,
+   "sha256": "0387c4838ab65024b6c07f0ef5a6f8c0a9b315ebe730c718df7a3a5b3b8fc0ba"
+  },
+  {
+   "etiket": "0.4.1",
+   "kaynak_etiket": "0.4.1",
+   "tarih": "2026-10-27",
+   "parmak": "sha256:7230131637617ede9dc45c552244ddb814ae70098406e102fc254d52bcdb6e14",
+   "turkce": [
+    "XeSS kare üretimine 3x ve 4x geldi.",
+    "580'den eski NVIDIA sürücüleri artık desteklenmiyor."
+   ],
+   "uyari": null,
+   "notlar": "XeSS-FG 多帧生成（帧生成模型改成采用了MFG-Unlocker 1.6.0 指出的原生mfg模型移植，即 Intel model 15，2X / 3X / 4X）、张量核 CUDA 后端、RTX 50 上的 XeSS-FG 修复、驱动下限改为硬性 R580、超分 INT8 首帧卡顿修复。**从 0.4.0 升级：文件结构没变，直接用新包覆盖 `version.dll`、`dlssg_sm86.ini` 和整个 `dlssg_sm86\\` 目录即可；`[XeSSFG] Model` 键已删除。** 附件是完整包（含超分文件），说明见 README。\r\n\r\nXeSS-FG multi-frame generation (the frame-generation model now uses the native MFG model port indicated by MFG-Unlocker 1.6.0, namely Intel model 15, 2X / 3X / 4X), a tensor-core CUDA backend, XeSS-FG fixed on RTX 50, the R580 driver floor made hard, and the super-resolution INT8 first-frame hitch fixed. **Upgrading from 0.4.0: the layout is unchanged - copy the new `version.dll`, `dlssg_sm86.ini` and the whole `dlssg_sm86\\` directory over the old ones; the `[XeSSFG] Model` key is gone.** The attachment is the complete package (with the super-resolution files); see the README.",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.1/dlssg-release-0.4.1-x64.zip",
+   "tam_sha256": "7230131637617ede9dc45c552244ddb814ae70098406e102fc254d52bcdb6e14",
+   "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.1/karekat-0.4.1.zip",
+   "boyut": 22226510,
+   "sha256": "4c3e50029c56d8a7e87b0849fd4acc201329701398c4aa6804ce264f28a3f120"
+  },
+  {
+   "etiket": "0.4.0",
+   "kaynak_etiket": "0.4.0",
+   "tarih": "2026-10-14",
+   "parmak": "sha256:5865360c3295038f0ff979d303bb7eb9437eec09fbc08686967d3b5d41d9c019",
+   "turkce": [
+    "Daha hızlı çalışan hafif model eklendi.",
+    "Dosya düzeni yenilendi, mod kendi klasörüne taşındı."
+   ],
+   "uyari": null,
+   "notlar": "超分 INT8（RTX 30 / 20）、DLSS-G 预设 C（FG Lite）与可选的 XeSS-FG 引擎；随包运行库换成 310.9.16。**从 0.3.x 升级：文件结构变了，先删掉旧的代理 DLL 与 INI，再复制新版的 `version.dll`、`dlssg_sm86.ini` 和整个 `dlssg_sm86\\` 目录。** 附件是完整包（含超分文件），说明见 README。\n\nSuper-resolution INT8 (RTX 30 / 20), DLSS-G preset C (FG Lite) and an optional XeSS-FG engine; the bundled runtime is now 310.9.16. **Upgrading from 0.3.x: the file layout changed; delete the old proxy DLLs and INI first, then copy the new `version.dll`, `dlssg_sm86.ini` and the whole `dlssg_sm86\\` directory.** The attachment is the complete package (with the super-resolution files); see the README.\n",
+   "tam_zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.0/dlssg-release-0.4.0-x64.zip",
+   "tam_sha256": "5865360c3295038f0ff979d303bb7eb9437eec09fbc08686967d3b5d41d9c019",
+   "zip": "https://github.com/okanozgur16/karekat-arsiv/releases/download/0.4.0/karekat-0.4.0.zip",
+   "boyut": 13959226,
+   "sha256": "9111a0e1873b3da96265a16dbf4f98aeeaa786b918b06a76d83bf757c5c59e74"
+  }
+ ]
+}

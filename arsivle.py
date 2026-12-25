@@ -183,7 +183,7 @@ def main():
                     y = yukle(s, kucuk, f"karekat-{etiket.replace('+', '-')}.zip")
                     kayit.update(zip=y["browser_download_url"], boyut=os.path.getsize(kucuk), sha256=ozet(kucuk))
                 elif tuple(int(x) for x in (re.findall(r"\d+", etiket) + ["0"] * 3)[:3]) >= (0, 4, 0):
-                    haber_ver(f"{etiket}: dosya düzeni tanınmadı", "Yapımcı dosya adlarını ya da klasörleri değiştirmiş görünüyor. Sürüm saklandı ama KareKat'ta listelenmiyor; KareKat'ın güncellenmesi gerekiyor.")
+                    haber_ver(f"{etiket}: dosya düzeni tanınmadı", "Yapımcı dosya adlarını ya da klasörleri değiştirmiş görünüyor. Sürüm saklandı. KareKat onu \"Dosya düzeni değişmiş\" diye gösterir ve kendiliğinden kurmaz; denemek isteyen kendisi seçer.")
                 bilinen[etiket] = kayit
         except Exception as e:                  # bir sürümdeki sorun ötekileri durdurmasın
             hata += 1

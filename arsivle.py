@@ -147,9 +147,14 @@ def main():
     hata = 0
     for r in sorted((x for x in gelen if not x.get("draft")), key=lambda x: x.get("published_at") or ""):
         zipler = [a for a in r.get("assets", []) if a["name"].lower().endswith(".zip")]
-        if not zipler:
-            continue
-        a = max(zipler, key=lambda x: x["size"])
+        if zipler:
+            a = max(zipler, key=lambda x: x["size"])
+        else:
+            # Yapımcı eski sürümleri hazır ZIP olmadan yayımlamış: o sürümün depo içeriği saklanır.
+            # Yeni bir sürümün ZIP'i birazdan eklenebilir, bu yüzden 2 gün beklenir.
+            if (r.get("published_at") or "9999") > (simdi - datetime.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ"):
+                continue
+            a = {"name": f"depo-{r['tag_name']}.zip", "digest": "kaynak:" + r["tag_name"], "browser_download_url": f"https://github.com/{durum['ad']}/archive/refs/tags/{r['tag_name']}.zip"}
         parmak = a.get("digest") or f"{a['id']}:{a['size']}:{a.get('updated_at')}"
         etiket = re.sub(r"[^\w.\-+]", "-", r["tag_name"])
         ayni = [s for s in bilinen.values() if s.get("kaynak_etiket") == r["tag_name"]]

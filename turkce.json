@@ -1,4 +1,19 @@
 {
+ "mfgu-1.8.1": {
+  "uyari": null,
+  "maddeler": [
+   "1.8.0'ın birçok hatası giderildi, menü daha çok oyunda açılıyor.",
+   "Kare üretimi olmayan Vulkan oyunlarında da çalışabiliyor.",
+   "RTX 30 ve 20, ReShade ile birlikte yeniden 2x'in üstüne çıkabiliyor."
+  ]
+ },
+ "mfgu-1.8.0": {
+  "uyari": null,
+  "maddeler": [
+   "DLSS'i olmayan DirectX 11 ve 12 oyunlarına da DLSS ve kare üretimi ekleyebiliyor.",
+   "Ayarlar ve kayıtlar oyunun yanında tek klasörde toplandı."
+  ]
+ },
  "0.4.3-bugfix2": {
   "uyari": null,
   "maddeler": [

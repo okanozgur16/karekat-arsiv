@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.4.1.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.4.1.exe)
+**İndir:** [KareKatKurulum-4.5.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.5.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,16 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.5
+
+* Her oyunda aynı sekmeler var: Genel, Kare üretimi, DLSS, DLSS 5, Gelişmiş
+* Genel sekmesinde o oyunda neyin olduğu, neyin denenebildiği yazıyor
+* Modun giremediği oyunda modsuz yol gösteriliyor: NVIDIA Smooth Motion
+* DLSS'i olmayan oyunda DLSS 5, kare üretimiyle birlikte denenebiliyor
+* Bir oyunda çalışan mod kaldırılınca sonucu unutulmuyor
+* Backspace menüsü açılmayan oyunda artık menüyü açman istenmiyor
+* Son oyundaki kare sayısı modun kendi ölçümünden geliyor
 
 ### 4.4.1
 

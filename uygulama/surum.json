@@ -1,14 +1,16 @@
 {
- "surum": "4.4.1",
+ "surum": "4.5",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.4.1.exe",
- "boyut": 1879552,
- "sha256": "58e000fed678fb99b887800d17cffc1bcb5feef35814c390c800083d410e0496",
+ "dosya": "KareKatKurulum-4.5.exe",
+ "boyut": 1894912,
+ "sha256": "d60eab5675eaa216a6b442f72e3815bf7c32209804fbdd5b4afd8172f0d69300",
  "yenilikler": [
-  "Listede Oyna'ya basınca oyunun sayfası boşuna açılmıyor",
-  "\"Sorun var mı?\" denetimi her zaman güncel sonucu gösteriyor",
-  "4.4: Yazılar kısaldı, oyun sayfası ve Ayarlar sekmelere ayrıldı",
-  "4.4: Sayfalar ve düğmeler daha hızlı tepki veriyor",
-  "4.3: Silinen ya da bozulan mod dosyası kendiliğinden geri konuyor"
+  "Her oyunda aynı sekmeler var: Genel, Kare üretimi, DLSS, DLSS 5, Gelişmiş",
+  "Genel sekmesinde o oyunda neyin olduğu, neyin denenebildiği yazıyor",
+  "Modun giremediği oyunda modsuz yol gösteriliyor: NVIDIA Smooth Motion",
+  "DLSS'i olmayan oyunda DLSS 5, kare üretimiyle birlikte denenebiliyor",
+  "Bir oyunda çalışan mod kaldırılınca sonucu unutulmuyor",
+  "Backspace menüsü açılmayan oyunda artık menüyü açman istenmiyor",
+  "Son oyundaki kare sayısı modun kendi ölçümünden geliyor"
  ]
 }

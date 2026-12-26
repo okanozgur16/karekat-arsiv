@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.6.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.6.exe)
+**İndir:** [KareKatKurulum-4.7.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.7.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,19 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.7
+
+* Kare üretimi ve DLSS 5 her oyunda aynı: ayrı ayrı kurulur, ayrı ayrı kaldırılır
+* DLSS'i olmayan oyuna da yalnızca DLSS 5 kurulabiliyor
+* OptiScaler artık NVIDIA'nın kendi kare üretimiyle çalışıyor: DLSS Normal, Hafif, B
+* OptiScaler, DLSS'i olmayan oyunlarda da kurulabiliyor ve oyun içinde kendi menüsü var
+* OptiScaler'da hep MFG-Unlocker çalışır, SM86 çalışmaz
+* OptiScaler seçince kareyi hangisinin üreteceğini seçiyorsun: NVIDIA, Intel ya da AMD, 6x'e kadar
+* "Can't init DLSSG Output, missing the streamline folder" hatası giderildi, eski kurulum kendisi düzelir
+* OptiScaler ile son oyundaki kare sayısı da görünüyor
+* Mod sürümleri sayfasına OptiScaler için İndir düğmesi eklendi
+* DLSS 5 kuruluyken SM86 seçilemiyor, yanlış mod kurulmuyor
 
 ### 4.6
 

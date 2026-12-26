@@ -2,10 +2,34 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-3.5.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-3.5.exe)
+**İndir:** [KareKatKurulum-3.6.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-3.6.exe)
 
-Kurduktan sonra bir daha buraya gelmen gerekmez. Yeni sürüm çıkınca KareKat haber verir, uygulamanın içinden güncellenir.
+Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
 Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sürücü. Çevrim içi ve hile korumalı oyunlara mod kurmaz.
 
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
+
+## Neler değişti
+
+### 3.6
+
+* Odyssey'de mod çalıştığı halde çalışmadı yazması düzeltildi
+* Menüsü açılmayan oyunlarda çarpan artık KareKat'tan seçiliyor
+* Smooth Motion çakışması tanınıyor, ne yapacağın yazıyor
+* Çalışma ihtimali olan her oyun Denenebilir'e alındı
+* Çalışmayan oyunun nedeni yazıyor, mod güncellenince yeniden denenebilir oluyor
+* KareKat açılışta kendini güncelliyor
+* DLSS 5 bölümü eklendi
+* Red Dead Redemption 2'yi DirectX 12'ye geçirme düğmesi eklendi
+
+### 3.5
+
+* Red Dead Redemption 2 ve Odyssey gibi oyunların yanlışlıkla elenmesi düzeltildi
+* Elenen oyunda nedeni yazıyor, "Yine de dene" düğmesi eklendi
+
+### 3.4
+
+* Kaydırma ve geçişler ekranın yenileme hızında çalışıyor
+* Çalışan modun "çalışmadı" görünmesi düzeltildi (Bannerlord)
+* Sayfaların geç açılması düzeltildi

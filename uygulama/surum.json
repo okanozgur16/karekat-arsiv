@@ -1,11 +1,17 @@
 {
- "surum": "3.5",
+ "surum": "3.6",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-3.5.exe",
- "boyut": 1602560,
- "sha256": "7096b8343a689ea2acc53fbb380e8729a62b4842e793bb02460e41d5e6c83cfe",
+ "dosya": "KareKatKurulum-3.6.exe",
+ "boyut": 1648640,
+ "sha256": "971744df9f59c7bdf69c267f078693d2d027bb5f08d799ef7e0bb376cbe11562",
  "yenilikler": [
-  "Red Dead Redemption 2 ve Assassin's Creed Odyssey gibi oyunlar artık yanlışlıkla \"çalışmaz\" diye elenmiyor.",
-  "Elenen oyunda gerçek neden yazıyor, istersen \"Yine de dene\"ye basabiliyorsun."
+  "Odyssey'de mod çalıştığı halde çalışmadı yazması düzeltildi",
+  "Menüsü açılmayan oyunlarda çarpan artık KareKat'tan seçiliyor",
+  "Smooth Motion çakışması tanınıyor, ne yapacağın yazıyor",
+  "Çalışma ihtimali olan her oyun Denenebilir'e alındı",
+  "Çalışmayan oyunun nedeni yazıyor, mod güncellenince yeniden denenebilir oluyor",
+  "KareKat açılışta kendini güncelliyor",
+  "DLSS 5 bölümü eklendi",
+  "Red Dead Redemption 2'yi DirectX 12'ye geçirme düğmesi eklendi"
  ]
 }

@@ -1,17 +1,18 @@
 {
- "surum": "4.2",
+ "surum": "4.3",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.2.exe",
- "boyut": 1850880,
- "sha256": "59a115e226e837244eb988d9e1f15dbf0a0c37036656c1a20170a009ee29f1bd",
+ "dosya": "KareKatKurulum-4.3.exe",
+ "boyut": 1894912,
+ "sha256": "dea0f89a95297df7f213ec1c0e81f86d46aa6a923fc39044f8b9e692edb64661",
  "yenilikler": [
-  "Görüntü modeline üçüncü seçenek geldi: NVIDIA'daki ayarları kullan",
-  "NVIDIA App'te seçtiğin kare üretimi, Super Resolution ve ışın yeniden yapılandırma modeli oyunun sayfasında yazıyor",
-  "A, B, C, J, K, L, M, D, E, F modellerinin ne olduğu ve farkları açıklandı",
-  "Kare üretimi olmayan ama DLSS'i olan oyunlara yalnızca DLSS 5 kurulabiliyor",
-  "Yalnızca DLSS 5 kurulu oyuna sonradan kare üretimi eklenebiliyor, tersi de oluyor",
-  "Çevrim içi ve hile korumalı oyunlarda DLSS 5 hiç önerilmiyor",
-  "Denenebilir oyunlarda tek kişilik mi, çevrim içi modu var mı yazıyor",
-  "Normal seçiliyken NVIDIA App'teki model çalışıyormuş gibi yazması düzeltildi"
+  "Modun dosyası silinir ya da bozulursa KareKat fark edip geri koyuyor, ayarların kalıyor",
+  "Mod bütünüyle silinmişse haber veriyor, tek düğmeyle eski ayarlarıyla geri geliyor",
+  "Oyna'ya basınca mod eksikse oyun açılmadan önce onarılıyor",
+  "Ayarlar'a \"Sorun var mı?\" denetimi eklendi: kartın, KareKat ve kurulu modlar tek tek bakılıyor",
+  "Virüs programı modu silince çalışan yükleyicinin boşuna değiştirilmesi düzeltildi",
+  "Ayar dosyası bozulursa ayarların artık yedekten geri geliyor",
+  "Güncelleme yarıda kalırsa KareKat artık silinmiyor, eski sürüm yerinde kalıyor",
+  "Başka diske taşınan oyun hem yeni hem silinmiş diye gösterilmiyor",
+  "Yarıda kalan kurulum kendiliğinden toparlanıyor"
  ]
 }

@@ -1,14 +1,14 @@
 {
- "surum": "4.4",
+ "surum": "4.4.1",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.4.exe",
+ "dosya": "KareKatKurulum-4.4.1.exe",
  "boyut": 1879552,
- "sha256": "4a5f47f3ee353258e38a79d18d77c74ca0643f7d0aa1b8723c6df54c8047b80e",
+ "sha256": "58e000fed678fb99b887800d17cffc1bcb5feef35814c390c800083d410e0496",
  "yenilikler": [
-  "Yazılar kısaldı, ayrıntılar başlığın yanındaki simgeye basınca açılıyor",
-  "Oyun sayfası ve Ayarlar sekmelere ayrıldı",
-  "Sayfalar ve düğmeler daha hızlı tepki veriyor, animasyonlar duruyor",
-  "RTX 20 ve 30'da önerilen kare üretimi modeli işaretlendi",
-  "Kurulumu yarıda bırakınca düğmelerin kapalı kalması düzeltildi"
+  "Listede Oyna'ya basınca oyunun sayfası boşuna açılmıyor",
+  "\"Sorun var mı?\" denetimi her zaman güncel sonucu gösteriyor",
+  "4.4: Yazılar kısaldı, oyun sayfası ve Ayarlar sekmelere ayrıldı",
+  "4.4: Sayfalar ve düğmeler daha hızlı tepki veriyor",
+  "4.3: Silinen ya da bozulan mod dosyası kendiliğinden geri konuyor"
  ]
 }

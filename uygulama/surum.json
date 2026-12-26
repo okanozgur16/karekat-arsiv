@@ -1,17 +1,14 @@
 {
- "surum": "4.3.1",
+ "surum": "4.4",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.3.1.exe",
- "boyut": 1896960,
- "sha256": "db8d8f32cf9059aca659568984c30396c8dde6ebcc04644bb1891ae6d1fb3d4a",
+ "dosya": "KareKatKurulum-4.4.exe",
+ "boyut": 1879552,
+ "sha256": "4a5f47f3ee353258e38a79d18d77c74ca0643f7d0aa1b8723c6df54c8047b80e",
  "yenilikler": [
-  "KareKat kaldırılırken yenilenen DLSS dosyaları da oyunların kendi haline dönüyor",
-  "Oyun kapanırken ayar kaydının ender de olsa hata vermesi düzeltildi",
-  "Saklanan DLSS 5 dosyasının bilgisi bozulursa dosyayı yeniden göstermen gerekmiyor",
-  "4.3: Modun dosyası silinir ya da bozulursa KareKat geri koyuyor, ayarların kalıyor",
-  "4.3: Mod bütünüyle silinmişse haber veriyor, tek düğmeyle geri geliyor",
-  "4.3: Ayarlar'a \"Sorun var mı?\" denetimi eklendi",
-  "4.3: Virüs programı modu silince çalışan ayarın boşuna değiştirilmesi düzeltildi",
-  "4.3: Ayar dosyası bozulursa ayarların yedekten geri geliyor"
+  "Yazılar kısaldı, ayrıntılar başlığın yanındaki simgeye basınca açılıyor",
+  "Oyun sayfası ve Ayarlar sekmelere ayrıldı",
+  "Sayfalar ve düğmeler daha hızlı tepki veriyor, animasyonlar duruyor",
+  "RTX 20 ve 30'da önerilen kare üretimi modeli işaretlendi",
+  "Kurulumu yarıda bırakınca düğmelerin kapalı kalması düzeltildi"
  ]
 }

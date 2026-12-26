@@ -7,5 +7,87 @@
   "depo_no": 1350762381,
   "ad": "dashdogy/MFG-Unlocker",
   "yapimci": "acik"
+ },
+ "acik": {
+  "OptiScaler": {
+   "depo": "optiscaler/OptiScaler",
+   "lisans": "GPL-3.0",
+   "surumler": [
+    {
+     "etiket": "v0.9.5",
+     "tarih": "2026-11-16",
+     "saklandi": "2026-12-26",
+     "dosyalar": [
+      {
+       "ad": "Optiscaler_0.9.5-final.20261116.7z",
+       "sha256": "77e3ed76bed04e1fb32bacb5a72799ff172f3da22ed5231c0cf3e84fe6761662",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-optiscaler-v0.9.5/Optiscaler_0.9.5-final.20261116.7z"
+      },
+      {
+       "ad": "kaynak-kod-v0.9.5.zip",
+       "sha256": "d7cd555b7936570f48ba7b660ac55c5f2440cca5a052a3544ef5f49ebb7379d4",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-optiscaler-v0.9.5/kaynak-kod-v0.9.5.zip"
+      }
+     ],
+     "atlanan": []
+    }
+   ],
+   "depo_no": 728625849
+  },
+  "DLSS5-Feeder": {
+   "depo": "jlrouzies-fr/DLSS5-Feeder",
+   "lisans": "MIT",
+   "surumler": [
+    {
+     "etiket": "v2.0.0",
+     "tarih": "2026-11-12",
+     "saklandi": "2026-12-26",
+     "dosyalar": [
+      {
+       "ad": "DLSS5-Feeder-2.0.0.zip",
+       "sha256": "fa41fe2c5d3da803688775b802dc373a922daab0e721c8154a17066fcdd62584",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-dlss5-feeder-v2.0.0/DLSS5-Feeder-2.0.0.zip"
+      },
+      {
+       "ad": "kaynak-kod-v2.0.0.zip",
+       "sha256": "5161e08ee20c14c6f27adaef3b4a18112831e4ecd7ed014f55deb99f227dfd2c",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-dlss5-feeder-v2.0.0/kaynak-kod-v2.0.0.zip"
+      }
+     ],
+     "atlanan": []
+    }
+   ],
+   "depo_no": 1350871465
+  },
+  "RenoDX": {
+   "depo": "clshortfuse/renodx",
+   "lisans": "MIT",
+   "surumler": [
+    {
+     "etiket": "nightly-20261226",
+     "tarih": "2026-12-26",
+     "saklandi": "2026-12-26",
+     "dosyalar": [
+      {
+       "ad": "renodx-dlssfix.addon32",
+       "sha256": "89b27e6cdcd7e522345124a3202c47f6f3323f24650b2f900e4aeae80785d460",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-renodx-nightly-20261226%2B20261226/renodx-dlssfix.addon32"
+      },
+      {
+       "ad": "renodx-dlssfix.addon64",
+       "sha256": "ce34c1b17a2b47b7bfc58d7b21543c1151ad31ffc28258b293e54e75b41ece66",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-renodx-nightly-20261226%2B20261226/renodx-dlssfix.addon64"
+      },
+      {
+       "ad": "kaynak-kod-nightly-20261226.zip",
+       "sha256": "9fad43b266a85420d49d34c7207869753decd42a3f1601cd9ed423cdce609c8d",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-renodx-nightly-20261226%2B20261226/kaynak-kod-nightly-20261226.zip"
+      }
+     ],
+     "atlanan": []
+    }
+   ],
+   "depo_no": 753163587
+  }
  }
 }

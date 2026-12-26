@@ -1,13 +1,11 @@
 {
- "surum": "3.4",
+ "surum": "3.5",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-3.4.exe",
- "boyut": 1599488,
- "sha256": "e44bbeda88c0ebbbe3201d24e91289e50a26bcea0f41c48b9e7000a64337643e",
+ "dosya": "KareKatKurulum-3.5.exe",
+ "boyut": 1602560,
+ "sha256": "7096b8343a689ea2acc53fbb380e8729a62b4842e793bb02460e41d5e6c83cfe",
  "yenilikler": [
-  "Kaydırma ve geçişler ekranının yenileme hızında çalışıyor (60 yerine örneğin 165 ya da 240 Hz).",
-  "Başlatıcıyla açılan oyunlarda (Bannerlord gibi) çalışan mod artık \"çalışmadı\" diye görünmüyor.",
-  "Sayfalar daha hızlı açılıyor, aynı dosyalar her seferinde yeniden okunmuyor.",
-  "Modun görüntüye bağlanamadığı oyunlar (Assassin's Creed Mirage gibi) baştan tanınıyor."
+  "Red Dead Redemption 2 ve Assassin's Creed Odyssey gibi oyunlar artık yanlışlıkla \"çalışmaz\" diye elenmiyor.",
+  "Elenen oyunda gerçek neden yazıyor, istersen \"Yine de dene\"ye basabiliyorsun."
  ]
 }

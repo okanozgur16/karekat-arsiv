@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.5.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.5.exe)
+**İndir:** [KareKatKurulum-4.6.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.6.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,17 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.6
+
+* Kare üretimi sekmesinde hangi modun kurulacağını ve hangi modelin çalışacağını sen seçiyorsun
+* Yeni mod: OptiScaler. MFG-Unlocker'ın ulaşamadığı oyunlarda da denenebiliyor
+* RTX 20 ve 30: kendi kare üretimi olmayan oyunda "desteklenmiyor" diyen NVIDIA kare üretimi için eksik dosya konuyor
+* Yeni kare üretimi modelleri: DLSS B, Intel XeFG, AMD FSR
+* DLSS modeli (J, K, L, M) DLSS sekmesinden seçiliyor
+* Oyunda hangi modun kurulu olduğu yazıyor
+* Ayarlar'dan "hep bu mod kurulsun" diyebiliyorsun
+* DLSS 5 düğmeleri netleşti: "DLSS 5'i kur" ve "Yalnızca DLSS 5'i kur"
 
 ### 4.5
 

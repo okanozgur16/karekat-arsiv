@@ -1,17 +1,17 @@
 {
- "surum": "3.6",
+ "surum": "4.0",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-3.6.exe",
- "boyut": 1648640,
- "sha256": "971744df9f59c7bdf69c267f078693d2d027bb5f08d799ef7e0bb376cbe11562",
+ "dosya": "KareKatKurulum-4.0.exe",
+ "boyut": 1788928,
+ "sha256": "d39e210765b4380bcab3e245d4ac1064c26c77e79fa604f9d05b4c5ad5fd9708",
  "yenilikler": [
-  "Odyssey'de mod çalıştığı halde çalışmadı yazması düzeltildi",
-  "Menüsü açılmayan oyunlarda çarpan artık KareKat'tan seçiliyor",
-  "Smooth Motion çakışması tanınıyor, ne yapacağın yazıyor",
-  "Çalışma ihtimali olan her oyun Denenebilir'e alındı",
-  "Çalışmayan oyunun nedeni yazıyor, mod güncellenince yeniden denenebilir oluyor",
-  "KareKat açılışta kendini güncelliyor",
-  "DLSS 5 bölümü eklendi",
-  "Red Dead Redemption 2'yi DirectX 12'ye geçirme düğmesi eklendi"
+  "AION 2'nin kurulabilir görünmesi düzeltildi",
+  "Çevrim içi ve hile korumalı oyunlar artık kendiliğinden tanınıyor, sonradan çıkanlar da",
+  "Kilitli oyunlara uyarılı \"Yine de kur\" düğmesi eklendi",
+  "Oyunu açarken bir engel varsa önce uyarıyor: DirectX, Vulkan, Smooth Motion, çevrim içi bölüm",
+  "DLSS modeline güncelleme gelince haber veriyor, istersen güncelliyor ve geri alabiliyor",
+  "Oyunda seçili DLSS modeli oyunun sayfasında yazıyor",
+  "X'e basınca ve küçültünce ne olacağı Ayarlar'dan seçiliyor",
+  "Mağazasız oyunların adları düzgün görünüyor"
  ]
 }

@@ -7,9 +7,11 @@
 - Yapımcı bir sürümü ya da sayfasını silerse buradaki kopyaya dokunulmaz.
 - Yapımcı aynı sürüm adıyla farklı dosya yüklerse eskisi silinmez, yenisi "+tarih" ekiyle ayrıca saklanır.
 - Yapımcı deposunun adını değiştirirse depo numarasıyla takip edilir.
+- Açık lisanslı DLSS 5 projeleri de (ACIK listesi) yapımcısının adı, lisansı ve kaynak koduyla birlikte saklanır.
+  NVIDIA'ya ait dosyalar (nvngx_*.dll, sl.*.dll) saklanmaz: dağıtma izni yok.
 İndirilen dosyalar çalıştırılmaz.
 """
-import datetime, hashlib, io, json, os, re, sys, tempfile, urllib.error, urllib.request, zipfile
+import base64, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request, zipfile
 
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 YUKLE = os.environ.get("KAREKAT_UPLOAD_URL", "https://uploads.github.com")
@@ -20,6 +22,14 @@ KAYNAKLAR = [
     # Etiketler "mfgu-1.8.1" biçiminde: iki modun sürüm adları bu depoda karışmasın.
     {"ad": "MFG-Unlocker", "depo": "dashdogy/MFG-Unlocker", "liste": "mfgu.json", "durum": "mfgu", "on_ek": "mfgu-", "en_az": (1, 8, 0)},
 ]
+# Yalnızca lisansı kopyalamaya izin veren projeler. "metin" lisans dosyasında aranır; bir gün değişirse yeni sürümler saklanmaz.
+ACIK = [
+    {"ad": "OptiScaler", "depo": "optiscaler/OptiScaler", "lisans": "GPL-3.0", "metin": "GNU GENERAL PUBLIC LICENSE", "sec": r"\.(7z|zip)$"},
+    {"ad": "DLSS5-Feeder", "depo": "jlrouzies-fr/DLSS5-Feeder", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"^DLSS5-Feeder.*\.zip$"},
+    # RenoDX her gün yeni derleme yayımlıyor: yalnızca DLSS parçaları, en çok ayda bir saklanır.
+    {"ad": "RenoDX", "depo": "clshortfuse/renodx", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"^renodx-dlss[\w\-+.]*\.addon(64|32)$", "gunluk": True},
+]
+YASAK = re.compile(r"^(nvngx_[\w.\-]+\.(dll|bin)|sl\.[\w.\-]+\.dll)$", re.I)
 GEREKLI = ["version.dll", "dlssg_sm86.ini", "dlssg_sm86/backend/", "dlssg_sm86/kernels/", "dlssg_sm86/runtime/"]
 ISTENEN = re.compile(r"^(version\.dll|dlssg_sm86\.ini|LICENSE\.md|THIRD_PARTY_NOTICES\.txt|alternatives/[\w\-]+\.dll|dlssg_sm86/(?!sr/|rr/|logs/|jit/)[\w\-]+/[\w\-.]+)$", re.I)
 
@@ -104,13 +114,13 @@ def surum_ac(etiket, notlar, baslik=None):
     return api(f"/repos/{BURASI}/releases", {"tag_name": etiket, "name": baslik or etiket, "body": notlar, "make_latest": "false"})
 
 
-def yukle(surum, dosya, ad):
+def yukle(surum, dosya, ad, tur="application/zip"):
     for a in surum.get("assets", []):          # yarım kalmış eski deneme
         if a["name"] == ad:
             api(f"/repos/{BURASI}/releases/assets/{a['id']}", yontem="DELETE")
     with open(dosya, "rb") as f:
         veri = f.read()
-    with istek(f"{YUKLE}/repos/{BURASI}/releases/{surum['id']}/assets?name={ad}", veri, "application/zip", "POST") as c:
+    with istek(f"{YUKLE}/repos/{BURASI}/releases/{surum['id']}/assets?name={ad}", veri, tur, "POST") as c:
         return json.load(c)
 
 
@@ -218,6 +228,72 @@ def arsivle(k, durum, turkce, simdi):
     return hata
 
 
+def icindekiler(dosya, ad):
+    """Paketin içindeki dosya adları. Okunamıyorsa None: içi bilinmeyen paket saklanmaz."""
+    if ad.lower().endswith(".zip"):
+        with zipfile.ZipFile(dosya) as z:
+            return z.namelist()
+    if ad.lower().endswith(".7z"):
+        p = shutil.which("7z") or shutil.which("7zz") or shutil.which("7za")
+        if not p:
+            return None
+        c = subprocess.run([p, "l", "-slt", "-ba", dosya], capture_output=True, text=True, timeout=300)
+        return [x[7:].strip() for x in c.stdout.splitlines() if x.startswith("Path = ")] if c.returncode == 0 else None
+    return [ad]
+
+
+def acik_arsivle(k, durum, simdi):
+    """Açık lisanslı bir projenin son sürümünü yapımcısının adı, lisansı ve kaynak koduyla saklar."""
+    d = durum.setdefault("acik", {}).setdefault(k["ad"], {"depo": k["depo"], "lisans": k["lisans"], "surumler": []})
+    depo = api(f"/repositories/{d['depo_no']}" if d.get("depo_no") else f"/repos/{k['depo']}")
+    d["depo_no"], d["depo"] = depo["id"], depo["full_name"]
+    lisans = base64.b64decode(api(f"/repos/{d['depo']}/license")["content"]).decode("utf-8", "replace")
+    if k["metin"].lower() not in " ".join(lisans.lower().split()):
+        haber_ver(f"{k['ad']}: lisans değişmiş olabilir", f"https://github.com/{d['depo']} lisans dosyasında \"{k['metin']}\" bulunamadı. Yeni sürümleri saklanmadı, eskiler duruyor.")
+        return
+    gelen = [x for x in api(f"/repos/{d['depo']}/releases?per_page=30") if not x.get("draft") and (k.get("gunluk") or not x.get("prerelease")) and any(re.search(k["sec"], a["name"], re.I) for a in x.get("assets", []))]
+    if not gelen:
+        print(f"{k['ad']}: uygun dosyası olan sürüm yok")
+        return
+    r = max(gelen, key=lambda x: x.get("published_at") or "")
+    if k.get("gunluk"):
+        son = max((s["saklandi"] for s in d["surumler"]), default="")
+        if son > (simdi - datetime.timedelta(days=30)).strftime("%Y-%m-%d"):
+            return
+    if any(s["etiket"] == r["tag_name"] for s in d["surumler"]) and not k.get("gunluk"):
+        return
+    etiket = re.sub(r"[^\w.\-+]", "-", f"acik-{k['ad'].lower()}-{r['tag_name']}") + (f"+{simdi:%Y%m%d}" if k.get("gunluk") else "")
+    print("Arşivleniyor:", etiket)
+    with tempfile.TemporaryDirectory() as t:
+        dosyalar, atlanan = [], []
+        for a in r["assets"]:
+            if not re.search(k["sec"], a["name"], re.I):
+                continue
+            yol = os.path.join(t, re.sub(r"[^\w.\-]", "-", a["name"]))
+            if a.get("size", 0) > 400 << 20:
+                atlanan.append(a["name"])
+                continue
+            indir(a["browser_download_url"], yol)
+            sha = ozet(yol)
+            if (a.get("digest") or "").startswith("sha256:") and a["digest"][7:].lower() != sha:
+                raise RuntimeError(a["name"] + " yapımcının özetiyle eşleşmiyor")
+            ic = icindekiler(yol, a["name"])
+            if ic is None or any(YASAK.match(re.split(r"[\\/]", n)[-1]) for n in ic):
+                atlanan.append(a["name"])
+                continue
+            dosyalar.append((yol, sha))
+        kaynak = os.path.join(t, f"kaynak-kod-{re.sub(r'[^A-Za-z0-9_.-]', '-', r['tag_name'])}.zip")
+        indir(f"https://github.com/{d['depo']}/archive/refs/tags/{r['tag_name']}.zip", kaynak)
+        dosyalar.append((kaynak, ozet(kaynak)))
+        kunye = (f"Bu bir yedektir, KareKat'a ait değildir.\n\nYapımcı: https://github.com/{d['depo']}\nLisans: {k['lisans']} (metni kaynak kod ZIP'inin içinde)\n"
+                 f"Yayın tarihi: {(r.get('published_at') or '')[:10]}\n\n" + "\n".join(f"SHA-256 {os.path.basename(y)}: {h}" for y, h in dosyalar)
+                 + ("\n\nNVIDIA dosyası içerdiği ya da içi okunamadığı için saklanmayanlar: " + ", ".join(atlanan) if atlanan else "") + f"\n\n---\n\n{(r.get('body') or '')[:15000]}")
+        s = surum_ac(etiket, kunye, f"{k['ad']} {r['tag_name']} (yedek)")
+        kayit = [{"ad": os.path.basename(y), "sha256": h, "adres": yukle(s, y, os.path.basename(y), "application/octet-stream")["browser_download_url"]} for y, h in dosyalar]
+        d["surumler"].append({"etiket": r["tag_name"], "tarih": (r.get("published_at") or "")[:10], "saklandi": simdi.strftime("%Y-%m-%d"), "dosyalar": kayit, "atlanan": atlanan})
+    print(f"{k['ad']}: {r['tag_name']} saklandı, {len(kayit)} dosya" + (f", atlanan: {atlanan}" if atlanan else ""))
+
+
 def main():
     durum = oku("durum.json", {})
     turkce = oku("turkce.json", {})
@@ -230,6 +306,11 @@ def main():
         except Exception as e:                  # bir yapımcıdaki sorun ötekini durdurmasın
             hata += 1
             print(f"::warning::{k['ad']} denetlenemedi: {e}")
+    for k in ACIK:
+        try:
+            acik_arsivle(k, durum, simdi)
+        except Exception as e:                  # ek yedekler asıl arşivi durdurmasın
+            print(f"::warning::{k['ad']} yedeklenemedi: {e}")
     # GitHub 60 gün hareketsiz depoda zamanlanmış işleri durdurur; ayda bir tarih yazmak bunu önler.
     durum["son_hareket"] = simdi.strftime("%Y-%m")
     yaz("durum.json", durum)

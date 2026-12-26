@@ -1,16 +1,17 @@
 {
- "surum": "4.1",
+ "surum": "4.2",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.1.exe",
- "boyut": 1817600,
- "sha256": "dfa0c9bd706a3ef409ca33f59cbd680e8e4216c8cd44649c726a61ca1e8757d7",
+ "dosya": "KareKatKurulum-4.2.exe",
+ "boyut": 1850880,
+ "sha256": "59a115e226e837244eb988d9e1f15dbf0a0c37036656c1a20170a009ee29f1bd",
  "yenilikler": [
-  "DLSS 5 dosyasını artık KareKat arıyor: oyun klasörleri, İndirilenler, Masaüstü, Belgeler",
-  "Birden çok DLSS 5 sürümü saklanıyor, ekran kartına uygun olanı kendisi seçiyor",
-  "Hangi DLSS 5 dosyasının kullanılacağı oyun oyun değiştirilebiliyor",
-  "Dosyanın durduğu klasörü seçmen yeterli, içindeki DLL ve arşivlerden doğru olanı kendisi ayırıyor",
-  "DLSS 5 dosyası .dll, .zip, .7z ya da .rar olarak pencereye sürüklenebiliyor",
-  "DLSS 5'e ince ayar eklendi: yoğunluk, model, ayrıntı, ışık ve ton, yüz ve ten",
-  "Dosyanın NVIDIA imzalı mı, sonradan değiştirilmiş mi olduğu yazıyor"
+  "Görüntü modeline üçüncü seçenek geldi: NVIDIA'daki ayarları kullan",
+  "NVIDIA App'te seçtiğin kare üretimi, Super Resolution ve ışın yeniden yapılandırma modeli oyunun sayfasında yazıyor",
+  "A, B, C, J, K, L, M, D, E, F modellerinin ne olduğu ve farkları açıklandı",
+  "Kare üretimi olmayan ama DLSS'i olan oyunlara yalnızca DLSS 5 kurulabiliyor",
+  "Yalnızca DLSS 5 kurulu oyuna sonradan kare üretimi eklenebiliyor, tersi de oluyor",
+  "Çevrim içi ve hile korumalı oyunlarda DLSS 5 hiç önerilmiyor",
+  "Denenebilir oyunlarda tek kişilik mi, çevrim içi modu var mı yazıyor",
+  "Normal seçiliyken NVIDIA App'teki model çalışıyormuş gibi yazması düzeltildi"
  ]
 }

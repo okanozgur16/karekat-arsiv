@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.3.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.3.exe)
+**İndir:** [KareKatKurulum-4.3.1.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.3.1.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,17 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.3.1
+
+* KareKat kaldırılırken yenilenen DLSS dosyaları da oyunların kendi haline dönüyor
+* Oyun kapanırken ayar kaydının ender de olsa hata vermesi düzeltildi
+* Saklanan DLSS 5 dosyasının bilgisi bozulursa dosyayı yeniden göstermen gerekmiyor
+* 4.3: Modun dosyası silinir ya da bozulursa KareKat geri koyuyor, ayarların kalıyor
+* 4.3: Mod bütünüyle silinmişse haber veriyor, tek düğmeyle geri geliyor
+* 4.3: Ayarlar'a "Sorun var mı?" denetimi eklendi
+* 4.3: Virüs programı modu silince çalışan ayarın boşuna değiştirilmesi düzeltildi
+* 4.3: Ayar dosyası bozulursa ayarların yedekten geri geliyor
 
 ### 4.3
 

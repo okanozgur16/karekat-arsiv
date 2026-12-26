@@ -1,18 +1,17 @@
 {
- "surum": "4.3",
+ "surum": "4.3.1",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.3.exe",
- "boyut": 1894912,
- "sha256": "dea0f89a95297df7f213ec1c0e81f86d46aa6a923fc39044f8b9e692edb64661",
+ "dosya": "KareKatKurulum-4.3.1.exe",
+ "boyut": 1896960,
+ "sha256": "db8d8f32cf9059aca659568984c30396c8dde6ebcc04644bb1891ae6d1fb3d4a",
  "yenilikler": [
-  "Modun dosyası silinir ya da bozulursa KareKat fark edip geri koyuyor, ayarların kalıyor",
-  "Mod bütünüyle silinmişse haber veriyor, tek düğmeyle eski ayarlarıyla geri geliyor",
-  "Oyna'ya basınca mod eksikse oyun açılmadan önce onarılıyor",
-  "Ayarlar'a \"Sorun var mı?\" denetimi eklendi: kartın, KareKat ve kurulu modlar tek tek bakılıyor",
-  "Virüs programı modu silince çalışan yükleyicinin boşuna değiştirilmesi düzeltildi",
-  "Ayar dosyası bozulursa ayarların artık yedekten geri geliyor",
-  "Güncelleme yarıda kalırsa KareKat artık silinmiyor, eski sürüm yerinde kalıyor",
-  "Başka diske taşınan oyun hem yeni hem silinmiş diye gösterilmiyor",
-  "Yarıda kalan kurulum kendiliğinden toparlanıyor"
+  "KareKat kaldırılırken yenilenen DLSS dosyaları da oyunların kendi haline dönüyor",
+  "Oyun kapanırken ayar kaydının ender de olsa hata vermesi düzeltildi",
+  "Saklanan DLSS 5 dosyasının bilgisi bozulursa dosyayı yeniden göstermen gerekmiyor",
+  "4.3: Modun dosyası silinir ya da bozulursa KareKat geri koyuyor, ayarların kalıyor",
+  "4.3: Mod bütünüyle silinmişse haber veriyor, tek düğmeyle geri geliyor",
+  "4.3: Ayarlar'a \"Sorun var mı?\" denetimi eklendi",
+  "4.3: Virüs programı modu silince çalışan ayarın boşuna değiştirilmesi düzeltildi",
+  "4.3: Ayar dosyası bozulursa ayarların yedekten geri geliyor"
  ]
 }

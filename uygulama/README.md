@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.0.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.0.exe)
+**İndir:** [KareKatKurulum-4.1.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.1.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,16 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.1
+
+* DLSS 5 dosyasını artık KareKat arıyor: oyun klasörleri, İndirilenler, Masaüstü, Belgeler
+* Birden çok DLSS 5 sürümü saklanıyor, ekran kartına uygun olanı kendisi seçiyor
+* Hangi DLSS 5 dosyasının kullanılacağı oyun oyun değiştirilebiliyor
+* Dosyanın durduğu klasörü seçmen yeterli, içindeki DLL ve arşivlerden doğru olanı kendisi ayırıyor
+* DLSS 5 dosyası .dll, .zip, .7z ya da .rar olarak pencereye sürüklenebiliyor
+* DLSS 5'e ince ayar eklendi: yoğunluk, model, ayrıntı, ışık ve ton, yüz ve ten
+* Dosyanın NVIDIA imzalı mı, sonradan değiştirilmiş mi olduğu yazıyor
 
 ### 4.0
 

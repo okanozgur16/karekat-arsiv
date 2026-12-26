@@ -1,17 +1,16 @@
 {
- "surum": "4.0",
+ "surum": "4.1",
  "tarih": "2026-12-26",
- "dosya": "KareKatKurulum-4.0.exe",
- "boyut": 1788928,
- "sha256": "d39e210765b4380bcab3e245d4ac1064c26c77e79fa604f9d05b4c5ad5fd9708",
+ "dosya": "KareKatKurulum-4.1.exe",
+ "boyut": 1817600,
+ "sha256": "dfa0c9bd706a3ef409ca33f59cbd680e8e4216c8cd44649c726a61ca1e8757d7",
  "yenilikler": [
-  "AION 2'nin kurulabilir görünmesi düzeltildi",
-  "Çevrim içi ve hile korumalı oyunlar artık kendiliğinden tanınıyor, sonradan çıkanlar da",
-  "Kilitli oyunlara uyarılı \"Yine de kur\" düğmesi eklendi",
-  "Oyunu açarken bir engel varsa önce uyarıyor: DirectX, Vulkan, Smooth Motion, çevrim içi bölüm",
-  "DLSS modeline güncelleme gelince haber veriyor, istersen güncelliyor ve geri alabiliyor",
-  "Oyunda seçili DLSS modeli oyunun sayfasında yazıyor",
-  "X'e basınca ve küçültünce ne olacağı Ayarlar'dan seçiliyor",
-  "Mağazasız oyunların adları düzgün görünüyor"
+  "DLSS 5 dosyasını artık KareKat arıyor: oyun klasörleri, İndirilenler, Masaüstü, Belgeler",
+  "Birden çok DLSS 5 sürümü saklanıyor, ekran kartına uygun olanı kendisi seçiyor",
+  "Hangi DLSS 5 dosyasının kullanılacağı oyun oyun değiştirilebiliyor",
+  "Dosyanın durduğu klasörü seçmen yeterli, içindeki DLL ve arşivlerden doğru olanı kendisi ayırıyor",
+  "DLSS 5 dosyası .dll, .zip, .7z ya da .rar olarak pencereye sürüklenebiliyor",
+  "DLSS 5'e ince ayar eklendi: yoğunluk, model, ayrıntı, ışık ve ton, yüz ve ten",
+  "Dosyanın NVIDIA imzalı mı, sonradan değiştirilmiş mi olduğu yazıyor"
  ]
 }

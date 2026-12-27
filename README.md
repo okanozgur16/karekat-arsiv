@@ -1,4 +1,10 @@
-# KareKat arşivi
+# KareKat
+
+## ⬇️ [KareKat'ı indir (KareKatKurulum-4.28.exe)](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.28.exe)
+
+Bağlantıya basınca dosya iner, açıp kur. Neler yaptığı ve sürüm notları: [uygulama](uygulama/README.md)
+
+# Arşiv
 
 KareKat'ın kurduğu iki kare üretme modunun sürümlerini saklar:
 

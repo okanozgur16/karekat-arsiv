@@ -1,19 +1,16 @@
 {
- "surum": "4.17",
+ "surum": "4.18",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.17.exe",
- "boyut": 2146304,
- "sha256": "93c1fe8f870921c5ec3229a1ee014d481301c2a5c7de9bf7e0fd0b6afc5b6aab",
+ "dosya": "KareKatKurulum-4.18.exe",
+ "boyut": 2152448,
+ "sha256": "1686f308ab6a04d1721f8ba366f81d24ff3795aebd34b7e90ac1fa6c3bd76898",
  "yenilikler": [
-  "AMD desteği geldi: RX 6000, 7000 ve 9000 kartlarda OptiScaler ile kare üretimi",
-  "KareKat kendiliğinden güncellenmiyor, yalnızca ekranda haber veriyor",
-  "Seçtiğin mod sürümü kurulu bütün oyunlara geçiyor ve denetleniyor, açık oyun kapanınca geçiyor",
-  "Mod sürümlerinin yenilikleri Türkçe: güncelleme uyarısında, eski sürümlerde ve yeni çıkanlarda",
-  "Bilerek seçtiğin eski sürüm yenisiyle değiştirilmiyor",
-  "Kare üretimi başlamayan oyunu KareKat kendisi düzeltiyor",
-  "RTX 20 ve 30: OptiScaler'da kare üretimi \"açık\" görünüp başlamıyordu, düzeltildi. Yine olmazsa SM86'ya geçiyor",
-  "DLSS 5'in titreme yapabilen ayarları kurulu oyunlarda da düzeltiliyor",
-  "DLSS 5 artık sabit çözünürlükte çalışıyor, RTX 40 ve üstünde her karede"
+  "RTX 20 ve 30: NVIDIA'nın kare üretimi OptiScaler'da artık başlıyor. Kareyi oyunun kendi DLSS Kare Üretimi yapıyor, KareKat yalnızca kilidini açıyor.",
+  "Kurulu oyunlar kendiliğinden bu yola geçer, yeniden kurman gerekmez.",
+  "RTX 40: NVIDIA'nın kare üretimi başlamazsa KareKat önce bu yolu dener.",
+  "Oyun içi menü: kare üretiminin gerçekten çalışıp çalışmadığı yazıyor, çarpan oyun açıkken değişiyor.",
+  "Oyun içi menü: kare üretimi modelinin A, B, C seçimi oyundan çıkmadan geçerli oluyor.",
+  "DLSS 5 model adları düzeltildi: A Nötr, B Zengin, C Yumuşak."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

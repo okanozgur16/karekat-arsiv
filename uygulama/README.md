@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.17.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.17.exe)
+**İndir:** [KareKatKurulum-4.18.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.18.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.18
+
+* RTX 20 ve 30: NVIDIA'nın kare üretimi OptiScaler'da artık başlıyor. Kareyi oyunun kendi DLSS Kare Üretimi yapıyor, KareKat yalnızca kilidini açıyor.
+* Kurulu oyunlar kendiliğinden bu yola geçer, yeniden kurman gerekmez.
+* RTX 40: NVIDIA'nın kare üretimi başlamazsa KareKat önce bu yolu dener.
+* Oyun içi menü: kare üretiminin gerçekten çalışıp çalışmadığı yazıyor, çarpan oyun açıkken değişiyor.
+* Oyun içi menü: kare üretimi modelinin A, B, C seçimi oyundan çıkmadan geçerli oluyor.
+* DLSS 5 model adları düzeltildi: A Nötr, B Zengin, C Yumuşak.
 
 ### 4.17
 

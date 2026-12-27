@@ -15,7 +15,7 @@ static wchar_t Game[MAX_PATH * 2], Ini[MAX_PATH * 2], Control[MAX_PATH * 2], Sta
 
 struct Img { uint8_t* base; uint8_t* text; size_t size, all; };
 static Img img; static uint8_t** cfgPtr; static int32_t* firstTab;
-static int offFg = -1, offNv = -1, offXe = -1, offLim = -1, offOver = -1, offPre = -1; static bool live, raw;
+static int offFg = -1, offNv = -1, offXe = -1, offLim = -1, offOver = -1, offRatio = -1, offPre = -1; static bool live, raw, thru;      // thru: kareyi oyunun kendi DLSS Kare Üretimi yapar, OptiScaler yalnızca çarpanını değiştirir
 
 static bool Image(void* any)
 {
@@ -55,7 +55,7 @@ static void Locate()
     for (int i = 0; i < 0x90; i++) { if (!cfg && f[i] == 0x48 && f[i + 1] == 0x8B && f[i + 2] == 0x05 && f[i + 7] == 0x48 && f[i + 8] == 0x85 && f[i + 9] == 0xC0) cfg = (uint8_t**)(f + i + 7 + I32(f + i + 3)); if (cfg && f[i] == 0x80 && f[i + 1] == 0xB8 && f[i + 6] == 0) { lim = I32(f + i + 2) - 4; break; } }
     if (!cfg || !In((uint8_t*)cfg, 8)) return;
     offLim = Field("Framerate", "FramerateLimit"); if (offLim < 0 || offLim != lim) { offLim = -1; return; }      // iki ayrı yoldan aynı alan çıkmalı
-    offFg = Field("FrameGen", "Enabled"); offNv = Field("DLSSG", "InterpolationCount"); offXe = Field("XeFG", "InterpolationCount"); offOver = Field("DLSS", "RenderPresetOverride"); if (offOver > 0) offPre = (offOver + 6 + 3) & ~3; cfgPtr = cfg;
+    offFg = Field("FrameGen", "Enabled"); offNv = Field("DLSSG", "InterpolationCount"); offXe = Field("XeFG", "InterpolationCount"); offRatio = Field("DLSSG", "OverrideInterpolationCount"); offOver = Field("DLSS", "RenderPresetOverride"); if (offOver > 0) offPre = (offOver + 6 + 3) & ~3; cfgPtr = cfg;
     // Menü açılınca hangi sayfa gelsin: "mov r8d, [seçili]" ve hemen ardından "lea rax, [seçili]"
     int32_t* tab = 0; int n = 0; auto b = img.text;
     for (size_t i = 0; i + 0x40 < img.size; i++) if (b[i] == 0x44 && b[i + 1] == 0x8B && b[i + 2] == 0x05) { auto t = b + i + 7 + I32(b + i + 3); for (int k = 7; k < 0x20; k++) if (b[i + k] == 0x48 && b[i + k + 1] == 0x8D && b[i + k + 2] == 0x05 && b + i + k + 7 + I32(b + i + k + 3) == t) { bool plug = false; for (int q = 0; q < 0x900 && i + q + 7 < img.size; q++) if (b[i + q] == 0x48 && b[i + q + 1] == 0x8D && (b[i + q + 2] & 0xC7) == 0x05 && Text(b + i + q + 7 + I32(b + i + q + 3), "PLUGINS")) { plug = true; break; } if (plug && In(t, 4)) { tab = (int32_t*)t; n++; } break; } }
@@ -104,9 +104,9 @@ static void IniGet(const wchar_t* sec, const wchar_t* key, wchar_t* v, int n) { 
 // ---------------------------------------------------------------- durum
 
 static int fgOut, fgIn;                 // 0 yok, 1 fsrfg, 2 dlssg, 3 xefg / 1 oyunun DLSS-G'si
-static bool nr, control; static DWORD readAt; static double fpsReal, fpsShown;
+static bool nr, control, runs; static int runN; static DWORD readAt; static double fpsReal, fpsShown;
 static bool d5, half, calm; static int d5Model, fgModel, sr; static int d5State = -1; static double d5Ms; static float d5All, d5Detail, d5Tone, d5Face; static bool same; static int later;      // later: yeniden açınca geçerli olacak seçim var
-static char said[160]; static DWORD saidAt;
+static bool liveModel = true; static char said[160]; static DWORD saidAt;
 static void Say(const char* s) { snprintf(said, sizeof said, "%s", s); saidAt = GetTickCount(); }
 
 static bool there(const wchar_t* n) { wchar_t f[MAX_PATH * 2 + 64]; swprintf(f, MAX_PATH * 2 + 64, L"%ls\\%ls", Game, n); return GetFileAttributesW(f) != INVALID_FILE_ATTRIBUTES; }
@@ -114,13 +114,13 @@ static void Read(bool force)
 {
     if (!force && GetTickCount() - readAt < 700) return; readAt = GetTickCount();
     char* j = Load(Control); control = j != 0; if (j) { d5 = Num(j, "dlss5", 0) != 0; half = Num(j, "dlss5Boost", 0) != 0; calm = !half && Num(j, "dlss5ResolutionScaleAuto", 1) == 0; d5Model = (int)Num(j, "dlss5Model", 0); fgModel = (int)Num(j, "dlssgPreset", 1); d5All = (float)Num(j, "dlss5OverallIntensity", 1) * 100; d5Detail = (float)Num(j, "dlss5StructureIntensity", 1) * 100; d5Tone = (float)Num(j, "dlss5ToneIntensity", 1) * 100; double f = Num(j, "dlss5CharacterIntensity", -1); same = f < 0; d5Face = same ? d5Detail : (float)f * 100; free(j); }
-    nr = there(L"nvngx_dlssnr.dll"); j = Load(Status); if (j) { fpsReal = Num(j, "realFpsMilli", 0) / 1000; fpsShown = Num(j, "dlssFpsMilli", 0) / 1000; d5State = (int)Num(j, "dlss5State", -1); d5Ms = Num(j, "dlss5GpuMs", -1); free(j); } else { fpsReal = fpsShown = 0; d5State = -1; }
+    nr = there(L"nvngx_dlssnr.dll"); j = Load(Status); if (j) { fpsReal = Num(j, "realFpsMilli", 0) / 1000; fpsShown = Num(j, "dlssFpsMilli", 0) / 1000; runN = (int)Num(j, "actualFramesPresented", 0); runs = Num(j, "appliedFrameGenerationOn", 0) != 0 && runN >= 2; liveModel = Num(j, "dlssgPresetLiveSwitch", 0) == 0 || !runs; d5State = (int)Num(j, "dlss5State", -1); d5Ms = Num(j, "dlss5GpuMs", -1); free(j); } else { fpsReal = fpsShown = 0; runs = false; d5State = -1; }
 }
 static void Boot()
 {
-    wchar_t v[64]; IniGet(L"FrameGen", L"FGOutput", v, 64); fgOut = !wcscmp(v, L"dlssg") ? 2 : !wcscmp(v, L"xefg") ? 3 : !wcscmp(v, L"fsrfg") ? 1 : 0; IniGet(L"FrameGen", L"FGInput", v, 64); fgIn = !wcscmp(v, L"dlssg");
+    wchar_t v[64]; IniGet(L"FrameGen", L"FGOutput", v, 64); fgOut = !wcscmp(v, L"dlssg") ? 2 : !wcscmp(v, L"xefg") ? 3 : !wcscmp(v, L"fsrfg") ? 1 : 0; IniGet(L"FrameGen", L"FGInput", v, 64); fgIn = !wcscmp(v, L"dlssg"); thru = !wcscmp(v, L"nvngxfg"); if (thru) { fgIn = 1; fgOut = 2; }
     // Bellekteki değer dosyadakiyle aynı değilse bulduğumuz yer yanlıştır: dokunulmaz, seçimler dosyaya yazılır.
-    live = Cfg() && offLim > 0 && offFg > 0 && offNv > 0; if (live) { IniGet(L"Framerate", L"FramerateLimit", v, 64); float want = wcscmp(v, L"auto") ? (float)wcstod(v, 0) : 0, d = GetF(offLim) - want; if (d > 0.6f || d < -0.6f) live = false; IniGet(L"DLSSG", L"InterpolationCount", v, 64); int n = wcscmp(v, L"auto") ? (int)wcstol(v, 0, 10) : 1; int now = GetI(offNv); if (now < 1 || now > 6 || (fgOut == 2 && now > n)) live = false; auto c = Cfg() + offFg; if (c[0] > 1 || c[1] > 1 || c[2] > 1) live = false; }
+    live = Cfg() && offLim > 0 && offFg > 0 && offNv > 0 && (!thru || offRatio > 0); if (live) { IniGet(L"Framerate", L"FramerateLimit", v, 64); float want = wcscmp(v, L"auto") ? (float)wcstod(v, 0) : 0, d = GetF(offLim) - want; if (d > 0.6f || d < -0.6f) live = false; IniGet(L"DLSSG", L"InterpolationCount", v, 64); int n = wcscmp(v, L"auto") ? (int)wcstol(v, 0, 10) : 1; int now = GetI(offNv); if (now < 1 || now > 6 || (fgOut == 2 && now > n)) live = false; if (thru) { IniGet(L"DLSSG", L"OverrideInterpolationCount", v, 64); bool set = wcscmp(v, L"auto") != 0; auto q = Cfg() + offRatio; if (q[4] > 1 || (q[4] != 0) != set || (set && I32(q) != (int)wcstol(v, 0, 10))) live = false; } auto c = Cfg() + offFg; if (c[0] > 1 || c[1] > 1 || c[2] > 1) live = false; }
 }
 static void Keep() { if (live) api->SaveSettings(self); else later = 1; }
 
@@ -128,18 +128,27 @@ static void Keep() { if (live) api->SaveSettings(self); else later = 1; }
 
 static int Mode()      // 0 kapalı, -1 oyunun ayarı, 2..6
 {
+    if (thru) { int n; if (live) { if (!Has(offRatio, 4)) return -1; n = I32(Cfg() + offRatio); } else { wchar_t v[32]; IniGet(L"DLSSG", L"OverrideInterpolationCount", v, 32); if (!wcscmp(v, L"auto")) return -1; n = (int)wcstol(v, 0, 10); } return n < 1 ? 0 : n + 1; }
     int o = fgOut == 3 ? offXe : offNv; if (live) { if (fgIn && !Has(offFg, 1)) return -1; if (!GetB(offFg)) return 0; return fgOut == 1 ? 2 : o > 0 ? GetI(o) + 1 : 2; }
     wchar_t v[32]; IniGet(L"FrameGen", L"Enabled", v, 32); if (!wcscmp(v, L"auto") && fgIn) return -1; if (wcscmp(v, L"true")) return 0; IniGet(fgOut == 3 ? L"XeFG" : L"DLSSG", L"InterpolationCount", v, 32); int n = (int)wcstol(v, 0, 10); return n < 1 ? 2 : n + 1;
 }
+// Oyunun kendi kare üretiminde OptiScaler'ın sınırı ekrana çıkan kareyi sayar: ham kare sınırı çarpanla çarpılıp yazılır.
+static int By() { if (!thru || raw) return 1; int m = Mode(); return m >= 2 ? m : m < 0 && runN >= 2 && runN <= 6 ? runN : m < 0 ? 2 : 1; }
+static int Limit(); static void SetLimit(int);
 static void SetMode(int m)
 {
+    if (thru)
+    {
+        int cap = Limit(), n = m < 2 ? 0 : m - 1; if (live) { if (m < 0) { auto c = Cfg() + offRatio; c[20] = 0; c[4] = 0; } else Set4(offRatio, &n); } else { wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"DLSSG", L"OverrideInterpolationCount", m < 0 ? L"auto" : s); }
+        if (cap > 0) SetLimit(cap); else Keep(); return;
+    }
     int n = m - 1, o = fgOut == 3 ? offXe : offNv;
     if (live) { if (m < 0) Drop(offFg); else { if (m >= 2 && o > 0 && fgOut != 1) Set4(o, &n); SetB(offFg, m > 0); } if (fgOut == 3) later = 1; }
     else { wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"FrameGen", L"Enabled", m < 0 ? L"auto" : m ? L"true" : L"false"); if (m >= 2 && fgOut != 1) IniSet(fgOut == 3 ? L"XeFG" : L"DLSSG", L"InterpolationCount", s); }
     Keep();
 }
-static int Limit() { if (live) return (int)(GetF(offLim) + 0.5f); wchar_t v[32]; IniGet(L"Framerate", L"FramerateLimit", v, 32); return (int)(wcstod(v, 0) + 0.5); }
-static void SetLimit(int n) { if (live) { float f = (float)n; Set4(offLim, &f); } else { wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"Framerate", L"FramerateLimit", n ? s : L"auto"); } Keep(); }
+static int Limit() { int by = By(); if (live) return (int)(GetF(offLim) / by + 0.5f); wchar_t v[32]; IniGet(L"Framerate", L"FramerateLimit", v, 32); return (int)(wcstod(v, 0) / by + 0.5); }
+static void SetLimit(int n) { n *= By(); if (live) { float f = (float)n; Set4(offLim, &f); } else { wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"Framerate", L"FramerateLimit", n ? s : L"auto"); } Keep(); }
 static int Preset() { if (live && offPre > 0) return GetB(offOver) ? GetI(offPre) : 0; wchar_t v[32]; IniGet(L"DLSS", L"RenderPresetOverride", v, 32); if (wcscmp(v, L"true")) return 0; IniGet(L"DLSS", L"RenderPresetForAll", v, 32); return (int)wcstol(v, 0, 10); }
 static void SetPreset(int n)
 {
@@ -167,15 +176,16 @@ static void Draw(void*)
     else
     {
         const char* it[8]; int val[8], n = 0; it[n] = "Kapalı"; val[n++] = 0; if (fgIn) { it[n] = "Oyunun kendi ayarı"; val[n++] = -1; } it[n] = "2x"; val[n++] = 2; if (fgOut != 1) { static const char* x[] = { "3x", "4x", "5x", "6x" }; for (int i = 0; i < 4; i++) { it[n] = x[i]; val[n++] = i + 3; } }
-        int now = Mode(), at = -1; for (int i = 0; i < n; i++) if (val[i] == now) at = i; if (api->Combo("Çarpan", &at, it, n, 0)) SetMode(val[at]); api->ItemTooltip("Oyun son seçtiğin çarpanla açılır.");
-        if (fgOut == 2 && control) { static const char* m[] = { "Normal", "Hafif", "B", "NVIDIA App'teki" }; static const int v[] = { 1, 3, 2, 0 }; int k = -1; for (int i = 0; i < 4; i++) if (v[i] == fgModel) k = i; if (api->Combo("Kare üretimi modeli", &k, m, 4, 0)) { char q[8]; snprintf(q, 8, "%d", v[k]); Put("dlssgPreset", q); Read(true); later = 1; } api->ItemTooltip("Normal: daha temiz görüntü. Hafif: daha çok kare."); }
+        int now = Mode(), at = -1; for (int i = 0; i < n; i++) if (val[i] == now) at = i; if (api->Combo("Çarpan", &at, it, n, 0)) SetMode(val[at]); api->ItemTooltip(thru ? "Oyunun grafik ayarlarında DLSS Kare Üretimi açık olmalı." : "Oyun son seçtiğin çarpanla açılır.");
+        if (thru && now != 0) { if (runs) { snprintf(s, sizeof s, "Çalışıyor, %dx", runN > 6 ? 6 : runN); api->TextColored(0.42f, 0.8f, 0.37f, 1, s); } else api->TextColored(1, 0.78f, 0.25f, 1, "Oyunun grafik ayarlarından DLSS Kare Üretimi'ni aç. Açıksa oyunda birkaç saniye bekle."); }
+        if (fgOut == 2 && control) { static const char* m[] = { "A (kaliteli)", "B", "C (hızlı)", "NVIDIA App'teki" }; static const int v[] = { 1, 2, 3, 0 }; int k = -1; for (int i = 0; i < 4; i++) if (v[i] == fgModel) k = i; if (api->Combo("Kare üretimi modeli", &k, m, 4, 0)) { char q[8]; snprintf(q, 8, "%d", v[k]); Put("dlssgPreset", q); Read(true); if (!liveModel) later = 1; } api->ItemTooltip("A: daha temiz görüntü. B: yazı ve harita daha net. C: daha çok kare. Oyun açıkken değişir."); }
     }
     if (fgOut)
     {
         api->Section("Ham kare sınırı"); static const int v[] = { 0, 30, 40, 50, 60, 70, 80, 90, 100, 120 }; const char* it[11]; static char t[11][24]; int now = Limit(), at = -1, n = 10;
         for (int i = 0; i < 10; i++) { snprintf(t[i], 24, v[i] ? "%d kare" : "Sınır yok", v[i]); it[i] = t[i]; if (v[i] == now) at = i; } if (at < 0) { snprintf(t[10], 24, "%d kare", now); it[10] = t[10]; at = 10; n = 11; }
-        api->Disabled(!raw); if (api->Combo("Oyunun çizdiği kare", &at, it, n, 0) && at < 10) SetLimit(v[at]); api->Disabled(false); int m = Mode();
-        if (!raw) api->TextDisabled("Sınırı KareKat'tan bir kez seç, sonra buradan değiştirirsin."); else if (now > 0 && m >= 2) { snprintf(s, sizeof s, "%d ham kare, %dx ile ekranda %d.", now, m, now * m); api->TextDisabled(s); } else api->TextDisabled("Kare üretimi eklenmeden önceki kare. Kare üretimi kapalıyken de geçerli.");
+        bool can = raw != thru; api->Disabled(!can); if (api->Combo("Oyunun çizdiği kare", &at, it, n, 0) && at < 10) SetLimit(v[at]); api->Disabled(false); int m = Mode();
+        if (!can) api->TextDisabled(thru ? "Sınır için oyunu kapat, KareKat'ı bir kez aç." : "Sınırı KareKat'tan bir kez seç, sonra buradan değiştirirsin."); else if (now > 0 && m >= 2) { snprintf(s, sizeof s, "%d ham kare, %dx ile ekranda %d.", now, m, now * m); api->TextDisabled(s); } else api->TextDisabled("Kare üretimi eklenmeden önceki kare. Kare üretimi kapalıyken de geçerli.");
     }
     api->Section("DLSS"); { static const char* m[] = { "Oyun seçsin", "J", "K", "L", "M" }; static const int v[] = { 0, 10, 11, 12, 13 }; int now = Preset(), k = -1; for (int i = 0; i < 5; i++) if (v[i] == now) k = i; if (api->Combo("DLSS modeli", &k, m, 5, 0)) SetPreset(v[k]); api->ItemTooltip("Kalite ve Dengeli'de K, Performans'ta M, Ultra Performans'ta L önerilir."); }
     api->Section("DLSS 5");
@@ -193,7 +203,7 @@ static void Draw(void*)
         api->Disabled(!d5);
         static const float L[3][4] = { { 50, 0, 100, 100 }, { 100, 0, 100, 100 }, { 100, 1, 150, 150 } }; int k = 3; for (int i = 0; i < 3; i++) if (same && d5Model == (int)L[i][1] && (int)(d5All + .5f) == (int)L[i][0] && (int)(d5Detail + .5f) == (int)L[i][2] && (int)(d5Tone + .5f) == (int)L[i][3]) k = i;
         static const char* g[] = { "Hafif", "Dengeli (önerilen)", "Güçlü", "Özel" }; if (api->Combo("Görünüm", &k, g, k == 3 ? 4 : 3, 0) && k < 3) { char q[8]; snprintf(q, 8, "%d", (int)L[k][1]); PutF("dlss5OverallIntensity", L[k][0] / 100); Put("dlss5Model", q); PutF("dlss5StructureIntensity", L[k][2] / 100); PutF("dlss5ToneIntensity", L[k][3] / 100); Put("dlss5CharacterIntensity", "-1"); Read(true); }
-        static const char* m[] = { "Model A", "Model B", "Model C" }; if (api->Combo("Model", &d5Model, m, 3, 0)) { char q[8]; snprintf(q, 8, "%d", d5Model); Put("dlss5Model", q); Read(true); }
+        static const char* m[] = { "A: Nötr", "B: Zengin", "C: Yumuşak" }; if (api->Combo("Model", &d5Model, m, 3, 0)) { char q[8]; snprintf(q, 8, "%d", d5Model); Put("dlss5Model", q); Read(true); }
         // Kaydırırken dosyadan gelen değer sürgüyü geri çekmesin: bırakılınca yazılır.
         struct { const char* n; float* v; const char* key; float max; } sl[] = { { "Yoğunluk", &d5All, "dlss5OverallIntensity", 100 }, { "Ayrıntı", &d5Detail, "dlss5StructureIntensity", 200 }, { "Işık ve ton", &d5Tone, "dlss5ToneIntensity", 200 }, { "Yüz ve ten", &d5Face, "dlss5CharacterIntensity", 200 } };
         for (int i = 0; i < 4; i++) { if (i == 3) { bool b = same; if (api->Checkbox("Yüz ve ten ayrıntı ile aynı", &b)) { if (b) Put("dlss5CharacterIntensity", "-1"); else PutF("dlss5CharacterIntensity", d5Detail / 100); Read(true); } if (same) break; } if (api->SliderFloat(sl[i].n, sl[i].v, 0, sl[i].max, "%%%.0f")) readAt = GetTickCount(); if (api->ItemDeactivatedAfterEdit()) { PutF(sl[i].key, *sl[i].v / 100); Read(true); } }
@@ -210,7 +220,7 @@ static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
     Sleep(1500); Locate(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d, ham=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld", ok, offFg, offNv, offXe, offLim, offOver, raw, firstTab != 0, live, doors, grown); api->Log(self, OptiLog_Info, s); return 0;
+    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, firstTab != 0, live, doors, grown); api->Log(self, OptiLog_Info, s); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {

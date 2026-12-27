@@ -202,4 +202,4 @@ OptiScaler, yapımcılarının GPL-3.0 lisanslı programıdır: https://github.c
 
 Ham kare sınırı seçilen oyunlarda kurulan kopyada dört yer daha değişir: `FrameLimit::sleep` sınırı üretilen kare sayısıyla çarpmaz, `ReflexHooks::update` ve `InputCommon::update` sınırı sürücüye vermez, `FGHooks` oyunun her karesinde bu beklemeyi çalıştırır. Yazarların dosyaları depoda değiştirilmeden durur.
 
-Oyun içi KareKat menüsü ayrı bir eklentidir (`KareKat.asi`), OptiScaler'ın eklenti arayüzünü (`optiscaler_plugin.h`, MIT) kullanır. Kaynağı kaynak ZIP'inde `Menu.cpp`. Çarpanı, kare sınırını ve DLSS modelini OptiScaler'ın bellekteki ayarlarından değiştirir. Derlemek için: `zig c++ -target x86_64-windows-gnu -O2 -s -shared -fno-exceptions -fno-rtti -o KareKat.asi Menu.cpp`
+Oyun içi KareKat menüsü ayrı bir eklentidir (`KareKat.asi`), OptiScaler'ın eklenti arayüzünü (`optiscaler_plugin.h`, MIT) kullanır. Kaynağı `uygulama/menu/Menu.cpp`. Çarpanı, kare sınırını ve DLSS modelini OptiScaler'ın bellekteki ayarlarından değiştirir. Derlemek için: `zig c++ -target x86_64-windows-gnu -O2 -s -shared -fno-exceptions -fno-rtti -o KareKat.asi Menu.cpp`

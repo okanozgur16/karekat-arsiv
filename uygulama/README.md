@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.9.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.9.exe)
+**İndir:** [KareKatKurulum-4.10.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.10.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.10
+
+* Yeni: ham kare sınırı. Oyunun gerçek karesini 30-90 arasında sabitle, kare üretimi katlasın (60, 2x'te 120)
+* Çarpan son bıraktığın yerde kalıyor: 4x bıraktıysan oyun 4x açılıyor
+* Oyun içi menü her oyunda açılıyor: MFG-Unlocker'ın menüsü açılamıyorsa KareKat OptiScaler'ınkine geçiyor
+* Ayarlar'a oyun içi menü seçimi geldi
+* Assassin's Creed Odyssey gibi oyunlara OptiScaler'ın uyumlu hali kuruluyor (denemelik)
+* OptiScaler inik olduğu halde "Henüz inmedi" yazması düzeltildi
 
 ### 4.9
 
@@ -156,3 +165,7 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 * Kaydırma ve geçişler ekranın yenileme hızında çalışıyor
 * Çalışan modun "çalışmadı" görünmesi düzeltildi (Bannerlord)
 * Sayfaların geç açılması düzeltildi
+
+## OptiScaler hakkında
+
+OptiScaler, yapımcılarının GPL-3.0 lisanslı programıdır: https://github.com/optiscaler/OptiScaler. DirectX 11.0 isteyen bazı oyunlarda (Assassin's Creed Odyssey) KareKat, bilgisayardaki OptiScaler.dll'in bir kopyasında iki atlamayı değiştirir: `D3D_FEATURE_LEVEL_11_0` isteğini 11.1'e yükselten adım çalışmaz (`hkD3D11CreateDevice`, `hkD3D11CreateDeviceAndSwapChain`). Bu, OptiScaler'ın kendi `SkipD3D11FeatureLevelElevation` seçeneğiyle aynı iştir.

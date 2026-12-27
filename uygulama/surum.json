@@ -1,15 +1,15 @@
 {
- "surum": "4.9",
+ "surum": "4.10",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.9.exe",
- "boyut": 1963520,
- "sha256": "988e9592a1afa645632830c2715f53c84dd1dbfb674c79b1ca58b897ae170368",
+ "dosya": "KareKatKurulum-4.10.exe",
+ "boyut": 1981440,
+ "sha256": "95db3fa86193b7b90b61dbb55aad4d120de7632cc291d7500c8668e32242314d",
  "yenilikler": [
-  "OptiScaler'da MFG-Unlocker'ın sade menüsü artık çarpanı da değiştiriyor: kaç x, model ve DLSS 5 tek yerde",
-  "Çarpana \"Oyundan seçilsin\" eklendi ve önerilen o: 2x'te takılı kalmaz, oyunda 6x'e kadar değişir",
-  "Intel ve AMD seçilince OptiScaler'ın kendi menüsü açılıyor",
-  "Assassin's Creed Odyssey'de \"Unable to create a DX11 D3D Device\" hatası: bu oyuna artık OptiScaler kurulmuyor, MFG-Unlocker öneriliyor",
-  "OptiScaler ile açılmayan başka oyunları da KareKat kendisi anlıyor",
-  "OptiScaler'ın menüsünden Intel'in modeline geçilince KareKat artık NVIDIA değil Intel yazıyor"
+  "Yeni: ham kare sınırı. Oyunun gerçek karesini 30-90 arasında sabitle, kare üretimi katlasın (60, 2x'te 120)",
+  "Çarpan son bıraktığın yerde kalıyor: 4x bıraktıysan oyun 4x açılıyor",
+  "Oyun içi menü her oyunda açılıyor: MFG-Unlocker'ın menüsü açılamıyorsa KareKat OptiScaler'ınkine geçiyor",
+  "Ayarlar'a oyun içi menü seçimi geldi",
+  "Assassin's Creed Odyssey gibi oyunlara OptiScaler'ın uyumlu hali kuruluyor (denemelik)",
+  "OptiScaler inik olduğu halde \"Henüz inmedi\" yazması düzeltildi"
  ]
 }

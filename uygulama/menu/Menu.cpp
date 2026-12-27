@@ -174,7 +174,7 @@ static void Follow()
 static int Preset() { if (live && offPre > 0) return GetB(offOver) ? GetI(offPre) : 0; wchar_t v[32]; IniGet(L"DLSS", L"RenderPresetOverride", v, 32); if (wcscmp(v, L"true")) return 0; IniGet(L"DLSS", L"RenderPresetForAll", v, 32); return (int)wcstol(v, 0, 10); }
 static void SetPreset(int n)
 {
-    if (live && offPre > 0) { Set4(offPre, &n); SetB(offOver, n != 0); Keep(); if (!OPTI_API_HAS(api, ReInitUpscalers) || !api->ReInitUpscalers(self)) later = 1; return; }
+    if (live && offPre > 0) { Set4(offPre, &n); SetB(offOver, n != 0); Keep(); later = 1; return; }      // ReInitUpscalers çağrılmaz: OptiScaler DLSS'i yanlış giriş boyutuyla yeniden kuruyor, görüntü bozuluyordu (KCD2)
     wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"DLSS", L"RenderPresetOverride", n ? L"true" : L"auto"); IniSet(L"DLSS", L"RenderPresetForAll", n ? s : L"auto"); later = 1;
 }
 static void Copy1(const wchar_t* from, const wchar_t* dir, const wchar_t* name) { wchar_t t[MAX_PATH * 4]; swprintf(t, MAX_PATH * 4, L"%ls\\%ls", dir, name); CopyFileW(from, t, FALSE); }

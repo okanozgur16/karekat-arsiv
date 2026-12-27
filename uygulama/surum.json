@@ -1,17 +1,13 @@
 {
- "surum": "4.20",
+ "surum": "4.21",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.20.exe",
- "boyut": 2233856,
- "sha256": "57a3553015834bf909b03bbe8486d7e98bd267a111b12e3ee7fa53671f287f34",
+ "dosya": "KareKatKurulum-4.21.exe",
+ "boyut": 2241536,
+ "sha256": "ea16d4b05ef1dafddcc79802b1fa5c28f5f3ae3b17727026a3c6780d7b3049f9",
  "yenilikler": [
-  "Seçtiğin çarpan oyunda ezilmiyor: OptiScaler'da \"Hep 4x\" seçince oyun 2x istese de 4x çalışır. Kurulu oyunlar kendiliğinden düzelir.",
-  "Ham kare sınırı, oyun çarpanı kendisi değiştirse ya da kare üretimini kapatsa da yerinde kalır.",
-  "Yeni: Akıcılık. Son oyunda takılmanın sebebini bulur (dolan ekran kartı belleği, yetişemeyen kart, fazla çarpan) ve tek tuşla düzeltir. Oyunun Kare üretimi sekmesinde.",
-  "DLSS 5 çözünürlüğü seçilebiliyor: düşürünce daha az kare ve bellek yer, titretmez.",
-  "Panel kısayolunu istediğin tuş yap: Ayarlar'dan, oyunun sayfasından ya da panelin içinden.",
-  "Paneli tek bir oyunda ya da tamamen kapatabilirsin. Kapalıysa oyunun Genel sayfasında yazar.",
-  "Panel daha hızlı açılır ve seçimlere hemen cevap verir. V-Sync, DLSS 5 çözünürlüğü ve önerilen ham kare eklendi."
+  "GTA V: BattlEye'yi Rockstar Games Launcher'dan kapatıp hikâye oynuyorsan OptiScaler ve DLSS 5 dahil hepsi kurulabilir. KareKat kapalı olduğunu kendisi görür.",
+  "Hikâye oynarken KareKat artık kilitlenmiyor, panel de açılıyor. Yalnızca BattlEye çalışıyorsa kilitlenir.",
+  "Mod kuruluyken BattlEye açılırsa hemen uyarır, oyun kapanınca modu kaldırmayı sorar."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

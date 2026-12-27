@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.20.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.20.exe)
+**İndir:** [KareKatKurulum-4.21.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.21.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,12 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.21
+
+* GTA V: BattlEye'yi Rockstar Games Launcher'dan kapatıp hikâye oynuyorsan OptiScaler ve DLSS 5 dahil hepsi kurulabilir. KareKat kapalı olduğunu kendisi görür.
+* Hikâye oynarken KareKat artık kilitlenmiyor, panel de açılıyor. Yalnızca BattlEye çalışıyorsa kilitlenir.
+* Mod kuruluyken BattlEye açılırsa hemen uyarır, oyun kapanınca modu kaldırmayı sorar.
 
 ### 4.20
 

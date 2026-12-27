@@ -1,13 +1,13 @@
 {
- "surum": "4.27",
+ "surum": "4.28",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.27.exe",
- "boyut": 2280448,
- "sha256": "e773cd67099dbc7ff906e342b69f590ee6e0c92616cfb34efb16d9adb1acfca7",
+ "dosya": "KareKatKurulum-4.28.exe",
+ "boyut": 2289664,
+ "sha256": "28a49aa991877f869f171a40c97d3f2e51f23c4914e26a5a3b5a6a1dbcae2d16",
  "yenilikler": [
-  "Gönderdiğin sorunlar, KareKat'ı geliştirenlerin ekranında artık hemen görünür.",
-  "Bulunan sebep bildirimin yanına yazılır, sorunlar daha çabuk düzelir.",
-  "Gidenlerde değişiklik yok: yalnızca sen \"Logları gönder\"e basınca gider, kullanıcı adın ve klasör yolların çıkarılır."
+  "\"Sorun bildir\" sayfasında o gün kaç bildirim hakkının kaldığı yazıyor. Günlük sınır 10 oldu.",
+  "Güncellemeler artık kartına göre gelir: AMD için çıkan sürüm yalnızca AMD kullananlara, NVIDIA için çıkan yalnızca NVIDIA kullananlara haber verilir.",
+  "Oyunun kendi DLSS dosyası silinirse KareKat haber verir, \"Geri indir\" ile NVIDIA'nın GitHub sayfasından geri getirir."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

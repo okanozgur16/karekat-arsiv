@@ -205,11 +205,12 @@ static void Draw(void*)
     api->TextDisabled("Seçimler kendiliğinden kaydedilir. Backspace ile kapanır.");
 }
 
+static int doors; static volatile LONG grown;      // Widen: kaç yerden bağlandı, kaç yığın büyütüldü
 static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
     Sleep(1500); Locate(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d, ham=%d, ilk sayfa=%d, canli=%d", ok, offFg, offNv, offXe, offLim, offOver, raw, firstTab != 0, live); api->Log(self, OptiLog_Info, s); return 0;
+    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d, ham=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld", ok, offFg, offNv, offXe, offLim, offOver, raw, firstTab != 0, live, doors, grown); api->Log(self, OptiLog_Info, s); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {
@@ -219,4 +220,22 @@ extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, Opt
     wchar_t e[MAX_PATH]; GetModuleFileNameW(0, e, MAX_PATH); auto n = wcsrchr(e, L'\\'); wcscpy(Exe, n ? n + 1 : L"oyun"); auto d = wcsrchr(Exe, L'.'); if (d) *d = 0;
     HANDLE t = CreateThread(0, 0, Start, 0, 0, 0); if (t) CloseHandle(t); return t != 0;
 }
-BOOL WINAPI DllMain(HINSTANCE h, DWORD why, LPVOID) { if (why == DLL_PROCESS_ATTACH) { me = h; DisableThreadLibraryCalls(h); } return TRUE; }
+// RTX 20 ve 30 (KareKat yanımıza karekat-yigin.txt koyduysa): Unreal'ın görüntü iş parçacığının yığını 512 KB. NVIDIA'nın kare üretimi oraya sığmıyor;
+// OptiScaler daha büyük bir yığına atlayınca da MFG-Unlocker isteği Streamline'dan geliyor saymayıp geri çeviriyor (RoboCop, RTX 3070, 27 Aralık 2026).
+// Oyunun açtığı küçük yığınlar baştan 2 MB ayrılır: yalnızca adres yeridir, bellek kullanıldıkça harcanır. Oyunun dosyasına dokunulmaz.
+typedef HANDLE(WINAPI* MakeThread)(LPSECURITY_ATTRIBUTES, SIZE_T, LPTHREAD_START_ROUTINE, LPVOID, DWORD, LPDWORD);
+static MakeThread make; static const SIZE_T Room = 2 << 20;
+static HANDLE WINAPI Roomy(LPSECURITY_ATTRIBUTES a, SIZE_T n, LPTHREAD_START_ROUTINE f, LPVOID p, DWORD flags, LPDWORD id)
+{
+    if (n && n < Room && (flags & STACK_SIZE_PARAM_IS_A_RESERVATION)) { n = Room; InterlockedIncrement(&grown); } return make(a, n, f, p, flags, id);
+}
+static void Widen()
+{
+    wchar_t f[MAX_PATH * 2]; DWORD k = GetModuleFileNameW(me, f, MAX_PATH); auto q = k ? wcsrchr(f, L'\\') : 0; if (!q) return; wcscpy(q + 1, L"karekat-yigin.txt"); if (GetFileAttributesW(f) == INVALID_FILE_ATTRIBUTES) return;
+    make = (MakeThread)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "CreateThread"); auto b = (uint8_t*)GetModuleHandleW(0); if (!make || !b) return;
+    auto nt = (IMAGE_NT_HEADERS*)(b + ((IMAGE_DOS_HEADER*)b)->e_lfanew); auto d = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT]; if (!d.VirtualAddress) return; DWORD all = nt->OptionalHeader.SizeOfImage;
+    for (auto i = (IMAGE_IMPORT_DESCRIPTOR*)(b + d.VirtualAddress); i->Name && i->FirstThunk && i->Name < all && i->FirstThunk < all; i++)
+        for (auto t = (void**)(b + i->FirstThunk); *t; t++)
+            if (*t == (void*)make) { DWORD old; if (VirtualProtect(t, 8, PAGE_READWRITE, &old)) { *t = (void*)&Roomy; VirtualProtect(t, 8, old, &old); doors++; } }
+}
+BOOL WINAPI DllMain(HINSTANCE h, DWORD why, LPVOID) { if (why == DLL_PROCESS_ATTACH) { me = h; DisableThreadLibraryCalls(h); Widen(); } return TRUE; }

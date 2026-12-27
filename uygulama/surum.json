@@ -1,19 +1,19 @@
 {
- "surum": "4.16",
+ "surum": "4.17",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.16.exe",
- "boyut": 2117632,
- "sha256": "6f9dbef871d4ad40ab36ba61c4d39166b86efbe25804402bf65742e18ba3b192",
+ "dosya": "KareKatKurulum-4.17.exe",
+ "boyut": 2146304,
+ "sha256": "93c1fe8f870921c5ec3229a1ee014d481301c2a5c7de9bf7e0fd0b6afc5b6aab",
  "yenilikler": [
-  "\"Sorun bildir\" açıldı: loglar tek tuşla kendiliğinden gidiyor",
-  "Yeni sürüm uyarısı artık OptiScaler için de çıkıyor",
-  "DLSS 5'e Titremeyi azalt seçeneği geldi, oyun içi menüde de var",
-  "OptiScaler'da da eski sürüme dönebilirsin: Mod sürümleri > OptiScaler",
-  "MFG-Unlocker'ı güncelleyince ya da eskiye dönünce OptiScaler'lı oyunlar değişmiyordu, düzeltildi",
-  "Kare üretimi başlamadığı halde \"çalıştı\" yazabiliyordu, artık nedenini yazıyor",
-  "MFG-Unlocker 1.8.2 ve ona uygun yeni OptiScaler eklendi",
-  "Yeni OptiScaler KareKat'a tam uymuyorsa geçmeden önce söyleniyor",
-  "Kare üretimi hata verdiği halde çalıştı yazabiliyordu, düzeltildi"
+  "AMD desteği geldi: RX 6000, 7000 ve 9000 kartlarda OptiScaler ile kare üretimi",
+  "KareKat kendiliğinden güncellenmiyor, yalnızca ekranda haber veriyor",
+  "Seçtiğin mod sürümü kurulu bütün oyunlara geçiyor ve denetleniyor, açık oyun kapanınca geçiyor",
+  "Mod sürümlerinin yenilikleri Türkçe: güncelleme uyarısında, eski sürümlerde ve yeni çıkanlarda",
+  "Bilerek seçtiğin eski sürüm yenisiyle değiştirilmiyor",
+  "Kare üretimi başlamayan oyunu KareKat kendisi düzeltiyor",
+  "RTX 20 ve 30: OptiScaler'da kare üretimi \"açık\" görünüp başlamıyordu, düzeltildi. Yine olmazsa SM86'ya geçiyor",
+  "DLSS 5'in titreme yapabilen ayarları kurulu oyunlarda da düzeltiliyor",
+  "DLSS 5 artık sabit çözünürlükte çalışıyor, RTX 40 ve üstünde her karede"
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

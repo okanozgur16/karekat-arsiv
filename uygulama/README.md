@@ -2,15 +2,27 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.16.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.16.exe)
+**İndir:** [KareKatKurulum-4.17.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.17.exe)
 
-Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
+Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
 Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sürücü. Çevrim içi ve hile korumalı oyunlar kilitli gelir.
 
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.17
+
+* AMD desteği geldi: RX 6000, 7000 ve 9000 kartlarda OptiScaler ile kare üretimi
+* KareKat kendiliğinden güncellenmiyor, yalnızca ekranda haber veriyor
+* Seçtiğin mod sürümü kurulu bütün oyunlara geçiyor ve denetleniyor, açık oyun kapanınca geçiyor
+* Mod sürümlerinin yenilikleri Türkçe: güncelleme uyarısında, eski sürümlerde ve yeni çıkanlarda
+* Bilerek seçtiğin eski sürüm yenisiyle değiştirilmiyor
+* Kare üretimi başlamayan oyunu KareKat kendisi düzeltiyor
+* RTX 20 ve 30: OptiScaler'da kare üretimi "açık" görünüp başlamıyordu, düzeltildi. Yine olmazsa SM86'ya geçiyor
+* DLSS 5'in titreme yapabilen ayarları kurulu oyunlarda da düzeltiliyor
+* DLSS 5 artık sabit çözünürlükte çalışıyor, RTX 40 ve üstünde her karede
 
 ### 4.16
 
@@ -22,7 +34,6 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 * Kare üretimi başlamadığı halde "çalıştı" yazabiliyordu, artık nedenini yazıyor
 * MFG-Unlocker 1.8.2 ve ona uygun yeni OptiScaler eklendi
 * Yeni OptiScaler KareKat'a tam uymuyorsa geçmeden önce söyleniyor
-* Kare üretimi hata verdiği halde çalıştı yazabiliyordu, düzeltildi
 
 ### 4.15
 

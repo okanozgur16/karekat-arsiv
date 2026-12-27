@@ -1,12 +1,16 @@
 {
- "surum": "4.12",
+ "surum": "4.13",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.12.exe",
- "boyut": 1985024,
- "sha256": "8fa1f836defff411d6601ad3fb13b4479fe0ce82e8ae6158ad9989dd1761e18f",
+ "dosya": "KareKatKurulum-4.13.exe",
+ "boyut": 2001920,
+ "sha256": "d366cb9c63d5d3448125dc2c0e2ef683d85e98e3181a913860455e4284f8a1b5",
  "yenilikler": [
-  "Ham kare sınırı düzeltildi: 60 seçince çarpan ne olursa olsun oyun 60 kare çiziyor, kare üretimi kapalıyken de",
-  "Sınır koyduğun OptiScaler'lı oyunlar kendiliğinden düzeliyor",
-  "OptiScaler ile hiç açılmayan oyunda KareKat MFG-Unlocker'ı öneriyor"
+  "DLSS'i olmayan oyunlarda OptiScaler'ın \"No DLSSG Support\" hatası düzeltildi, gri kalan oyunlarda yeniden seçilebiliyor",
+  "MFG-Unlocker menüsünün açılamadığı oyunlar baştan tanınıyor: orada OptiScaler öneriliyor, menü Backspace ile geliyor",
+  "Menüsüz \"yalnızca DLSS 5\" kurulumuna \"Menü ve kare üretimi ekle\" düğmesi geldi",
+  "Vulkan ile açılan ama DirectX 12'ye geçebilen oyunlarda da OptiScaler var, Red Dead Redemption 2'yi KareKat kendisi geçiriyor",
+  "Ham kare sınırı MFG-Unlocker menüsü seçiliyken de aynı şekilde tutuyor",
+  "Smooth Motion açıkken DLSS 5'in oyunu kapatmasına karşı uyarı",
+  "Sol menüye Yenilikler geldi: sürüme basınca neyin değiştiğini görürsün"
  ]
 }

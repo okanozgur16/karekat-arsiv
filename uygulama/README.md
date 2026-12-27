@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.12.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.12.exe)
+**İndir:** [KareKatKurulum-4.13.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.13.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,16 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.13
+
+* DLSS'i olmayan oyunlarda OptiScaler'ın "No DLSSG Support" hatası düzeltildi, gri kalan oyunlarda yeniden seçilebiliyor
+* MFG-Unlocker menüsünün açılamadığı oyunlar baştan tanınıyor: orada OptiScaler öneriliyor, menü Backspace ile geliyor
+* Menüsüz "yalnızca DLSS 5" kurulumuna "Menü ve kare üretimi ekle" düğmesi geldi
+* Vulkan ile açılan ama DirectX 12'ye geçebilen oyunlarda da OptiScaler var, Red Dead Redemption 2'yi KareKat kendisi geçiriyor
+* Ham kare sınırı MFG-Unlocker menüsü seçiliyken de aynı şekilde tutuyor
+* Smooth Motion açıkken DLSS 5'in oyunu kapatmasına karşı uyarı
+* Sol menüye Yenilikler geldi: sürüme basınca neyin değiştiğini görürsün
 
 ### 4.12
 

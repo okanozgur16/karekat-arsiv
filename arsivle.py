@@ -29,6 +29,15 @@ ACIK = [
     # RenoDX her gün yeni derleme yayımlıyor: yalnızca DLSS parçaları, en çok ayda bir saklanır.
     {"ad": "RenoDX", "depo": "clshortfuse/renodx", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"^renodx-dlss[\w\-+.]*\.addon(64|32)$", "gunluk": True},
 ]
+# KareKat'ın kurduğu belirli sürümler: yapımcı silse bile kalsın. Dosya, KareKat'ın beklediği özetle birebir aynıysa saklanır.
+SABIT = [
+    {"ad": "OptiScaler", "etiket": "karekat-optiscaler-10.0-20261219", "depo": "optiscaler/OptiScaler", "lisans": "GPL-3.0", "metin": "GNU GENERAL PUBLIC LICENSE",
+     "adres": "https://github.com/optiscaler/OptiScaler-nightly/releases/download/nightly-20261219/OptiScaler_v10.0.0-pre1_20261219_b5b4ec1c.7z",
+     "sha256": "5de9662ed36ba40817214f67ac1383e1ed10b7b977516d24d2235786922b5718", "kaynak": "b5b4ec1c"},
+    {"ad": "OptiScaler (MFG-Unlocker derlemesi)", "etiket": "karekat-optiscaler-mfgunlocker-v1.8.1", "depo": "dashdogy/OptiScaler", "lisans": "GPL-3.0", "metin": "GNU GENERAL PUBLIC LICENSE",
+     "adres": "https://github.com/dashdogy/OptiScaler/releases/download/mfgunlocker-v1.8.1/OptiScaler.dll",
+     "sha256": "4851a6933f039a6048ff4adc04fc360782848dc2b15f94636aa23f09ffa13484", "kaynak": "mfgunlocker-v1.8.1"},
+]
 YASAK = re.compile(r"^(nvngx_[\w.\-]+\.(dll|bin)|sl\.[\w.\-]+\.dll)$", re.I)
 GEREKLI = ["version.dll", "dlssg_sm86.ini", "dlssg_sm86/backend/", "dlssg_sm86/kernels/", "dlssg_sm86/runtime/"]
 ISTENEN = re.compile(r"^(version\.dll|dlssg_sm86\.ini|LICENSE\.md|THIRD_PARTY_NOTICES\.txt|alternatives/[\w\-]+\.dll|dlssg_sm86/(?!sr/|rr/|logs/|jit/)[\w\-]+/[\w\-.]+)$", re.I)
@@ -294,6 +303,33 @@ def acik_arsivle(k, durum, simdi):
     print(f"{k['ad']}: {r['tag_name']} saklandı, {len(kayit)} dosya" + (f", atlanan: {atlanan}" if atlanan else ""))
 
 
+def sabit_arsivle(k, durum, simdi):
+    """KareKat'ın kullandığı sürümü ve kaynak kodunu bir kez saklar."""
+    d = durum.setdefault("sabit", {})
+    if k["etiket"] in d:
+        return
+    lisans = base64.b64decode(api(f"/repos/{k['depo']}/license")["content"]).decode("utf-8", "replace")
+    if k["metin"].lower() not in " ".join(lisans.lower().split()):
+        raise RuntimeError("lisans metni tanınmadı")
+    commit = api(f"/repos/{k['depo']}/commits/{k['kaynak']}")["sha"]
+    with tempfile.TemporaryDirectory() as t:
+        dosya = os.path.join(t, k["adres"].rsplit("/", 1)[-1])
+        indir(k["adres"], dosya)
+        if ozet(dosya) != k["sha256"]:
+            raise RuntimeError("dosya beklenen özetle eşleşmiyor")
+        ic = icindekiler(dosya, os.path.basename(dosya))
+        if ic is None or any(YASAK.match(re.split(r"[\\/]", n)[-1]) for n in ic):
+            raise RuntimeError("NVIDIA dosyası var ya da içi okunamadı")
+        kaynak = os.path.join(t, f"kaynak-kod-{commit[:8]}.zip")
+        indir(f"https://github.com/{k['depo']}/archive/{commit}.zip", kaynak)
+        l = [(dosya, k["sha256"]), (kaynak, ozet(kaynak))]
+        kunye = (f"Bu bir yedektir, KareKat'a ait değildir.\n\nYapımcı: https://github.com/{k['depo']}\nLisans: {k['lisans']} (metni kaynak kod ZIP'inin içinde)\n"
+                 f"Kaynak kod: {commit}\nAlındığı yer: {k['adres']}\n\n" + "\n".join(f"SHA-256 {os.path.basename(y)}: {h}" for y, h in l))
+        s = surum_ac(k["etiket"], kunye, f"{k['ad']} (KareKat'ın kullandığı sürüm, yedek)")
+        d[k["etiket"]] = {"saklandi": simdi.strftime("%Y-%m-%d"), "dosyalar": [{"ad": os.path.basename(y), "sha256": h, "adres": yukle(s, y, os.path.basename(y), "application/octet-stream")["browser_download_url"]} for y, h in l]}
+    print(f"{k['ad']}: {k['etiket']} saklandı")
+
+
 def main():
     durum = oku("durum.json", {})
     turkce = oku("turkce.json", {})
@@ -310,6 +346,11 @@ def main():
         try:
             acik_arsivle(k, durum, simdi)
         except Exception as e:                  # ek yedekler asıl arşivi durdurmasın
+            print(f"::warning::{k['ad']} yedeklenemedi: {e}")
+    for k in SABIT:
+        try:
+            sabit_arsivle(k, durum, simdi)
+        except Exception as e:
             print(f"::warning::{k['ad']} yedeklenemedi: {e}")
     # GitHub 60 gün hareketsiz depoda zamanlanmış işleri durdurur; ayda bir tarih yazmak bunu önler.
     durum["son_hareket"] = simdi.strftime("%Y-%m")

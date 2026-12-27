@@ -1,14 +1,19 @@
 {
- "surum": "4.15",
+ "surum": "4.16",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.15.exe",
- "boyut": 2100224,
- "sha256": "b4df5e19ee67575d76f3355b11846445aaa1cd03aa779ed33282481a0905ab7c",
+ "dosya": "KareKatKurulum-4.16.exe",
+ "boyut": 2117632,
+ "sha256": "6f9dbef871d4ad40ab36ba61c4d39166b86efbe25804402bf65742e18ba3b192",
  "yenilikler": [
-  "DLSS'i olmayan oyunlarda (Odyssey gibi) DLSS 5 açık görünüp çalışmıyordu, düzeltildi",
-  "Kurulu oyunları KareKat açılışta kendisi düzeltiyor, yeniden kurman gerekmiyor",
-  "Oyun içi KareKat menüsü DLSS 5'in gerçekten çalışıp çalışmadığını ve nedenini yazıyor",
-  "Sol menüye Sorun bildir geldi"
+  "\"Sorun bildir\" açıldı: loglar tek tuşla kendiliğinden gidiyor",
+  "Yeni sürüm uyarısı artık OptiScaler için de çıkıyor",
+  "DLSS 5'e Titremeyi azalt seçeneği geldi, oyun içi menüde de var",
+  "OptiScaler'da da eski sürüme dönebilirsin: Mod sürümleri > OptiScaler",
+  "MFG-Unlocker'ı güncelleyince ya da eskiye dönünce OptiScaler'lı oyunlar değişmiyordu, düzeltildi",
+  "Kare üretimi başlamadığı halde \"çalıştı\" yazabiliyordu, artık nedenini yazıyor",
+  "MFG-Unlocker 1.8.2 ve ona uygun yeni OptiScaler eklendi",
+  "Yeni OptiScaler KareKat'a tam uymuyorsa geçmeden önce söyleniyor",
+  "Kare üretimi hata verdiği halde çalıştı yazabiliyordu, düzeltildi"
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

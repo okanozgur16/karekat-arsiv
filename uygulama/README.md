@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.15.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.15.exe)
+**İndir:** [KareKatKurulum-4.16.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.16.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,18 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.16
+
+* "Sorun bildir" açıldı: loglar tek tuşla kendiliğinden gidiyor
+* Yeni sürüm uyarısı artık OptiScaler için de çıkıyor
+* DLSS 5'e Titremeyi azalt seçeneği geldi, oyun içi menüde de var
+* OptiScaler'da da eski sürüme dönebilirsin: Mod sürümleri > OptiScaler
+* MFG-Unlocker'ı güncelleyince ya da eskiye dönünce OptiScaler'lı oyunlar değişmiyordu, düzeltildi
+* Kare üretimi başlamadığı halde "çalıştı" yazabiliyordu, artık nedenini yazıyor
+* MFG-Unlocker 1.8.2 ve ona uygun yeni OptiScaler eklendi
+* Yeni OptiScaler KareKat'a tam uymuyorsa geçmeden önce söyleniyor
+* Kare üretimi hata verdiği halde çalıştı yazabiliyordu, düzeltildi
 
 ### 4.15
 

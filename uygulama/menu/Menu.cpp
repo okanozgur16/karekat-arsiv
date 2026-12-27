@@ -105,7 +105,7 @@ static void IniGet(const wchar_t* sec, const wchar_t* key, wchar_t* v, int n) { 
 
 static int fgOut, fgIn;                 // 0 yok, 1 fsrfg, 2 dlssg, 3 xefg / 1 oyunun DLSS-G'si
 static bool nr, control; static DWORD readAt; static double fpsReal, fpsShown;
-static bool d5, half; static int d5Model, fgModel, sr; static int d5State = -1; static double d5Ms; static float d5All, d5Detail, d5Tone, d5Face; static bool same; static int later;      // later: yeniden açınca geçerli olacak seçim var
+static bool d5, half, calm; static int d5Model, fgModel, sr; static int d5State = -1; static double d5Ms; static float d5All, d5Detail, d5Tone, d5Face; static bool same; static int later;      // later: yeniden açınca geçerli olacak seçim var
 static char said[160]; static DWORD saidAt;
 static void Say(const char* s) { snprintf(said, sizeof said, "%s", s); saidAt = GetTickCount(); }
 
@@ -113,7 +113,7 @@ static bool there(const wchar_t* n) { wchar_t f[MAX_PATH * 2 + 64]; swprintf(f, 
 static void Read(bool force)
 {
     if (!force && GetTickCount() - readAt < 700) return; readAt = GetTickCount();
-    char* j = Load(Control); control = j != 0; if (j) { d5 = Num(j, "dlss5", 0) != 0; half = Num(j, "dlss5Boost", 0) != 0; d5Model = (int)Num(j, "dlss5Model", 0); fgModel = (int)Num(j, "dlssgPreset", 1); d5All = (float)Num(j, "dlss5OverallIntensity", 1) * 100; d5Detail = (float)Num(j, "dlss5StructureIntensity", 1) * 100; d5Tone = (float)Num(j, "dlss5ToneIntensity", 1) * 100; double f = Num(j, "dlss5CharacterIntensity", -1); same = f < 0; d5Face = same ? d5Detail : (float)f * 100; free(j); }
+    char* j = Load(Control); control = j != 0; if (j) { d5 = Num(j, "dlss5", 0) != 0; half = Num(j, "dlss5Boost", 0) != 0; calm = !half && Num(j, "dlss5ResolutionScaleAuto", 1) == 0; d5Model = (int)Num(j, "dlss5Model", 0); fgModel = (int)Num(j, "dlssgPreset", 1); d5All = (float)Num(j, "dlss5OverallIntensity", 1) * 100; d5Detail = (float)Num(j, "dlss5StructureIntensity", 1) * 100; d5Tone = (float)Num(j, "dlss5ToneIntensity", 1) * 100; double f = Num(j, "dlss5CharacterIntensity", -1); same = f < 0; d5Face = same ? d5Detail : (float)f * 100; free(j); }
     nr = there(L"nvngx_dlssnr.dll"); j = Load(Status); if (j) { fpsReal = Num(j, "realFpsMilli", 0) / 1000; fpsShown = Num(j, "dlssFpsMilli", 0) / 1000; d5State = (int)Num(j, "dlss5State", -1); d5Ms = Num(j, "dlss5GpuMs", -1); free(j); } else { fpsReal = fpsShown = 0; d5State = -1; }
 }
 static void Boot()
@@ -183,7 +183,9 @@ static void Draw(void*)
     else if (!control) api->TextDisabled("DLSS 5 ayar dosyası bulunamadı. KareKat'ta Onar'a bas.");
     else
     {
-        if (api->Checkbox("Açık", &d5)) { Put("dlss5", d5 ? "true" : "false"); Read(true); } api->SameLine(); if (api->Checkbox("Yarım hız", &half)) { Put("dlss5Boost", half ? "true" : "false"); Read(true); } api->ItemTooltip("Her iki karede bir çalışır, yük yaklaşık yarıya iner.");
+        if (api->Checkbox("Açık", &d5)) { Put("dlss5", d5 ? "true" : "false"); Read(true); } api->SameLine(); if (api->Checkbox("Yarım hız", &half)) { Put("dlss5Boost", half ? "true" : "false"); Read(true); } api->ItemTooltip("Her iki karede bir çalışır, yük yaklaşık yarıya iner. Titreme yapabilir.");
+        // Titremeye yol açabilecek iki şey: iki karede bir çalışması ve çözünürlüğünün oyun sırasında kendiliğinden inip çıkması.
+        api->SameLine(); if (api->Checkbox("Titremeyi azalt", &calm)) { if (calm) { Put("dlss5Boost", "false"); Put("dlss5ResolutionScale", "100"); } Put("dlss5ResolutionScaleAuto", calm ? "false" : "true"); Read(true); } api->ItemTooltip("DLSS 5 her karede ve sabit çözünürlükte çalışır. Biraz fps götürür.");
         // Açık olması yetmez: gerçekten işliyor mu, MFG-Unlocker'ın durum dosyası söyler.
         if (d5) { const char* w = 0; if (d5State == 2) { if (d5Ms > 0) snprintf(s, sizeof s, "Çalışıyor, kare başına %.1f ms", d5Ms); else snprintf(s, sizeof s, "Çalışıyor"); api->TextColored(0.42f, 0.8f, 0.37f, 1, s); }
             else if (d5State == 1) w = "Oyunun 3B görüntüsü bekleniyor. Kayda gir, birkaç saniye dolaş."; else if (d5State == 3) w = "Çalışmıyor: DLSS 5 dosyası yüklenmedi."; else if (d5State == 4) w = "Çalışmıyor: ekran kartı ya da sürücü kabul etmedi."; else if (d5State == 5) w = "Çalışmıyor: daha yeni bir sürücü istiyor."; else if (d5State == 6 || d5State == 7) w = "Çalışmıyor: başlatılamadı. Kayıtları sakla ve KareKat'tan bildir."; else if (d5State == 8) w = "Çalışmıyor: başka bir mod DLSS 5'i kullanıyor."; else if (d5State >= 9) w = "Çalışmıyor: oyun gereken görüntü bilgisini vermiyor.";

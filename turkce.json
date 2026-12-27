@@ -80,5 +80,224 @@
    "Daha hızlı çalışan hafif model eklendi.",
    "Dosya düzeni yenilendi, mod kendi klasörüne taşındı."
   ]
+ },
+ "mfgu-1.7.3": {
+  "uyari": null,
+  "maddeler": [
+   "DLSS kare üretimi olan oyunlarda XeMFG yine seçtiğin çarpanda çalışıyor, 2x'te takılı kalmıyor.",
+   "The Witcher 3'ün 5.02 yamasında ışın izlemeli saçlar geri geldi.",
+   "RTX 30 ve 20'de kare üretimi daha çok oyunda açılıyor.",
+   "Kare üretimi kapalıyken OptiScaler'ın XeFG'si gecikme eklemiyor."
+  ]
+ },
+ "mfgu-1.7.2": {
+  "uyari": null,
+  "maddeler": [
+   "Hata düzeltme sürümü: Cyberpunk 2077'den çıkarken yaşanan çökme ve birçok oyundaki çökmeler giderildi.",
+   "XeMFG, oyunun kendi DLSS kare üretiminin yerine geçebiliyor (deneysel).",
+   "Windows Defender'ın dosyayı yanlışlıkla virüs sanması azaltıldı."
+  ]
+ },
+ "mfgu-1.7.1": {
+  "uyari": null,
+  "maddeler": [
+   "DLSS 5 ayarlarını adla kaydedebiliyor, kodla paylaşabiliyorsun.",
+   "Menü ve DLSS 5 artık DirectX 11 oyunlarında da çalışıyor.",
+   "DLSS 5'in otomatik çözünürlüğü değişirken takılma yapmıyor.",
+   "OptiScaler'ın menüsüne MFG-Unlocker sayfası eklendi."
+  ]
+ },
+ "mfgu-1.7.0": {
+  "uyari": null,
+  "maddeler": [
+   "Menüye DLSS 5 sekmesi geldi: görünüm, yoğunluk, yüz ve ten, çözünürlük ayarları.",
+   "XeMFG artık OptiScaler olmadan da çalışabiliyor (deneysel).",
+   "XeMFG'nin kare aralıkları yeniden yapıldı, birçok oyundaki takılma gitti."
+  ]
+ },
+ "mfgu-1.6.1": {
+  "uyari": null,
+  "maddeler": [
+   "DLSS modeli RTX 50, 30 ve 20'de de oyunu kapatmadan değişiyor.",
+   "Menü RTX 50 serisini de destekliyor.",
+   "Oyun açıkken model değiştirme yalnızca DirectX 12'de var, Vulkan'da yeniden başlatmak gerekiyor."
+  ]
+ },
+ "mfgu-1.6.0": {
+  "uyari": null,
+  "maddeler": [
+   "Kare üretimi, görüntü yükseltme ve ışın yapılandırma modelleri oyun açıkken değişebiliyor.",
+   "RTX 20 için deneysel DLSS kare üretimi eklendi.",
+   "RTX 30'da kare üretimi Vulkan oyunlarına geldi.",
+   "XeMFG daha akıcı."
+  ]
+ },
+ "mfgu-1.5.0-hotfix.1": {
+  "uyari": null,
+  "maddeler": [
+   "Kare üretimini kapatıp açınca ekran kartı belleğinin dolması düzeltildi. The Witcher 3'te her seferinde yaklaşık 425 MB gidiyordu."
+  ]
+ },
+ "mfgu-1.5.0": {
+  "uyari": null,
+  "maddeler": [
+   "Modun adı Universal MFG Unlocker oldu.",
+   "OptiScaler'ın içinde eklenti olarak çalışabiliyor.",
+   "XeMFG eklendi: OptiScaler ile NVIDIA, AMD ve Intel kartlarda 2x'ten 6x'e kadar.",
+   "DLSS kare üretiminin C modeli (performans) eklendi."
+  ]
+ },
+ "mfgu-1.4.2": {
+  "uyari": null,
+  "maddeler": [
+   "The Witcher 3'ün son yamasında kaybolan ışın izlemeli saç seçeneği geri geldi.",
+   "Oyun yamalarından sonra modun çalışmaya devam etme ihtimali arttı."
+  ]
+ },
+ "mfgu-1.4.1-hotfix.1": {
+  "uyari": null,
+  "maddeler": [
+   "The Witcher 3'te ışın izlemeli saçlar ReShade ve RenoDX ile birlikte çalışıyor.",
+   "Kayıt yükleyince ya da bölge değiştirince saçların kaybolması düzeltildi."
+  ]
+ },
+ "mfgu-1.4.1": {
+  "uyari": null,
+  "maddeler": [
+   "The Witcher 3'te RTX 40 için ışın izlemeli saçlar iyileştirildi, işlemciye yükü azaldı.",
+   "Where Winds Meet'te menünün açılmaması düzeltildi.",
+   "Microsoft Flight Simulator 2024'ün mağaza sürümünde menüye tıklama düzeltildi."
+  ]
+ },
+ "mfgu-1.4.0": {
+  "uyari": null,
+  "maddeler": [
+   "The Witcher 3'e RTX 40 için ışın izlemeli saçlar geldi (deneysel).",
+   "Menüden V-Sync kapatılabiliyor.",
+   "The Witcher 3 ve Wuthering Waves'te menünün bulunamaması düzeltildi."
+  ]
+ },
+ "mfgu-1.3.3-hotfix.2": {
+  "uyari": null,
+  "maddeler": [
+   "Microsoft Flight Simulator 2024'te kaybolan menü geri geldi.",
+   "GTA V Enhanced düzeltmeleri bu sürümde de var."
+  ]
+ },
+ "mfgu-1.3.3-hotfix.1": {
+  "uyari": null,
+  "maddeler": [
+   "GTA V Enhanced'da menü ve HDR düzeltildi.",
+   "Dying Light 2 gibi oyunlar tanınıyor, Subnautica 2'nin açılışta çökmesi için düzeltme eklendi.",
+   "Her oyun için tek kayıt dosyası tutuluyor, dosyalar birikmiyor."
+  ]
+ },
+ "mfgu-1.3.3": {
+  "uyari": null,
+  "maddeler": [
+   "Oyunları çökerten eski menü baştan yapıldı.",
+   "Çarpanın 2x'te takılması, donma, titreme ve siyah ekran düzeltildi.",
+   "Yeni kurulumda çarpanı oyun belirliyor, menü ilk açılışta kendisi geliyor."
+  ]
+ },
+ "mfgu-1.3.2": {
+  "uyari": null,
+  "maddeler": [
+   "Mod ve menüsü tek dosyada birleşti.",
+   "RTX 30 desteği çok erken deneme halinde eklendi, yalnızca DirectX 12."
+  ]
+ },
+ "mfgu-1.2.1": {
+  "uyari": null,
+  "maddeler": [
+   "RTX 40'ta DLSS kare üretiminin 310.9.1 sürümü destekleniyor."
+  ]
+ },
+ "mfgu-1.2": {
+  "uyari": null,
+  "maddeler": [
+   "DirectX 12 ve Vulkan için tek mod oldu.",
+   "Oyun açıkken çarpan değiştirme, dinamik çarpan ve menü eklendi.",
+   "2x'in üstü ve Vulkan deneysel."
+  ]
+ },
+ "mfgu-1.1": {
+  "uyari": null,
+  "maddeler": [
+   "DLSS kare üretiminin 310.7 ve 310.8 sürümleri destekleniyor.",
+   "Kare üretimi dosyası öteki DLSS dosyalarıyla karıştırılmıyor."
+  ]
+ },
+ "mfgu-1.0.3": {
+  "uyari": null,
+  "maddeler": [
+   "Çarpan 2x ile 6x arasında oyun açıkken değişebiliyor.",
+   "RTX 40'ta ara karelerin yanlış zamanda gösterilmesi düzeltildi."
+  ]
+ },
+ "mfgu-1.0.0": {
+  "uyari": null,
+  "maddeler": [
+   "İlk tam sürüm, yalnızca Cyberpunk 2077 için.",
+   "Fps göstergesi düzeltildi.",
+   "2x'in üstü deneysel: bozulma, donma ya da çökme olabilir."
+  ]
+ },
+ "mfgu-0.7.0": {
+  "uyari": null,
+  "maddeler": [
+   "Deneysel 5x ve 6x eklendi. Bozulma, donma, siyah ekran ya da çökme olabilir."
+  ]
+ },
+ "mfgu-0.6.1": {
+  "uyari": null,
+  "maddeler": [
+   "Oyun açılırken kare üretiminin ilk denemede başlamaması için yeniden deneme eklendi."
+  ]
+ },
+ "0.3.5": {
+  "uyari": null,
+  "maddeler": [
+   "Menüye girince ya da çözünürlük değiştirince üretilen karelerin bozulması düzeltildi.",
+   "Bir süre oynadıktan sonra yaşanan rastgele çökmeler ve ekran kartı sıfırlanmaları için düzeltme."
+  ]
+ },
+ "0.3.4": {
+  "uyari": null,
+  "maddeler": [
+   "0.3.3'ün RTX 30'da yaptığı çökme düzeltildi. NVIDIA App'in DLSS ayarı açıkken ekran kartı sıfırlanıyordu."
+  ]
+ },
+ "0.3.3": {
+  "uyari": null,
+  "maddeler": [
+   "RTX 20 ve 30'da Final Fantasy VII Rebirth gibi oyunlar kare üretimini açılışta kapatmıyor.",
+   "0.3.2'de bildirilen titreme için düzeltme."
+  ]
+ },
+ "0.3.2": {
+  "uyari": null,
+  "maddeler": [
+   "Görüntü NVIDIA'nın kendi kare üretimiyle birebir aynı ve biraz daha hızlı."
+  ]
+ },
+ "0.3.1": {
+  "uyari": null,
+  "maddeler": [
+   "RTX 20'de kare üretiminin açılmaması düzeltildi.",
+   "Üst sınır 4x olarak geliyor."
+  ]
+ },
+ "0.3.0": {
+  "uyari": null,
+  "maddeler": [
+   "Yapımcı bu sürüm için not yazmamış."
+  ]
+ },
+ "0.1.0": {
+  "uyari": null,
+  "maddeler": [
+   "İlk sürüm. Yapımcı not yazmamış."
+  ]
  }
 }

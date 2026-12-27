@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.19.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.19.exe)
+**İndir:** [KareKatKurulum-4.20.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.20.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,16 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.20
+
+* Seçtiğin çarpan oyunda ezilmiyor: OptiScaler'da "Hep 4x" seçince oyun 2x istese de 4x çalışır. Kurulu oyunlar kendiliğinden düzelir.
+* Ham kare sınırı, oyun çarpanı kendisi değiştirse ya da kare üretimini kapatsa da yerinde kalır.
+* Yeni: Akıcılık. Son oyunda takılmanın sebebini bulur (dolan ekran kartı belleği, yetişemeyen kart, fazla çarpan) ve tek tuşla düzeltir. Oyunun Kare üretimi sekmesinde.
+* DLSS 5 çözünürlüğü seçilebiliyor: düşürünce daha az kare ve bellek yer, titretmez.
+* Panel kısayolunu istediğin tuş yap: Ayarlar'dan, oyunun sayfasından ya da panelin içinden.
+* Paneli tek bir oyunda ya da tamamen kapatabilirsin. Kapalıysa oyunun Genel sayfasında yazar.
+* Panel daha hızlı açılır ve seçimlere hemen cevap verir. V-Sync, DLSS 5 çözünürlüğü ve önerilen ham kare eklendi.
 
 ### 4.19
 

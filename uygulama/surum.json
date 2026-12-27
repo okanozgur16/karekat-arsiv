@@ -1,16 +1,17 @@
 {
- "surum": "4.19",
+ "surum": "4.20",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.19.exe",
- "boyut": 2203648,
- "sha256": "216599f176b0c28197104562d379c3cef3582c3e32ea7a6b27501b0e981aa9ae",
+ "dosya": "KareKatKurulum-4.20.exe",
+ "boyut": 2233856,
+ "sha256": "57a3553015834bf909b03bbe8486d7e98bd267a111b12e3ee7fa53671f287f34",
  "yenilikler": [
-  "KareKat paneli: oyunun üstünde Alt+K ile açılır, hangi mod kurulu olursa olsun aynıdır. Çarpan, ham kare, modeller, DLSS 5 ve durum tek yerde.",
-  "Paneldeki seçimler MFG-Unlocker ve OptiScaler'da oyundan çıkmadan geçerli olur, geri alınabilir.",
-  "Fps göstergesi: ekrandaki kare, ham kare, çarpan ve gecikme. Panelden açılır.",
-  "Ayarlar'da oyun içi arayüz seçimi: KareKat paneli, Backspace menüsü ya da MFG-Unlocker menüsü.",
-  "SM86: \"Hep 4x\" seçilince oyun 2x istese bile 4x çalışır.",
-  "Ham kare sınırı artık SM86'da da var. MFG-Unlocker'ın kendi sınırı tutmayan oyunlarda da çalışır."
+  "Seçtiğin çarpan oyunda ezilmiyor: OptiScaler'da \"Hep 4x\" seçince oyun 2x istese de 4x çalışır. Kurulu oyunlar kendiliğinden düzelir.",
+  "Ham kare sınırı, oyun çarpanı kendisi değiştirse ya da kare üretimini kapatsa da yerinde kalır.",
+  "Yeni: Akıcılık. Son oyunda takılmanın sebebini bulur (dolan ekran kartı belleği, yetişemeyen kart, fazla çarpan) ve tek tuşla düzeltir. Oyunun Kare üretimi sekmesinde.",
+  "DLSS 5 çözünürlüğü seçilebiliyor: düşürünce daha az kare ve bellek yer, titretmez.",
+  "Panel kısayolunu istediğin tuş yap: Ayarlar'dan, oyunun sayfasından ya da panelin içinden.",
+  "Paneli tek bir oyunda ya da tamamen kapatabilirsin. Kapalıysa oyunun Genel sayfasında yazar.",
+  "Panel daha hızlı açılır ve seçimlere hemen cevap verir. V-Sync, DLSS 5 çözünürlüğü ve önerilen ham kare eklendi."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

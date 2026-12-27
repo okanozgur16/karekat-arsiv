@@ -67,6 +67,9 @@ static int GetI(int o) { auto c = Cfg() + o; return I32(c[4] ? c : c + 8); }
 static float GetF(int o) { auto c = Cfg() + o; float v; memcpy(&v, c[4] ? c : c + 8, 4); return v; }
 static bool GetB(int o) { auto c = Cfg() + o; return c[1] ? c[0] : c[2]; }
 static void Set4(int o, const void* v) { auto c = Cfg() + o; c[20] = 0; memcpy(c, v, 4); c[4] = 1; }
+// Geçici değer: OptiScaler onu kullanır ama ayar dosyasına yazmaz. Kalan alanlar: 12 dosyaya yazılacak değer, 16 var mı, 20 geçici mi.
+static void SetTemp(int o, const void* v) { auto c = Cfg() + o; if (!c[20]) { memcpy(c + 12, c, 4); c[16] = c[4]; } c[20] = 1; memcpy(c, v, 4); c[4] = 1; }
+static float Chosen(int o) { auto c = Cfg() + o; if (!c[20]) return GetF(o); float v = 0; if (c[16]) memcpy(&v, c + 12, 4); return v; }
 static void SetB(int o, bool v) { auto c = Cfg() + o; c[5] = 0; c[0] = v; c[1] = 1; }
 static void Drop(int o) { auto c = Cfg() + o; c[5] = 0; c[1] = 0; }
 
@@ -76,6 +79,16 @@ static char* Load(const wchar_t* f, DWORD max = 1 << 20)
 {
     HANDLE h = CreateFileW(f, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, 0, OPEN_EXISTING, 0, 0); if (h == INVALID_HANDLE_VALUE) return 0;
     DWORD n = GetFileSize(h, 0), r = 0; char* b = n < max ? (char*)malloc(n + 1) : 0; if (b && ReadFile(h, b, n, &r, 0)) b[r] = 0; else { free(b); b = 0; } CloseHandle(h); return b;
+}
+// MFG-Unlocker'ın durumu saniyede bir bellekten okunur, dosyası 30 saniyede bir yazılır. Bellek yoksa dosya.
+static char* LoadStatus()
+{
+    FILETIME c, x, k, u; if (!GetProcessTimes(GetCurrentProcess(), &c, &x, &k, &u)) return Load(Status);
+    unsigned long long birth = ((unsigned long long)c.dwHighDateTime << 32) | c.dwLowDateTime, h = 14695981039346656037ull; for (auto p = Status; *p; p++) { wchar_t w = *p == L'/' ? L'\\' : *p >= L'A' && *p <= L'Z' ? *p + 32 : *p; h ^= w; h *= 1099511628211ull; }
+    wchar_t name[128]; swprintf(name, 128, L"Local\\RTXMFG-Status-%lu-%016llX-%016llX", GetCurrentProcessId(), birth, h); HANDLE m = OpenFileMappingW(FILE_MAP_READ, FALSE, name); char* b = 0; if (!m) return Load(Status);
+    auto v = (const uint8_t*)MapViewOfFile(m, FILE_MAP_READ, 0, 0, 0);
+    if (v) { for (int i = 0; i < 4 && !b; i++) { DWORD n = *(volatile DWORD*)(v + 16); if (*(volatile DWORD*)v == 0x5354464D && n > 0 && n <= 1u << 20) { b = (char*)malloc(n + 1); memcpy(b, v + 20, n); b[n] = 0; if (*(volatile DWORD*)v != 0x5354464D || *(volatile DWORD*)(v + 16) != n) { free(b); b = 0; } } if (!b) Sleep(1); } UnmapViewOfFile(v); }
+    CloseHandle(m); return b ? b : Load(Status);
 }
 static bool Save(const wchar_t* f, const char* s)
 {
@@ -105,7 +118,7 @@ static void IniGet(const wchar_t* sec, const wchar_t* key, wchar_t* v, int n) { 
 
 static int fgOut, fgIn;                 // 0 yok, 1 fsrfg, 2 dlssg, 3 xefg / 1 oyunun DLSS-G'si
 static bool nr, control, runs; static int runN; static DWORD readAt; static double fpsReal, fpsShown;
-static bool d5, half, calm; static int d5Model, fgModel, sr; static int d5State = -1; static double d5Ms; static float d5All, d5Detail, d5Tone, d5Face; static bool same; static int later;      // later: yeniden açınca geçerli olacak seçim var
+static bool d5, half, calm, ever; static int d5Scale = 100; static int d5Model, fgModel, sr; static int d5State = -1; static double d5Ms; static float d5All, d5Detail, d5Tone, d5Face; static bool same; static int later;      // later: yeniden açınca geçerli olacak seçim var
 static bool liveModel = true; static char said[160]; static DWORD saidAt;
 static void Say(const char* s) { snprintf(said, sizeof said, "%s", s); saidAt = GetTickCount(); }
 
@@ -113,14 +126,14 @@ static bool there(const wchar_t* n) { wchar_t f[MAX_PATH * 2 + 64]; swprintf(f, 
 static void Read(bool force)
 {
     if (!force && GetTickCount() - readAt < 700) return; readAt = GetTickCount();
-    char* j = Load(Control); control = j != 0; if (j) { d5 = Num(j, "dlss5", 0) != 0; half = Num(j, "dlss5Boost", 0) != 0; calm = !half && Num(j, "dlss5ResolutionScaleAuto", 1) == 0; d5Model = (int)Num(j, "dlss5Model", 0); fgModel = (int)Num(j, "dlssgPreset", 1); d5All = (float)Num(j, "dlss5OverallIntensity", 1) * 100; d5Detail = (float)Num(j, "dlss5StructureIntensity", 1) * 100; d5Tone = (float)Num(j, "dlss5ToneIntensity", 1) * 100; double f = Num(j, "dlss5CharacterIntensity", -1); same = f < 0; d5Face = same ? d5Detail : (float)f * 100; free(j); }
-    nr = there(L"nvngx_dlssnr.dll"); j = Load(Status); if (j) { fpsReal = Num(j, "realFpsMilli", 0) / 1000; fpsShown = Num(j, "dlssFpsMilli", 0) / 1000; runN = (int)Num(j, "actualFramesPresented", 0); runs = Num(j, "appliedFrameGenerationOn", 0) != 0 && runN >= 2; liveModel = Num(j, "dlssgPresetLiveSwitch", 0) == 0 || !runs; d5State = (int)Num(j, "dlss5State", -1); d5Ms = Num(j, "dlss5GpuMs", -1); free(j); } else { fpsReal = fpsShown = 0; runs = false; d5State = -1; }
+    char* j = Load(Control); control = j != 0; if (j) { d5 = Num(j, "dlss5", 0) != 0; half = Num(j, "dlss5Boost", 0) != 0; calm = !half && Num(j, "dlss5ResolutionScaleAuto", 1) == 0; d5Scale = (int)Num(j, "dlss5ResolutionScale", 100); d5Model = (int)Num(j, "dlss5Model", 0); fgModel = (int)Num(j, "dlssgPreset", 1); d5All = (float)Num(j, "dlss5OverallIntensity", 1) * 100; d5Detail = (float)Num(j, "dlss5StructureIntensity", 1) * 100; d5Tone = (float)Num(j, "dlss5ToneIntensity", 1) * 100; double f = Num(j, "dlss5CharacterIntensity", -1); same = f < 0; d5Face = same ? d5Detail : (float)f * 100; free(j); }
+    nr = there(L"nvngx_dlssnr.dll"); j = LoadStatus(); if (j) { fpsReal = Num(j, "realFpsMilli", 0) / 1000; fpsShown = Num(j, "dlssFpsMilli", 0) / 1000; runN = (int)Num(j, "actualFramesPresented", 0); runs = Num(j, "appliedFrameGenerationOn", 0) != 0 && runN >= 2; if (runs && (DWORD)Num(j, "pid", 0) == GetCurrentProcessId()) ever = true; liveModel = Num(j, "dlssgPresetLiveSwitch", 0) == 0 || !runs; d5State = (int)Num(j, "dlss5State", -1); d5Ms = Num(j, "dlss5GpuMs", -1); free(j); } else { fpsReal = fpsShown = 0; runs = false; d5State = -1; }
 }
 static void Boot()
 {
     wchar_t v[64]; IniGet(L"FrameGen", L"FGOutput", v, 64); fgOut = !wcscmp(v, L"dlssg") ? 2 : !wcscmp(v, L"xefg") ? 3 : !wcscmp(v, L"fsrfg") ? 1 : 0; IniGet(L"FrameGen", L"FGInput", v, 64); fgIn = !wcscmp(v, L"dlssg"); thru = !wcscmp(v, L"nvngxfg"); if (thru) { fgIn = 1; fgOut = 2; }
     // Bellekteki değer dosyadakiyle aynı değilse bulduğumuz yer yanlıştır: dokunulmaz, seçimler dosyaya yazılır.
-    live = Cfg() && offLim > 0 && offFg > 0 && offNv > 0 && (!thru || offRatio > 0); if (live) { IniGet(L"Framerate", L"FramerateLimit", v, 64); float want = wcscmp(v, L"auto") ? (float)wcstod(v, 0) : 0, d = GetF(offLim) - want; if (d > 0.6f || d < -0.6f) live = false; IniGet(L"DLSSG", L"InterpolationCount", v, 64); int n = wcscmp(v, L"auto") ? (int)wcstol(v, 0, 10) : 1; int now = GetI(offNv); if (now < 1 || now > 6 || (fgOut == 2 && now > n)) live = false; if (thru) { IniGet(L"DLSSG", L"OverrideInterpolationCount", v, 64); bool set = wcscmp(v, L"auto") != 0; auto q = Cfg() + offRatio; if (q[4] > 1 || (q[4] != 0) != set || (set && I32(q) != (int)wcstol(v, 0, 10))) live = false; } auto c = Cfg() + offFg; if (c[0] > 1 || c[1] > 1 || c[2] > 1) live = false; }
+    live = Cfg() && offLim > 0 && offFg > 0 && offNv > 0 && (!thru || offRatio > 0); if (live) { IniGet(L"Framerate", L"FramerateLimit", v, 64); float want = wcscmp(v, L"auto") ? (float)wcstod(v, 0) : 0, d = Chosen(offLim) - want; if (d > 0.6f || d < -0.6f) live = false; IniGet(L"DLSSG", L"InterpolationCount", v, 64); int n = wcscmp(v, L"auto") ? (int)wcstol(v, 0, 10) : 1; int now = GetI(offNv); if (now < 1 || now > 6 || (fgOut == 2 && now > n)) live = false; if (thru) { IniGet(L"DLSSG", L"OverrideInterpolationCount", v, 64); bool set = wcscmp(v, L"auto") != 0; auto q = Cfg() + offRatio; if (q[4] > 1 || (q[4] != 0) != set || (set && I32(q) != (int)wcstol(v, 0, 10))) live = false; } auto c = Cfg() + offFg; if (c[0] > 1 || c[1] > 1 || c[2] > 1) live = false; }
 }
 // aside: seçim oyunun üstündeki panelden geldi. O zaman başka bir iş parçacığındayız: OptiScaler'a kaydettirilmez, değerler dosyaya ayrıca yazılır (Write).
 static bool aside;
@@ -135,7 +148,8 @@ static int Mode()      // 0 kapalı, -1 oyunun ayarı, 2..6
     wchar_t v[32]; IniGet(L"FrameGen", L"Enabled", v, 32); if (!wcscmp(v, L"auto") && fgIn) return -1; if (wcscmp(v, L"true")) return 0; IniGet(fgOut == 3 ? L"XeFG" : L"DLSSG", L"InterpolationCount", v, 32); int n = (int)wcstol(v, 0, 10); return n < 1 ? 2 : n + 1;
 }
 // Oyunun kendi kare üretiminde OptiScaler'ın sınırı ekrana çıkan kareyi sayar: ham kare sınırı çarpanla çarpılıp yazılır.
-static int By() { if (!thru || raw) return 1; int m = Mode(); return m >= 2 ? m : m < 0 && runN >= 2 && runN <= 6 ? runN : m < 0 ? 2 : 1; }
+// Dosyada hep seçilen çarpana göre durur (oyunun ayarında 2x). Oyunun o an kaç kare gösterdiğine Follow bakar.
+static int By() { if (!thru || raw) return 1; int m = Mode(); return m >= 2 ? m : m < 0 ? 2 : 1; }
 static int Limit(); static void SetLimit(int);
 static void SetMode(int m)
 {
@@ -149,8 +163,14 @@ static void SetMode(int m)
     else { wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"FrameGen", L"Enabled", m < 0 ? L"auto" : m ? L"true" : L"false"); if (m >= 2 && fgOut != 1) IniSet(fgOut == 3 ? L"XeFG" : L"DLSSG", L"InterpolationCount", s); }
     Keep();
 }
-static int Limit() { int by = By(); if (live) return (int)(GetF(offLim) / by + 0.5f); wchar_t v[32]; IniGet(L"Framerate", L"FramerateLimit", v, 32); return (int)(wcstod(v, 0) / by + 0.5); }
+static int Limit() { int by = By(); if (live) return (int)(Chosen(offLim) / by + 0.5f); wchar_t v[32]; IniGet(L"Framerate", L"FramerateLimit", v, 32); return (int)(wcstod(v, 0) / by + 0.5); }
 static void SetLimit(int n) { n *= By(); if (live) { float f = (float)n; Set4(offLim, &f); } else { wchar_t s[8]; swprintf(s, 8, L"%d", n); IniSet(L"Framerate", L"FramerateLimit", n ? s : L"auto"); } Keep(); }
+// Oyun çarpanı kendisi değiştirirse ya da kare üretimini kapatırsa ham sınır yine tutsun: sınır o an gösterilen kareye göre yeniden hesaplanır. Yükseltmek hemen, düşürmek üç saniye sonra.
+static void Follow()
+{
+    if (!thru || raw || !live) return; int want = Limit(); if (want < 1) return; int m = Mode(), n = m == 0 ? 1 : m >= 2 ? m : 2; if (m && ever) { int k = runs ? runN > 6 ? 6 : runN : 1; n = m >= 2 && k > m ? m : k; }
+    static int low; float f = (float)(want * n), now = GetF(offLim); if (f > now + 0.5f) { low = 0; SetTemp(offLim, &f); } else if (f < now - 0.5f) { if (++low >= 5) { low = 0; SetTemp(offLim, &f); } } else low = 0;
+}
 static int Preset() { if (live && offPre > 0) return GetB(offOver) ? GetI(offPre) : 0; wchar_t v[32]; IniGet(L"DLSS", L"RenderPresetOverride", v, 32); if (wcscmp(v, L"true")) return 0; IniGet(L"DLSS", L"RenderPresetForAll", v, 32); return (int)wcstol(v, 0, 10); }
 static void SetPreset(int n)
 {
@@ -197,7 +217,7 @@ static void Draw(void*)
     {
         if (api->Checkbox("Açık", &d5)) { Put("dlss5", d5 ? "true" : "false"); Read(true); } api->SameLine(); if (api->Checkbox("Yarım hız", &half)) { Put("dlss5Boost", half ? "true" : "false"); Read(true); } api->ItemTooltip("Her iki karede bir çalışır, yük yaklaşık yarıya iner. Titreme yapabilir.");
         // Titremeye yol açabilecek iki şey: iki karede bir çalışması ve çözünürlüğünün oyun sırasında kendiliğinden inip çıkması.
-        api->SameLine(); if (api->Checkbox("Titremeyi azalt", &calm)) { if (calm) { Put("dlss5Boost", "false"); Put("dlss5ResolutionScale", "100"); } Put("dlss5ResolutionScaleAuto", calm ? "false" : "true"); Read(true); } api->ItemTooltip("DLSS 5 her karede ve sabit çözünürlükte çalışır. Biraz fps götürür.");
+        api->SameLine(); if (api->Checkbox("Titremeyi azalt", &calm)) { if (calm) Put("dlss5Boost", "false"); Put("dlss5ResolutionScaleAuto", calm ? "false" : "true"); Read(true); } api->ItemTooltip("DLSS 5 her karede ve sabit çözünürlükte çalışır. Biraz fps götürür.");
         // Açık olması yetmez: gerçekten işliyor mu, MFG-Unlocker'ın durum dosyası söyler.
         if (d5) { const char* w = 0; if (d5State == 2) { if (d5Ms > 0) snprintf(s, sizeof s, "Çalışıyor, kare başına %.1f ms", d5Ms); else snprintf(s, sizeof s, "Çalışıyor"); api->TextColored(0.42f, 0.8f, 0.37f, 1, s); }
             else if (d5State == 1) w = "Oyunun 3B görüntüsü bekleniyor. Kayda gir, birkaç saniye dolaş."; else if (d5State == 3) w = "Çalışmıyor: DLSS 5 dosyası yüklenmedi."; else if (d5State == 4) w = "Çalışmıyor: ekran kartı ya da sürücü kabul etmedi."; else if (d5State == 5) w = "Çalışmıyor: daha yeni bir sürücü istiyor."; else if (d5State == 6 || d5State == 7) w = "Çalışmıyor: başlatılamadı. Kayıtları sakla ve KareKat'tan bildir."; else if (d5State == 8) w = "Çalışmıyor: başka bir mod DLSS 5'i kullanıyor."; else if (d5State >= 9) w = "Çalışmıyor: oyun gereken görüntü bilgisini vermiyor.";
@@ -205,6 +225,8 @@ static void Draw(void*)
         api->Disabled(!d5);
         static const float L[3][4] = { { 50, 0, 100, 100 }, { 100, 0, 100, 100 }, { 100, 1, 150, 150 } }; int k = 3; for (int i = 0; i < 3; i++) if (same && d5Model == (int)L[i][1] && (int)(d5All + .5f) == (int)L[i][0] && (int)(d5Detail + .5f) == (int)L[i][2] && (int)(d5Tone + .5f) == (int)L[i][3]) k = i;
         static const char* g[] = { "Hafif", "Dengeli (önerilen)", "Güçlü", "Özel" }; if (api->Combo("Görünüm", &k, g, k == 3 ? 4 : 3, 0) && k < 3) { char q[8]; snprintf(q, 8, "%d", (int)L[k][1]); PutF("dlss5OverallIntensity", L[k][0] / 100); Put("dlss5Model", q); PutF("dlss5StructureIntensity", L[k][2] / 100); PutF("dlss5ToneIntensity", L[k][3] / 100); Put("dlss5CharacterIntensity", "-1"); Read(true); }
+        // Sabit çözünürlük titretmez. Kare hızına göre kendisi değiştiriyorsa (Titremeyi azalt kapalı) bu, çıkabileceği en yüksek değerdir.
+        { static const int v[] = { 100, 85, 75, 50 }; static const char* q[] = { "Tam (önerilen)", "%85", "%75 (hızlı)", "%50 (en hızlı)", "Özel" }; int c = 4; for (int i = 0; i < 4; i++) if (v[i] == d5Scale) c = i; if (api->Combo("Çözünürlük", &c, q, c == 4 ? 5 : 4, 0) && c < 4) { char t[8]; snprintf(t, 8, "%d", v[c]); Put("dlss5ResolutionScale", t); Read(true); } api->ItemTooltip("Düşürünce DLSS 5 daha az kare ve bellek yer, ayrıntı biraz azalır."); }
         static const char* m[] = { "A: Nötr", "B: Zengin", "C: Yumuşak" }; if (api->Combo("Model", &d5Model, m, 3, 0)) { char q[8]; snprintf(q, 8, "%d", d5Model); Put("dlss5Model", q); Read(true); }
         // Kaydırırken dosyadan gelen değer sürgüyü geri çekmesin: bırakılınca yazılır.
         struct { const char* n; float* v; const char* key; float max; } sl[] = { { "Yoğunluk", &d5All, "dlss5OverallIntensity", 100 }, { "Ayrıntı", &d5Detail, "dlss5StructureIntensity", 200 }, { "Işık ve ton", &d5Tone, "dlss5ToneIntensity", 200 }, { "Yüz ve ten", &d5Face, "dlss5CharacterIntensity", 200 } };
@@ -234,7 +256,7 @@ static void Write()      // bellektekiler dosyaya: oyun bir dahaki sefere de bö
     if (!live) return; wchar_t s[16]; int m = Mode();
     if (thru) { swprintf(s, 16, L"%d", m < 2 ? 0 : m - 1); IniSet(L"DLSSG", L"OverrideInterpolationCount", m < 0 ? L"auto" : s); }
     else { IniSet(L"FrameGen", L"Enabled", m < 0 ? L"auto" : m ? L"true" : L"false"); if (m >= 2 && fgOut != 1) { swprintf(s, 16, L"%d", m - 1); IniSet(fgOut == 3 ? L"XeFG" : L"DLSSG", L"InterpolationCount", s); } }
-    int l = (int)(GetF(offLim) + 0.5f); swprintf(s, 16, L"%d", l); IniSet(L"Framerate", L"FramerateLimit", l ? s : L"auto");
+    int l = (int)(Chosen(offLim) + 0.5f); swprintf(s, 16, L"%d", l); IniSet(L"Framerate", L"FramerateLimit", l ? s : L"auto");
     if (offPre > 0) { int p = Preset(); swprintf(s, 16, L"%d", p); IniSet(L"DLSS", L"RenderPresetOverride", p ? L"true" : L"auto"); IniSet(L"DLSS", L"RenderPresetForAll", p ? s : L"auto"); }
 }
 static void Listen()
@@ -252,7 +274,7 @@ static void Listen()
             }
             free(c);
         }
-        if (!got && turn % 3) continue; Read(false); char s[400]; snprintf(s, sizeof s, "pid=%lu\nmode=%d\nlimit=%d\npreset=%d\nlive=%d\ncan=%d\nlater=%d\nfps=%d\nruns=%d\ntimes=%d\n", GetCurrentProcessId(), Mode(), Limit(), Preset(), live, raw != thru, later, Shown(), runs, runN);
+        if (!got && turn % 3) continue; Read(false); if (!got) Follow(); char s[400]; snprintf(s, sizeof s, "pid=%lu\nmode=%d\nlimit=%d\npreset=%d\nlive=%d\ncan=%d\nlater=%d\nfps=%d\nruns=%d\ntimes=%d\n", GetCurrentProcessId(), Mode(), Limit(), Preset(), live, raw != thru, later, Shown(), runs, runN);
         if (got || strcmp(s, was)) { strcpy(was, s); Save(ans, s); }
     }
 }

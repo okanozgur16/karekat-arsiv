@@ -1,14 +1,13 @@
 {
- "surum": "4.14",
+ "surum": "4.15",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.14.exe",
- "boyut": 2091520,
- "sha256": "9f00016d491aab7baa4fb0471c9f08ac67cb5f738ebe61363fd5c1f2100ab75f",
+ "dosya": "KareKatKurulum-4.15.exe",
+ "boyut": 2100224,
+ "sha256": "b4df5e19ee67575d76f3355b11846445aaa1cd03aa779ed33282481a0905ab7c",
  "yenilikler": [
-  "Oyun içi KareKat menüsü geldi: Backspace'e basınca Türkçe sayfa açılıyor (OptiScaler kurulu oyunlarda)",
-  "Çarpan, kare üretimini kapatma, ham kare sınırı, DLSS modeli ve DLSS 5 ayarları oyundan çıkmadan değişiyor",
-  "Oyunda yaptığın seçimler kendiliğinden kaydediliyor, KareKat da aynısını gösteriyor",
-  "Menüdeki Kayıtları sakla düğmesi oyunun günlüklerini KareKat'a kopyalıyor",
-  "OptiScaler kurulu oyunlarına menüyü KareKat kendisi ekliyor, yeniden kurman gerekmiyor"
+  "DLSS'i olmayan oyunlarda (Odyssey gibi) DLSS 5 açık görünüp çalışmıyordu, düzeltildi",
+  "Kurulu oyunları KareKat açılışta kendisi düzeltiyor, yeniden kurman gerekmiyor",
+  "Oyun içi KareKat menüsü DLSS 5'in gerçekten çalışıp çalışmadığını ve nedenini yazıyor",
+  "Sol menüye Sorun bildir geldi"
  ]
 }

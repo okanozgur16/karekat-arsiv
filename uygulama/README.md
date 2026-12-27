@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.14.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.14.exe)
+**İndir:** [KareKatKurulum-4.15.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.15.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,13 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.15
+
+* DLSS'i olmayan oyunlarda (Odyssey gibi) DLSS 5 açık görünüp çalışmıyordu, düzeltildi
+* Kurulu oyunları KareKat açılışta kendisi düzeltiyor, yeniden kurman gerekmiyor
+* Oyun içi KareKat menüsü DLSS 5'in gerçekten çalışıp çalışmadığını ve nedenini yazıyor
+* Sol menüye Sorun bildir geldi
 
 ### 4.14
 
@@ -201,5 +208,7 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 OptiScaler, yapımcılarının GPL-3.0 lisanslı programıdır: https://github.com/optiscaler/OptiScaler. DirectX 11.0 isteyen bazı oyunlarda (Assassin's Creed Odyssey) KareKat, bilgisayardaki OptiScaler.dll'in bir kopyasında iki atlamayı değiştirir: `D3D_FEATURE_LEVEL_11_0` isteğini 11.1'e yükselten adım çalışmaz (`hkD3D11CreateDevice`, `hkD3D11CreateDeviceAndSwapChain`). Bu, OptiScaler'ın kendi `SkipD3D11FeatureLevelElevation` seçeneğiyle aynı iştir.
 
 Ham kare sınırı seçilen oyunlarda kurulan kopyada dört yer daha değişir: `FrameLimit::sleep` sınırı üretilen kare sayısıyla çarpmaz, `ReflexHooks::update` ve `InputCommon::update` sınırı sürücüye vermez, `FGHooks` oyunun her karesinde bu beklemeyi çalıştırır. Yazarların dosyaları depoda değiştirilmeden durur.
+
+DLSS'i olmayan oyunlara konan kopyada bir çağrı daha değişir: OptiScaler'ın eklenti DLSS'i, iç gövde yerine dışa açık `NVSDK_NGX_D3D12_EvaluateFeature` girişinden çalışır. Böylece MFG-Unlocker çağrıyı görür ve DLSS 5 bu oyunlarda da başlar.
 
 Oyun içi KareKat menüsü ayrı bir eklentidir (`KareKat.asi`), OptiScaler'ın eklenti arayüzünü (`optiscaler_plugin.h`, MIT) kullanır. Kaynağı `uygulama/menu/Menu.cpp`. Çarpanı, kare sınırını ve DLSS modelini OptiScaler'ın bellekteki ayarlarından değiştirir. Derlemek için: `zig c++ -target x86_64-windows-gnu -O2 -s -shared -fno-exceptions -fno-rtti -o KareKat.asi Menu.cpp`

@@ -89,5 +89,37 @@
    ],
    "depo_no": 753163587
   }
+ },
+ "sabit": {
+  "karekat-optiscaler-10.0-20261219": {
+   "saklandi": "2026-12-27",
+   "dosyalar": [
+    {
+     "ad": "OptiScaler_v10.0.0-pre1_20261219_b5b4ec1c.7z",
+     "sha256": "5de9662ed36ba40817214f67ac1383e1ed10b7b977516d24d2235786922b5718",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-optiscaler-10.0-20261219/OptiScaler_v10.0.0-pre1_20261219_b5b4ec1c.7z"
+    },
+    {
+     "ad": "kaynak-kod-b5b4ec1c.zip",
+     "sha256": "b7eca97c4f59657ea9cd1858e9f064c262ff9123e8903e5f0828068cc69d386a",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-optiscaler-10.0-20261219/kaynak-kod-b5b4ec1c.zip"
+    }
+   ]
+  },
+  "karekat-optiscaler-mfgunlocker-v1.8.1": {
+   "saklandi": "2026-12-27",
+   "dosyalar": [
+    {
+     "ad": "OptiScaler.dll",
+     "sha256": "4851a6933f039a6048ff4adc04fc360782848dc2b15f94636aa23f09ffa13484",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-optiscaler-mfgunlocker-v1.8.1/OptiScaler.dll"
+    },
+    {
+     "ad": "kaynak-kod-50dc2b12.zip",
+     "sha256": "ad754ed755cb045b96b0d6d75ab0a900960a58a629674dfb865957f074955337",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-optiscaler-mfgunlocker-v1.8.1/kaynak-kod-50dc2b12.zip"
+    }
+   ]
+  }
  }
 }

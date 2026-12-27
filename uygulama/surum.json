@@ -1,13 +1,14 @@
 {
- "surum": "4.22",
+ "surum": "4.23",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.22.exe",
- "boyut": 2243584,
- "sha256": "bf24c7ab7e108bdc8c18bb7570d46a21554559fd0d3fb5a000b0e8a24eaef346",
+ "dosya": "KareKatKurulum-4.23.exe",
+ "boyut": 2246656,
+ "sha256": "18aa3eef1d942a4e0f2543632b6b498422fdf00073c5c2cf443437a33c5896d4",
  "yenilikler": [
-  "GTA V'te OptiScaler ve DLSS 5'in açılmaması düzeltildi: KareKat oyun yerine küçük başlatıcıyı (PlayGTAV) seçiyordu.",
-  "BattlEye'nin kapalı olduğu son oyunun kaydından da anlaşılıyor, oyunu yeniden açman gerekmez.",
-  "Panelin varsayılan tuşu Home oldu. Ayarlar'dan ya da panelin içindeki Panel sayfasından değiştirebilirsin."
+  "GTA V: modu kaldırıp yeniden kursan da KareKat BattlEye'nin kapalı olduğunu hatırlar, OptiScaler ve DLSS 5 açılır.",
+  "Eski oyun kayıtlarına da bakılır, oyunu yeniden açman gerekmez.",
+  "\"Unable to launch game\" hatası: Epic oyunları artık doğrudan değil, Epic ya da Heroic üzerinden açılır. İkisi de yoksa KareKat söyler.",
+  "Panelde çarpan ya da model seçerken çıkan \"Kaydedilemedi\" hatası düzeltildi."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.10.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.10.exe)
+**İndir:** [KareKatKurulum-4.11.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.11.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,12 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.11
+
+* Menüsü açılmayan oyun ilk kısa açılışta anlaşılıyor, sonraki açılışta OptiScaler'ın menüsü geliyor
+* Assassin's Creed Mirage'da menü baştan doğru kuruluyor
+* OptiScaler yapımcının sayfasından kalkarsa yedekten iniyor
 
 ### 4.10
 

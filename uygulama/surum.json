@@ -1,15 +1,12 @@
 {
- "surum": "4.10",
+ "surum": "4.11",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.10.exe",
+ "dosya": "KareKatKurulum-4.11.exe",
  "boyut": 1981440,
- "sha256": "95db3fa86193b7b90b61dbb55aad4d120de7632cc291d7500c8668e32242314d",
+ "sha256": "31eee1ab4389f342da12e65dca4fa31cb7a0e5b40090b3cf5e84bdaa243f2461",
  "yenilikler": [
-  "Yeni: ham kare sınırı. Oyunun gerçek karesini 30-90 arasında sabitle, kare üretimi katlasın (60, 2x'te 120)",
-  "Çarpan son bıraktığın yerde kalıyor: 4x bıraktıysan oyun 4x açılıyor",
-  "Oyun içi menü her oyunda açılıyor: MFG-Unlocker'ın menüsü açılamıyorsa KareKat OptiScaler'ınkine geçiyor",
-  "Ayarlar'a oyun içi menü seçimi geldi",
-  "Assassin's Creed Odyssey gibi oyunlara OptiScaler'ın uyumlu hali kuruluyor (denemelik)",
-  "OptiScaler inik olduğu halde \"Henüz inmedi\" yazması düzeltildi"
+  "Menüsü açılmayan oyun ilk kısa açılışta anlaşılıyor, sonraki açılışta OptiScaler'ın menüsü geliyor",
+  "Assassin's Creed Mirage'da menü baştan doğru kuruluyor",
+  "OptiScaler yapımcının sayfasından kalkarsa yedekten iniyor"
  ]
 }

@@ -1,14 +1,13 @@
 {
- "surum": "4.23",
+ "surum": "4.24",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.23.exe",
- "boyut": 2246656,
- "sha256": "18aa3eef1d942a4e0f2543632b6b498422fdf00073c5c2cf443437a33c5896d4",
+ "dosya": "KareKatKurulum-4.24.exe",
+ "boyut": 2247680,
+ "sha256": "78bd4fc14dbf2a78abb8606ac9653620647ba7ddcef07930caf11a3b6d66021e",
  "yenilikler": [
-  "GTA V: modu kaldırıp yeniden kursan da KareKat BattlEye'nin kapalı olduğunu hatırlar, OptiScaler ve DLSS 5 açılır.",
-  "Eski oyun kayıtlarına da bakılır, oyunu yeniden açman gerekmez.",
-  "\"Unable to launch game\" hatası: Epic oyunları artık doğrudan değil, Epic ya da Heroic üzerinden açılır. İkisi de yoksa KareKat söyler.",
-  "Panelde çarpan ya da model seçerken çıkan \"Kaydedilemedi\" hatası düzeltildi."
+  "Panel tuşu artık yalnızca paneli açıp kapatır. OptiScaler'ın gizli tuşları kapatıldı: Page Up fps yazısını, Page Down onun biçimini, End kare üretimini değiştiriyordu.",
+  "Kurulu oyunlarda da kendiliğinden düzelir, oyun kapalı olsun.",
+  "Fps göstergesi ve kare üretimi panelden açılıp kapanır. Backspace menüsü yedek olarak duruyor."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

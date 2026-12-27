@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.23.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.23.exe)
+**İndir:** [KareKatKurulum-4.24.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.24.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,12 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.24
+
+* Panel tuşu artık yalnızca paneli açıp kapatır. OptiScaler'ın gizli tuşları kapatıldı: Page Up fps yazısını, Page Down onun biçimini, End kare üretimini değiştiriyordu.
+* Kurulu oyunlarda da kendiliğinden düzelir, oyun kapalı olsun.
+* Fps göstergesi ve kare üretimi panelden açılıp kapanır. Backspace menüsü yedek olarak duruyor.
 
 ### 4.23
 

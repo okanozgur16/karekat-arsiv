@@ -1,13 +1,15 @@
 {
- "surum": "4.24",
+ "surum": "4.25",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.24.exe",
- "boyut": 2247680,
- "sha256": "78bd4fc14dbf2a78abb8606ac9653620647ba7ddcef07930caf11a3b6d66021e",
+ "dosya": "KareKatKurulum-4.25.exe",
+ "boyut": 2259456,
+ "sha256": "f5ccd9d5c5d594a2bfd88cb133f57402e8179db1e8f23e3983a00beda1eb148e",
  "yenilikler": [
-  "Panel tuşu artık yalnızca paneli açıp kapatır. OptiScaler'ın gizli tuşları kapatıldı: Page Up fps yazısını, Page Down onun biçimini, End kare üretimini değiştiriyordu.",
-  "Kurulu oyunlarda da kendiliğinden düzelir, oyun kapalı olsun.",
-  "Fps göstergesi ve kare üretimi panelden açılıp kapanır. Backspace menüsü yedek olarak duruyor."
+  "Panel tuşuna artık rakamlar (0-9), * ? - , . gibi işaretler, bütün Num tuşları ve oklar da atanabilir.",
+  "GTA V: panelde DLSS 5 ve model seçerken çıkan \"dosya meşgul\" uyarısı düzeltildi. Rockstar oyun açıkken dosyaları kilitliyor, KareKat artık kilitsiz bir kopyayla çalışıyor.",
+  "RTX 20 ve 30: OptiScaler ile GTA V'in açılışta çökmesine yol açan karışık NVIDIA dosyaları düzeltildi. Kurulu oyunlarda KareKat açılınca kendiliğinden düzelir.",
+  "Seçimler oyun kapanınca asıl ayar dosyasına işlenir, bir dahaki sefere de geçerlidir.",
+  "Harfler yine Ctrl ya da Alt ile olur, yoksa oyunda o harf çalışmaz."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

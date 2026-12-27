@@ -111,7 +111,18 @@ static bool Put(const char* key, const char* value)
     if (ok) ok = Save(Control, o); free(o); free(j); return ok;
 }
 static void PutF(const char* key, double v) { char s[32]; snprintf(s, sizeof s, "%.2f", v); Put(key, s); }
-static void IniSet(const wchar_t* sec, const wchar_t* key, const wchar_t* v) { WritePrivateProfileStringW(sec, key, v, Ini); }
+// Rockstar başlatıcısı oyun açılırken klasörde duran bütün dosyaları kilitler, sonradan oluşanlar serbesttir. Kilitliyse seçimler Rest dosyasına yazılır, oyun kapanınca KareKat asıl dosyaya işler.
+static bool shut; static wchar_t Rest[MAX_PATH * 2 + 48];
+static bool Locked(const wchar_t* f)
+{
+    HANDLE h = CreateFileW(f, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, 0, OPEN_EXISTING, 0, 0); if (h != INVALID_HANDLE_VALUE) { CloseHandle(h); return false; }
+    DWORD e = GetLastError(); return e == ERROR_SHARING_VIOLATION || e == ERROR_ACCESS_DENIED;
+}
+static void IniSet(const wchar_t* sec, const wchar_t* key, const wchar_t* v)
+{
+    if (!shut) { WritePrivateProfileStringW(sec, key, v, Ini); return; }
+    wchar_t w[256]; swprintf(w, 256, L"%ls\t%ls\t%ls\n", sec, key, v); char s[256]; int n = 0; for (; w[n] && n < 255; n++) s[n] = (char)w[n]; HANDLE h = CreateFileW(Rest, FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return; DWORD d; WriteFile(h, s, n, &d, 0); CloseHandle(h);
+}
 static void IniGet(const wchar_t* sec, const wchar_t* key, wchar_t* v, int n) { GetPrivateProfileStringW(sec, key, L"auto", v, n, Ini); CharLowerW(v); }
 
 // ---------------------------------------------------------------- durum
@@ -137,7 +148,8 @@ static void Boot()
 }
 // aside: seçim oyunun üstündeki panelden geldi. O zaman başka bir iş parçacığındayız: OptiScaler'a kaydettirilmez, değerler dosyaya ayrıca yazılır (Write).
 static bool aside;
-static void Keep() { if (!live) later = 1; else if (!aside) api->SaveSettings(self); }
+static void Write();
+static void Keep() { if (!live) later = 1; else if (shut) { if (!aside) Write(); } else if (!aside) api->SaveSettings(self); }
 
 // ---------------------------------------------------------------- seçimler
 
@@ -261,7 +273,7 @@ static void Write()      // bellektekiler dosyaya: oyun bir dahaki sefere de bö
 }
 static void Listen()
 {
-    static wchar_t cmd[MAX_PATH * 2 + 40], ans[MAX_PATH * 2 + 40]; swprintf(cmd, MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-komut.txt", Game); swprintf(ans, MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-durum.txt", Game); static char was[400];
+    static wchar_t cmd[MAX_PATH * 2 + 40], ans[MAX_PATH * 2 + 40]; { wchar_t no[24] = L""; if (shut) swprintf(no, 24, L"-%lu", GetCurrentProcessId()); swprintf(cmd, MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-komut%ls.txt", Game, no); swprintf(ans, MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-durum%ls.txt", Game, no); } static char was[400];
     DeleteFileW(cmd);      // oyun kapalıyken kalmış eski komut
     for (int turn = 0;; turn++)
     {
@@ -284,7 +296,7 @@ static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
     Sleep(1500); Locate(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown); api->Log(self, OptiLog_Info, s); Listen(); return 0;
+    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut); api->Log(self, OptiLog_Info, s); Listen(); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {
@@ -292,6 +304,9 @@ extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, Opt
     GetModuleFileNameW(me, Game, MAX_PATH); for (int i = 0; i < 3; i++) { auto q = wcsrchr(Game, L'\\'); if (!q) return false; *q = 0; }      // oyun\OptiScaler\plugins\KareKat.asi
     swprintf(Ini, MAX_PATH * 2, L"%ls\\OptiScaler.ini", Game); swprintf(Control, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.json", Game); swprintf(Status, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.status.json", Game);
     wchar_t e[MAX_PATH]; GetModuleFileNameW(0, e, MAX_PATH); auto n = wcsrchr(e, L'\\'); wcscpy(Exe, n ? n + 1 : L"oyun"); auto d = wcsrchr(Exe, L'.'); if (d) *d = 0;
+    // MFG-Unlocker bizden sonra yüklenir: ayar dosyası kilitliyse ona aynı içerikte, serbest bir dosya gösterilir.
+    if (Locked(Control)) { wchar_t f[MAX_PATH * 2]; swprintf(f, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.canli-%lu.json", Game, GetCurrentProcessId()); if (CopyFileW(Control, f, FALSE) && SetEnvironmentVariableW(L"RTX_MFG_CONFIG_PATH", f)) { SetFileAttributesW(f, FILE_ATTRIBUTE_NORMAL); wcscpy(Control, f); } }
+    shut = Locked(Ini); swprintf(Rest, MAX_PATH * 2 + 48, L"%ls\\OptiScaler\\plugins\\karekat-kalan-%lu.txt", Game, GetCurrentProcessId());
     HANDLE t = CreateThread(0, 0, Start, 0, 0, 0); if (t) CloseHandle(t); return t != 0;
 }
 // RTX 20 ve 30 (KareKat yanımıza karekat-yigin.txt koyduysa): Unreal'ın görüntü iş parçacığının yığını 512 KB. NVIDIA'nın kare üretimi oraya sığmıyor;

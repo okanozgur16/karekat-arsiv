@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.24.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.24.exe)
+**İndir:** [KareKatKurulum-4.25.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.25.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,14 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.25
+
+* Panel tuşuna artık rakamlar (0-9), * ? - , . gibi işaretler, bütün Num tuşları ve oklar da atanabilir.
+* GTA V: panelde DLSS 5 ve model seçerken çıkan "dosya meşgul" uyarısı düzeltildi. Rockstar oyun açıkken dosyaları kilitliyor, KareKat artık kilitsiz bir kopyayla çalışıyor.
+* RTX 20 ve 30: OptiScaler ile GTA V'in açılışta çökmesine yol açan karışık NVIDIA dosyaları düzeltildi. Kurulu oyunlarda KareKat açılınca kendiliğinden düzelir.
+* Seçimler oyun kapanınca asıl ayar dosyasına işlenir, bir dahaki sefere de geçerlidir.
+* Harfler yine Ctrl ya da Alt ile olur, yoksa oyunda o harf çalışmaz.
 
 ### 4.24
 

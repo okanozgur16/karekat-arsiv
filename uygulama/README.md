@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.11.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.11.exe)
+**İndir:** [KareKatKurulum-4.12.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.12.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,12 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.12
+
+* Ham kare sınırı düzeltildi: 60 seçince çarpan ne olursa olsun oyun 60 kare çiziyor, kare üretimi kapalıyken de
+* Sınır koyduğun OptiScaler'lı oyunlar kendiliğinden düzeliyor
+* OptiScaler ile hiç açılmayan oyunda KareKat MFG-Unlocker'ı öneriyor
 
 ### 4.11
 
@@ -175,3 +181,5 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 ## OptiScaler hakkında
 
 OptiScaler, yapımcılarının GPL-3.0 lisanslı programıdır: https://github.com/optiscaler/OptiScaler. DirectX 11.0 isteyen bazı oyunlarda (Assassin's Creed Odyssey) KareKat, bilgisayardaki OptiScaler.dll'in bir kopyasında iki atlamayı değiştirir: `D3D_FEATURE_LEVEL_11_0` isteğini 11.1'e yükselten adım çalışmaz (`hkD3D11CreateDevice`, `hkD3D11CreateDeviceAndSwapChain`). Bu, OptiScaler'ın kendi `SkipD3D11FeatureLevelElevation` seçeneğiyle aynı iştir.
+
+Ham kare sınırı seçilen oyunlarda kurulan kopyada dört yer daha değişir: `FrameLimit::sleep` sınırı üretilen kare sayısıyla çarpmaz, `ReflexHooks::update` ve `InputCommon::update` sınırı sürücüye vermez, `FGHooks` oyunun her karesinde bu beklemeyi çalıştırır. Yazarların dosyaları depoda değiştirilmeden durur.

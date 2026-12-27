@@ -1,12 +1,12 @@
 {
- "surum": "4.11",
+ "surum": "4.12",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.11.exe",
- "boyut": 1981440,
- "sha256": "31eee1ab4389f342da12e65dca4fa31cb7a0e5b40090b3cf5e84bdaa243f2461",
+ "dosya": "KareKatKurulum-4.12.exe",
+ "boyut": 1985024,
+ "sha256": "8fa1f836defff411d6601ad3fb13b4479fe0ce82e8ae6158ad9989dd1761e18f",
  "yenilikler": [
-  "Menüsü açılmayan oyun ilk kısa açılışta anlaşılıyor, sonraki açılışta OptiScaler'ın menüsü geliyor",
-  "Assassin's Creed Mirage'da menü baştan doğru kuruluyor",
-  "OptiScaler yapımcının sayfasından kalkarsa yedekten iniyor"
+  "Ham kare sınırı düzeltildi: 60 seçince çarpan ne olursa olsun oyun 60 kare çiziyor, kare üretimi kapalıyken de",
+  "Sınır koyduğun OptiScaler'lı oyunlar kendiliğinden düzeliyor",
+  "OptiScaler ile hiç açılmayan oyunda KareKat MFG-Unlocker'ı öneriyor"
  ]
 }

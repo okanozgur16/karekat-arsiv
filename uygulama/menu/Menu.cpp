@@ -90,11 +90,19 @@ static char* LoadStatus()
     if (v) { for (int i = 0; i < 4 && !b; i++) { DWORD n = *(volatile DWORD*)(v + 16); if (*(volatile DWORD*)v == 0x5354464D && n > 0 && n <= 1u << 20) { b = (char*)malloc(n + 1); memcpy(b, v + 20, n); b[n] = 0; if (*(volatile DWORD*)v != 0x5354464D || *(volatile DWORD*)(v + 16) != n) { free(b); b = 0; } } if (!b) Sleep(1); } UnmapViewOfFile(v); }
     CloseHandle(m); return b ? b : Load(Status);
 }
+// Dosyayı yerinde değiştirir: başkası açık tutarken de olur. Tek seferde yazılır, kısalan yazı boşlukla doldurulur; okuyan yarım dosya görmez.
+static bool Over(const wchar_t* f, const char* s)
+{
+    HANDLE h = CreateFileW(f, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, 0, OPEN_EXISTING, 0, 0); if (h == INVALID_HANDLE_VALUE) return false;
+    DWORD w = 0, n = (DWORD)strlen(s), was = GetFileSize(h, 0), all = was != INVALID_FILE_SIZE && was > n && was < (1 << 20) ? was : n; char* b = (char*)malloc(all); memcpy(b, s, n); memset(b + n, ' ', all - n); bool ok = WriteFile(h, b, all, &w, 0) && w == all; free(b); CloseHandle(h); return ok;
+}
+static HANDLE grip = INVALID_HANDLE_VALUE;      // Control'ü açık tutar (Hold)
 static bool Save(const wchar_t* f, const char* s)
 {
+    if (f == Control && grip != INVALID_HANDLE_VALUE && Over(f, s)) return true;
     wchar_t t[MAX_PATH * 2 + 16]; swprintf(t, MAX_PATH * 2 + 16, L"%ls.karekat", f); HANDLE h = CreateFileW(t, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return false;
     DWORD w = 0, n = (DWORD)strlen(s); bool ok = WriteFile(h, s, n, &w, 0) && w == n; CloseHandle(h);
-    if (ok) { ok = false; for (int i = 0; i < 5 && !ok; i++) { ok = MoveFileExW(t, f, MOVEFILE_REPLACE_EXISTING) != 0; if (!ok) Sleep(4); } } if (!ok) DeleteFileW(t); return ok;
+    if (ok) { ok = false; for (int i = 0; i < 5 && !ok; i++) { ok = MoveFileExW(t, f, MOVEFILE_REPLACE_EXISTING) != 0; if (!ok) Sleep(4); } } if (!ok) DeleteFileW(t); return ok || (f == Control && Over(f, s));
 }
 // Düz JSON: en üstteki tek değer
 static char* Find(char* j, const char* key, size_t* len)
@@ -111,8 +119,8 @@ static bool Put(const char* key, const char* value)
     if (ok) ok = Save(Control, o); free(o); free(j); return ok;
 }
 static void PutF(const char* key, double v) { char s[32]; snprintf(s, sizeof s, "%.2f", v); Put(key, s); }
-// Rockstar başlatıcısı oyun açılırken klasörde duran bütün dosyaları kilitler, sonradan oluşanlar serbesttir. Kilitliyse seçimler Rest dosyasına yazılır, oyun kapanınca KareKat asıl dosyaya işler.
-static bool shut; static wchar_t Rest[MAX_PATH * 2 + 48];
+// Rockstar başlatıcısı oyun açıldıktan birkaç saniye sonra klasörde duran bütün dosyaları kilitler, sonradan oluşanlar serbesttir. Kilitliyse seçimler Rest dosyasına yazılır, oyun kapanınca KareKat asıl dosyaya işler.
+static volatile bool shut; static bool moved; static wchar_t Rest[MAX_PATH * 2 + 48];
 static bool Locked(const wchar_t* f)
 {
     HANDLE h = CreateFileW(f, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, 0, OPEN_EXISTING, 0, 0); if (h != INVALID_HANDLE_VALUE) { CloseHandle(h); return false; }
@@ -120,6 +128,7 @@ static bool Locked(const wchar_t* f)
 }
 static void IniSet(const wchar_t* sec, const wchar_t* key, const wchar_t* v)
 {
+    if (!shut && Locked(Ini)) shut = true;
     if (!shut) { WritePrivateProfileStringW(sec, key, v, Ini); return; }
     wchar_t w[256]; swprintf(w, 256, L"%ls\t%ls\t%ls\n", sec, key, v); char s[256]; int n = 0; for (; w[n] && n < 255; n++) s[n] = (char)w[n]; HANDLE h = CreateFileW(Rest, FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return; DWORD d; WriteFile(h, s, n, &d, 0); CloseHandle(h);
 }
@@ -273,21 +282,26 @@ static void Write()      // bellektekiler dosyaya: oyun bir dahaki sefere de bö
 }
 static void Listen()
 {
-    static wchar_t cmd[MAX_PATH * 2 + 40], ans[MAX_PATH * 2 + 40]; { wchar_t no[24] = L""; if (shut) swprintf(no, 24, L"-%lu", GetCurrentProcessId()); swprintf(cmd, MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-komut%ls.txt", Game, no); swprintf(ans, MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-durum%ls.txt", Game, no); } static char was[400];
-    DeleteFileW(cmd);      // oyun kapalıyken kalmış eski komut
+    // 0 her zamanki ad, 1 süreç numaralı ad: ilki kilitlenirse ikincisi kullanılır.
+    static wchar_t cmds[2][MAX_PATH * 2 + 40], anss[2][MAX_PATH * 2 + 40]; for (int i = 0; i < 2; i++) { wchar_t no[24] = L""; if (i) swprintf(no, 24, L"-%lu", GetCurrentProcessId()); swprintf(cmds[i], MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-komut%ls.txt", Game, no); swprintf(anss[i], MAX_PATH * 2 + 40, L"%ls\\OptiScaler\\plugins\\karekat-durum%ls.txt", Game, no); } static char was[400]; bool own = false; int seen = 0;
+    DeleteFileW(cmds[0]);      // oyun kapalıyken kalmış eski komut
     for (int turn = 0;; turn++)
     {
         Sleep(200); bool got = false;
-        if (GetFileAttributesW(cmd) != INVALID_FILE_ATTRIBUTES)
+        // Kilit oyun açıldıktan sonra gelir. Bir dakikada gelmediyse bu oyunda kilitleyen yoktur, ayar dosyası bırakılır.
+        if (!shut && turn % 5 == 0) { seen = Locked(Ini) ? seen + 1 : 0; if (seen > 1) { shut = true; api->Log(self, OptiLog_Info, "KareKat: dosyalar kilitlendi, seçimler ayrı dosyada"); } }
+        if (!shut && !moved && turn == 300 && grip != INVALID_HANDLE_VALUE) { HANDLE h = grip; grip = INVALID_HANDLE_VALUE; CloseHandle(h); }
+        for (int k = 0; k < 2; k++) if (GetFileAttributesW(cmds[k]) != INVALID_FILE_ATTRIBUTES)
         {
-            char* c = Load(cmd, 4000); if (c && DeleteFileW(cmd))
+            char* c = Load(cmds[k], 4000); if (c && DeleteFileW(cmds[k]))
             {
                 got = true; aside = true; for (char* p = strtok(c, "\r\n"); p; p = strtok(0, "\r\n")) { char* e = strchr(p, '='); if (!e) continue; *e = 0; int v = atoi(e + 1); if (!strcmp(p, "mode") && v >= -1 && v <= 6 && v != 1) SetMode(v); else if (!strcmp(p, "limit") && v >= 0 && v <= 1000) SetLimit(v); else if (!strcmp(p, "preset") && v >= 0 && v <= 26) SetPreset(v); else if (!strcmp(p, "fps") && v >= 0 && v <= 4) SetShown(v); } Write(); aside = false;
             }
             free(c);
         }
         if (!got && turn % 3) continue; Read(false); if (!got) Follow(); char s[400]; snprintf(s, sizeof s, "pid=%lu\nmode=%d\nlimit=%d\npreset=%d\nlive=%d\ncan=%d\nlater=%d\nfps=%d\nruns=%d\ntimes=%d\n", GetCurrentProcessId(), Mode(), Limit(), Preset(), live, raw != thru, later, Shown(), runs, runN);
-        if (got || strcmp(s, was)) { strcpy(was, s); Save(ans, s); }
+        if (shut && !own) { own = true; *was = 0; }
+        if (got || strcmp(s, was)) { strcpy(was, s); if (!Save(anss[own], s) && !own) { own = true; Save(anss[1], s); } }
     }
 }
 
@@ -296,7 +310,7 @@ static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
     Sleep(1500); Locate(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut); api->Log(self, OptiLog_Info, s); Listen(); return 0;
+    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved); api->Log(self, OptiLog_Info, s); Listen(); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {
@@ -304,8 +318,10 @@ extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, Opt
     GetModuleFileNameW(me, Game, MAX_PATH); for (int i = 0; i < 3; i++) { auto q = wcsrchr(Game, L'\\'); if (!q) return false; *q = 0; }      // oyun\OptiScaler\plugins\KareKat.asi
     swprintf(Ini, MAX_PATH * 2, L"%ls\\OptiScaler.ini", Game); swprintf(Control, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.json", Game); swprintf(Status, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.status.json", Game);
     wchar_t e[MAX_PATH]; GetModuleFileNameW(0, e, MAX_PATH); auto n = wcsrchr(e, L'\\'); wcscpy(Exe, n ? n + 1 : L"oyun"); auto d = wcsrchr(Exe, L'.'); if (d) *d = 0;
-    // MFG-Unlocker bizden sonra yüklenir: ayar dosyası kilitliyse ona aynı içerikte, serbest bir dosya gösterilir.
-    if (Locked(Control)) { wchar_t f[MAX_PATH * 2]; swprintf(f, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.canli-%lu.json", Game, GetCurrentProcessId()); if (CopyFileW(Control, f, FALSE) && SetEnvironmentVariableW(L"RTX_MFG_CONFIG_PATH", f)) { SetFileAttributesW(f, FILE_ATTRIBUTE_NORMAL); wcscpy(Control, f); } }
+    // MFG-Unlocker bizden sonra yüklenir: ayar dosyası şimdiden kilitliyse ona aynı içerikte, serbest bir dosya gösterilir. Kilit çoğunlukla birkaç saniye sonra gelir;
+    // dosyayı yazmak için açık tutarsak kilitleyen onu kapamaz, biz yine okuyup yazdırırız (herkese açık paylaşım).
+    if (Locked(Control)) { wchar_t f[MAX_PATH * 2]; swprintf(f, MAX_PATH * 2, L"%ls\\MFG-Unlocker\\RTXMFG-Universal.canli-%lu.json", Game, GetCurrentProcessId()); if (CopyFileW(Control, f, FALSE) && SetEnvironmentVariableW(L"RTX_MFG_CONFIG_PATH", f)) { SetFileAttributesW(f, FILE_ATTRIBUTE_NORMAL); wcscpy(Control, f); moved = true; } }
+    grip = CreateFileW(Control, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, 0, OPEN_EXISTING, 0, 0);
     shut = Locked(Ini); swprintf(Rest, MAX_PATH * 2 + 48, L"%ls\\OptiScaler\\plugins\\karekat-kalan-%lu.txt", Game, GetCurrentProcessId());
     HANDLE t = CreateThread(0, 0, Start, 0, 0, 0); if (t) CloseHandle(t); return t != 0;
 }

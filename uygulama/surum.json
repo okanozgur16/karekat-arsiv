@@ -1,15 +1,13 @@
 {
- "surum": "4.25",
+ "surum": "4.26",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.25.exe",
- "boyut": 2259456,
- "sha256": "f5ccd9d5c5d594a2bfd88cb133f57402e8179db1e8f23e3983a00beda1eb148e",
+ "dosya": "KareKatKurulum-4.26.exe",
+ "boyut": 2262528,
+ "sha256": "a63c7dc74296fb2e6f386982a48e893793b3667afb68954e42ff37102917278f",
  "yenilikler": [
-  "Panel tuşuna artık rakamlar (0-9), * ? - , . gibi işaretler, bütün Num tuşları ve oklar da atanabilir.",
-  "GTA V: panelde DLSS 5 ve model seçerken çıkan \"dosya meşgul\" uyarısı düzeltildi. Rockstar oyun açıkken dosyaları kilitliyor, KareKat artık kilitsiz bir kopyayla çalışıyor.",
-  "RTX 20 ve 30: OptiScaler ile GTA V'in açılışta çökmesine yol açan karışık NVIDIA dosyaları düzeltildi. Kurulu oyunlarda KareKat açılınca kendiliğinden düzelir.",
-  "Seçimler oyun kapanınca asıl ayar dosyasına işlenir, bir dahaki sefere de geçerlidir.",
-  "Harfler yine Ctrl ya da Alt ile olur, yoksa oyunda o harf çalışmaz."
+  "GTA V: oyun açıkken panelden seçilen DLSS 5 ve model ayarları artık bir sonraki açılışa kalmadan geçerli olur.",
+  "Düzeltme oyuna özel değil: dosyaları böyle kilitleyen başka oyunlarda ve MFG-Unlocker tek başına kuruluyken de devreye girer.",
+  "Böyle oyunlarda panelden seçilen çarpan ve ham kare sınırı da oyunda hemen uygulanır."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

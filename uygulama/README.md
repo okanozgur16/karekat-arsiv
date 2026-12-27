@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.25.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.25.exe)
+**İndir:** [KareKatKurulum-4.26.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.26.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,12 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.26
+
+* GTA V: oyun açıkken panelden seçilen DLSS 5 ve model ayarları artık bir sonraki açılışa kalmadan geçerli olur.
+* Düzeltme oyuna özel değil: dosyaları böyle kilitleyen başka oyunlarda ve MFG-Unlocker tek başına kuruluyken de devreye girer.
+* Böyle oyunlarda panelden seçilen çarpan ve ham kare sınırı da oyunda hemen uygulanır.
 
 ### 4.25
 

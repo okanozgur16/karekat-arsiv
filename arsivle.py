@@ -38,6 +38,8 @@ SABIT = [
      "adres": "https://github.com/dashdogy/OptiScaler/releases/download/mfgunlocker-v1.8.1/OptiScaler.dll",
      "sha256": "4851a6933f039a6048ff4adc04fc360782848dc2b15f94636aa23f09ffa13484", "kaynak": "mfgunlocker-v1.8.1"},
 ]
+# KareKat'taki OptiScaler sürümleri: MFG-Unlocker yapımcısının derlemesi + onun derlendiği gecelik paket. Liste mfgu.json'da "optiscaler" altında durur.
+CIFT = {"derleme": "dashdogy/OptiScaler", "gecelik": "optiscaler/OptiScaler-nightly", "kod": "optiscaler/OptiScaler", "metin": "GNU GENERAL PUBLIC LICENSE", "en_az": (1, 8, 2)}
 YASAK = re.compile(r"^(nvngx_[\w.\-]+\.(dll|bin)|sl\.[\w.\-]+\.dll)$", re.I)
 GEREKLI = ["version.dll", "dlssg_sm86.ini", "dlssg_sm86/backend/", "dlssg_sm86/kernels/", "dlssg_sm86/runtime/"]
 ISTENEN = re.compile(r"^(version\.dll|dlssg_sm86\.ini|LICENSE\.md|THIRD_PARTY_NOTICES\.txt|alternatives/[\w\-]+\.dll|dlssg_sm86/(?!sr/|rr/|logs/|jit/)[\w\-]+/[\w\-.]+)$", re.I)
@@ -330,6 +332,60 @@ def sabit_arsivle(k, durum, simdi):
     print(f"{k['ad']}: {k['etiket']} saklandı")
 
 
+def cift_arsivle(turkce, simdi):
+    """OptiScaler sürümlerini iki dosyasıyla ve kaynak kodlarıyla saklar. Var olan kayda dokunulmaz, yalnızca Türkçe notu yenilenir."""
+    liste = oku("mfgu.json", {"yapimci": "acik", "surumler": []})
+    l = liste.setdefault("optiscaler", [])
+    for r in sorted(api(f"/repos/{CIFT['derleme']}/releases?per_page=15"), key=lambda x: x.get("published_at") or ""):
+        m = re.fullmatch(r"mfgunlocker-v(\d+)\.(\d+)\.(\d+)", r["tag_name"])
+        gun = re.search(r"nightly-(20\d{6})", r.get("body") or "")
+        if not m or not gun or tuple(map(int, m.groups())) < CIFT["en_az"] or r.get("draft") or r.get("prerelease") or any(x["dll"]["etiket"] == r["tag_name"] for x in l):
+            continue
+        dll = next((a for a in r["assets"] if a["name"] == "OptiScaler.dll" and (a.get("digest") or "").startswith("sha256:")), None)
+        g = api(f"/repos/{CIFT['gecelik']}/releases/tags/nightly-{gun[1]}")
+        paket = next((a for a in g["assets"] if re.fullmatch(r"OptiScaler_v1\d\.[\w.\-]*?_20\d{6}_\w+\.7z", a["name"]) and (a.get("digest") or "").startswith("sha256:")), None)
+        if not dll or not paket:
+            continue
+        for depo in (CIFT["derleme"], CIFT["kod"]):
+            lisans = base64.b64decode(api(f"/repos/{depo}/license")["content"]).decode("utf-8", "replace")
+            if CIFT["metin"].lower() not in " ".join(lisans.lower().split()):
+                raise RuntimeError(depo + " lisans metni tanınmadı")
+        etiket = "10.0-" + gun[1]
+        if any(x["etiket"] == etiket for x in l):
+            etiket += "+" + ".".join(m.groups())
+        print("Arşivleniyor: OptiScaler", etiket)
+        with tempfile.TemporaryDirectory() as t:
+            dosya = []
+            for a in (paket, dll):
+                yol = os.path.join(t, a["name"])
+                indir(a["browser_download_url"], yol)
+                if ozet(yol) != a["digest"][7:].lower():
+                    raise RuntimeError(a["name"] + " yapımcının özetiyle eşleşmiyor")
+                ic = icindekiler(yol, a["name"])
+                if ic is None or any(YASAK.match(re.split(r"[\\/]", n)[-1]) for n in ic):
+                    raise RuntimeError(a["name"] + ": NVIDIA dosyası var ya da içi okunamadı")
+                dosya.append(yol)
+            for depo, kaynak in ((CIFT["kod"], paket["name"].rsplit("_", 1)[-1][:-3]), (CIFT["derleme"], r["tag_name"])):
+                commit = api(f"/repos/{depo}/commits/{kaynak}")["sha"]
+                yol = os.path.join(t, f"kaynak-kod-{depo.split('/')[0]}-{commit[:8]}.zip")
+                indir(f"https://github.com/{depo}/archive/{commit}.zip", yol)
+                dosya.append(yol)
+            kunye = (f"Bu bir yedektir, KareKat'a ait değildir.\n\nYapımcılar: https://github.com/{CIFT['kod']} ve https://github.com/{CIFT['derleme']}\nLisans: GPL-3.0 (metni kaynak kod ZIP'lerinin içinde)\n\n"
+                     + "\n".join(f"SHA-256 {os.path.basename(y)}: {ozet(y)}" for y in dosya))
+            s = surum_ac("opti-" + etiket, kunye, f"OptiScaler {etiket} (yedek)")
+            url = [yukle(s, y, os.path.basename(y), "application/octet-stream")["browser_download_url"] for y in dosya]
+        parca = lambda a, u: {"adres": a["browser_download_url"], "yedek": u, "boyut": a["size"], "sha256": a["digest"][7:]}
+        l.append({"etiket": etiket, "tarih": (r.get("published_at") or "")[:10], "notlar": (r.get("body") or "")[:15000], "turkce": [], "uyari": None,
+                  "paket": parca(paket, url[0]), "dll": {"etiket": r["tag_name"], **parca(dll, url[1])}})
+    for x in l:
+        n = turkce.get("opti-" + x["etiket"])
+        if n:
+            x["turkce"], x["uyari"] = n.get("maddeler", []), n.get("uyari")
+    l.sort(key=lambda x: (x["tarih"], x["etiket"]), reverse=True)
+    yaz("mfgu.json", liste)
+    print(f"OptiScaler: arşivde {len(l)} sürüm var")
+
+
 def main():
     durum = oku("durum.json", {})
     turkce = oku("turkce.json", {})
@@ -352,6 +408,10 @@ def main():
             sabit_arsivle(k, durum, simdi)
         except Exception as e:
             print(f"::warning::{k['ad']} yedeklenemedi: {e}")
+    try:
+        cift_arsivle(turkce, simdi)
+    except Exception as e:
+        print(f"::warning::OptiScaler sürümleri yedeklenemedi: {e}")
     # GitHub 60 gün hareketsiz depoda zamanlanmış işleri durdurur; ayda bir tarih yazmak bunu önler.
     durum["son_hareket"] = simdi.strftime("%Y-%m")
     yaz("durum.json", durum)

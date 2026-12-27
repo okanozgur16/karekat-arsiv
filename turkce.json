@@ -1,4 +1,25 @@
 {
+ "mfgu-1.8.2": {
+  "uyari": null,
+  "maddeler": [
+   "DLSS'in iç çözünürlüğü elle ya da kare hızına göre kendiliğinden ayarlanabiliyor.",
+   "Titanfall 2, OptiScaler kuruluyken artık açılışta çökmüyor.",
+   "RTX 30 ve 20, OptiScaler ile birlikte yeniden 2x'in üstüne çıkabiliyor."
+  ]
+ },
+ "opti-10.0-20261227": {
+  "uyari": null,
+  "maddeler": [
+   "MFG-Unlocker 1.8.2 ile birlikte çıkan sürüm.",
+   "Kare üretimi oyundayken değiştirilince ekran kartı belleğinin dolması giderildi."
+  ]
+ },
+ "opti-10.0-20261219": {
+  "uyari": null,
+  "maddeler": [
+   "KareKat'ın 4.15'e kadar kullandığı sürüm."
+  ]
+ },
  "mfgu-1.8.1": {
   "uyari": null,
   "maddeler": [

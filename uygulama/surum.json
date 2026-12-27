@@ -1,13 +1,13 @@
 {
- "surum": "4.21",
+ "surum": "4.22",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.21.exe",
- "boyut": 2241536,
- "sha256": "ea16d4b05ef1dafddcc79802b1fa5c28f5f3ae3b17727026a3c6780d7b3049f9",
+ "dosya": "KareKatKurulum-4.22.exe",
+ "boyut": 2243584,
+ "sha256": "bf24c7ab7e108bdc8c18bb7570d46a21554559fd0d3fb5a000b0e8a24eaef346",
  "yenilikler": [
-  "GTA V: BattlEye'yi Rockstar Games Launcher'dan kapatıp hikâye oynuyorsan OptiScaler ve DLSS 5 dahil hepsi kurulabilir. KareKat kapalı olduğunu kendisi görür.",
-  "Hikâye oynarken KareKat artık kilitlenmiyor, panel de açılıyor. Yalnızca BattlEye çalışıyorsa kilitlenir.",
-  "Mod kuruluyken BattlEye açılırsa hemen uyarır, oyun kapanınca modu kaldırmayı sorar."
+  "GTA V'te OptiScaler ve DLSS 5'in açılmaması düzeltildi: KareKat oyun yerine küçük başlatıcıyı (PlayGTAV) seçiyordu.",
+  "BattlEye'nin kapalı olduğu son oyunun kaydından da anlaşılıyor, oyunu yeniden açman gerekmez.",
+  "Panelin varsayılan tuşu Home oldu. Ayarlar'dan ya da panelin içindeki Panel sayfasından değiştirebilirsin."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

@@ -1,16 +1,16 @@
 {
- "surum": "4.18",
+ "surum": "4.19",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.18.exe",
- "boyut": 2152448,
- "sha256": "1686f308ab6a04d1721f8ba366f81d24ff3795aebd34b7e90ac1fa6c3bd76898",
+ "dosya": "KareKatKurulum-4.19.exe",
+ "boyut": 2203648,
+ "sha256": "216599f176b0c28197104562d379c3cef3582c3e32ea7a6b27501b0e981aa9ae",
  "yenilikler": [
-  "RTX 20 ve 30: NVIDIA'nın kare üretimi OptiScaler'da artık başlıyor. Kareyi oyunun kendi DLSS Kare Üretimi yapıyor, KareKat yalnızca kilidini açıyor.",
-  "Kurulu oyunlar kendiliğinden bu yola geçer, yeniden kurman gerekmez.",
-  "RTX 40: NVIDIA'nın kare üretimi başlamazsa KareKat önce bu yolu dener.",
-  "Oyun içi menü: kare üretiminin gerçekten çalışıp çalışmadığı yazıyor, çarpan oyun açıkken değişiyor.",
-  "Oyun içi menü: kare üretimi modelinin A, B, C seçimi oyundan çıkmadan geçerli oluyor.",
-  "DLSS 5 model adları düzeltildi: A Nötr, B Zengin, C Yumuşak."
+  "KareKat paneli: oyunun üstünde Alt+K ile açılır, hangi mod kurulu olursa olsun aynıdır. Çarpan, ham kare, modeller, DLSS 5 ve durum tek yerde.",
+  "Paneldeki seçimler MFG-Unlocker ve OptiScaler'da oyundan çıkmadan geçerli olur, geri alınabilir.",
+  "Fps göstergesi: ekrandaki kare, ham kare, çarpan ve gecikme. Panelden açılır.",
+  "Ayarlar'da oyun içi arayüz seçimi: KareKat paneli, Backspace menüsü ya da MFG-Unlocker menüsü.",
+  "SM86: \"Hep 4x\" seçilince oyun 2x istese bile 4x çalışır.",
+  "Ham kare sınırı artık SM86'da da var. MFG-Unlocker'ın kendi sınırı tutmayan oyunlarda da çalışır."
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
 }

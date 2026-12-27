@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.18.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.18.exe)
+**İndir:** [KareKatKurulum-4.19.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.19.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat açılışta yeni sürümüne bakar ve haber verir, Güncelle'ye basınca kurulur.
 
@@ -11,6 +11,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.19
+
+* KareKat paneli: oyunun üstünde Alt+K ile açılır, hangi mod kurulu olursa olsun aynıdır. Çarpan, ham kare, modeller, DLSS 5 ve durum tek yerde.
+* Paneldeki seçimler MFG-Unlocker ve OptiScaler'da oyundan çıkmadan geçerli olur, geri alınabilir.
+* Fps göstergesi: ekrandaki kare, ham kare, çarpan ve gecikme. Panelden açılır.
+* Ayarlar'da oyun içi arayüz seçimi: KareKat paneli, Backspace menüsü ya da MFG-Unlocker menüsü.
+* SM86: "Hep 4x" seçilince oyun 2x istese bile 4x çalışır.
+* Ham kare sınırı artık SM86'da da var. MFG-Unlocker'ın kendi sınırı tutmayan oyunlarda da çalışır.
 
 ### 4.18
 

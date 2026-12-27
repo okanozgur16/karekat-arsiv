@@ -1,16 +1,14 @@
 {
- "surum": "4.13",
+ "surum": "4.14",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.13.exe",
- "boyut": 2001920,
- "sha256": "d366cb9c63d5d3448125dc2c0e2ef683d85e98e3181a913860455e4284f8a1b5",
+ "dosya": "KareKatKurulum-4.14.exe",
+ "boyut": 2091520,
+ "sha256": "9f00016d491aab7baa4fb0471c9f08ac67cb5f738ebe61363fd5c1f2100ab75f",
  "yenilikler": [
-  "DLSS'i olmayan oyunlarda OptiScaler'ın \"No DLSSG Support\" hatası düzeltildi, gri kalan oyunlarda yeniden seçilebiliyor",
-  "MFG-Unlocker menüsünün açılamadığı oyunlar baştan tanınıyor: orada OptiScaler öneriliyor, menü Backspace ile geliyor",
-  "Menüsüz \"yalnızca DLSS 5\" kurulumuna \"Menü ve kare üretimi ekle\" düğmesi geldi",
-  "Vulkan ile açılan ama DirectX 12'ye geçebilen oyunlarda da OptiScaler var, Red Dead Redemption 2'yi KareKat kendisi geçiriyor",
-  "Ham kare sınırı MFG-Unlocker menüsü seçiliyken de aynı şekilde tutuyor",
-  "Smooth Motion açıkken DLSS 5'in oyunu kapatmasına karşı uyarı",
-  "Sol menüye Yenilikler geldi: sürüme basınca neyin değiştiğini görürsün"
+  "Oyun içi KareKat menüsü geldi: Backspace'e basınca Türkçe sayfa açılıyor (OptiScaler kurulu oyunlarda)",
+  "Çarpan, kare üretimini kapatma, ham kare sınırı, DLSS modeli ve DLSS 5 ayarları oyundan çıkmadan değişiyor",
+  "Oyunda yaptığın seçimler kendiliğinden kaydediliyor, KareKat da aynısını gösteriyor",
+  "Menüdeki Kayıtları sakla düğmesi oyunun günlüklerini KareKat'a kopyalıyor",
+  "OptiScaler kurulu oyunlarına menüyü KareKat kendisi ekliyor, yeniden kurman gerekmiyor"
  ]
 }

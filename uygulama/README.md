@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.13.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.13.exe)
+**İndir:** [KareKatKurulum-4.14.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.14.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,14 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.14
+
+* Oyun içi KareKat menüsü geldi: Backspace'e basınca Türkçe sayfa açılıyor (OptiScaler kurulu oyunlarda)
+* Çarpan, kare üretimini kapatma, ham kare sınırı, DLSS modeli ve DLSS 5 ayarları oyundan çıkmadan değişiyor
+* Oyunda yaptığın seçimler kendiliğinden kaydediliyor, KareKat da aynısını gösteriyor
+* Menüdeki Kayıtları sakla düğmesi oyunun günlüklerini KareKat'a kopyalıyor
+* OptiScaler kurulu oyunlarına menüyü KareKat kendisi ekliyor, yeniden kurman gerekmiyor
 
 ### 4.13
 
@@ -193,3 +201,5 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 OptiScaler, yapımcılarının GPL-3.0 lisanslı programıdır: https://github.com/optiscaler/OptiScaler. DirectX 11.0 isteyen bazı oyunlarda (Assassin's Creed Odyssey) KareKat, bilgisayardaki OptiScaler.dll'in bir kopyasında iki atlamayı değiştirir: `D3D_FEATURE_LEVEL_11_0` isteğini 11.1'e yükselten adım çalışmaz (`hkD3D11CreateDevice`, `hkD3D11CreateDeviceAndSwapChain`). Bu, OptiScaler'ın kendi `SkipD3D11FeatureLevelElevation` seçeneğiyle aynı iştir.
 
 Ham kare sınırı seçilen oyunlarda kurulan kopyada dört yer daha değişir: `FrameLimit::sleep` sınırı üretilen kare sayısıyla çarpmaz, `ReflexHooks::update` ve `InputCommon::update` sınırı sürücüye vermez, `FGHooks` oyunun her karesinde bu beklemeyi çalıştırır. Yazarların dosyaları depoda değiştirilmeden durur.
+
+Oyun içi KareKat menüsü ayrı bir eklentidir (`KareKat.asi`), OptiScaler'ın eklenti arayüzünü (`optiscaler_plugin.h`, MIT) kullanır. Kaynağı kaynak ZIP'inde `Menu.cpp`. Çarpanı, kare sınırını ve DLSS modelini OptiScaler'ın bellekteki ayarlarından değiştirir. Derlemek için: `zig c++ -target x86_64-windows-gnu -O2 -s -shared -fno-exceptions -fno-rtti -o KareKat.asi Menu.cpp`

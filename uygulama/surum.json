@@ -1,15 +1,15 @@
 {
- "surum": "4.8",
+ "surum": "4.9",
  "tarih": "2026-12-27",
- "dosya": "KareKatKurulum-4.8.exe",
- "boyut": 1958912,
- "sha256": "370bb1b085bbc1e2206e028582d8ddf4f9ec9c3039e0a0066415399751257668",
+ "dosya": "KareKatKurulum-4.9.exe",
+ "boyut": 1963520,
+ "sha256": "988e9592a1afa645632830c2715f53c84dd1dbfb674c79b1ca58b897ae170368",
  "yenilikler": [
-  "Kare üretimi olmayan oyunlarda SM86 da seçilebiliyor (deneysel, OptiScaler'ın içine kurulur)",
-  "Ayarlarda \"Hep SM86\" seçiliyse artık bu oyunlarda da SM86 kuruluyor",
-  "OptiScaler'da oyun içi menüyü seçebiliyorsun: OptiScaler ya da MFG-Unlocker'ın sade menüsü",
-  "OptiScaler'ın menüsü sadeleşti, ilk sayfada yalnızca gereken ayarlar var",
-  "SM86'da oyun içi menü olmadığı ve DLSS 5 ile birlikte çalışmadığı artık yazıyor",
-  "\"Güncellemeleri denetle\" yeni sürümü beklemeden görüyor"
+  "OptiScaler'da MFG-Unlocker'ın sade menüsü artık çarpanı da değiştiriyor: kaç x, model ve DLSS 5 tek yerde",
+  "Çarpana \"Oyundan seçilsin\" eklendi ve önerilen o: 2x'te takılı kalmaz, oyunda 6x'e kadar değişir",
+  "Intel ve AMD seçilince OptiScaler'ın kendi menüsü açılıyor",
+  "Assassin's Creed Odyssey'de \"Unable to create a DX11 D3D Device\" hatası: bu oyuna artık OptiScaler kurulmuyor, MFG-Unlocker öneriliyor",
+  "OptiScaler ile açılmayan başka oyunları da KareKat kendisi anlıyor",
+  "OptiScaler'ın menüsünden Intel'in modeline geçilince KareKat artık NVIDIA değil Intel yazıyor"
  ]
 }

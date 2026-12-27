@@ -2,7 +2,7 @@
 
 Bilgisayardaki oyunları bulur, DLSS kare üretme modunu tek tuşla kurar ve kaldırır.
 
-**İndir:** [KareKatKurulum-4.8.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.8.exe)
+**İndir:** [KareKatKurulum-4.9.exe](https://github.com/okanozgur16/karekat-arsiv/raw/main/uygulama/KareKatKurulum-4.9.exe)
 
 Kurduktan sonra bir daha buraya gelmen gerekmez. KareKat her açılışta yeni sürümüne bakar ve kendini günceller.
 
@@ -11,6 +11,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 "Windows korudu" uyarısı çıkarsa: Ek bilgi > Yine de çalıştır. Program imzasız olduğu için çıkar.
 
 ## Neler değişti
+
+### 4.9
+
+* OptiScaler'da MFG-Unlocker'ın sade menüsü artık çarpanı da değiştiriyor: kaç x, model ve DLSS 5 tek yerde
+* Çarpana "Oyundan seçilsin" eklendi ve önerilen o: 2x'te takılı kalmaz, oyunda 6x'e kadar değişir
+* Intel ve AMD seçilince OptiScaler'ın kendi menüsü açılıyor
+* Assassin's Creed Odyssey'de "Unable to create a DX11 D3D Device" hatası: bu oyuna artık OptiScaler kurulmuyor, MFG-Unlocker öneriliyor
+* OptiScaler ile açılmayan başka oyunları da KareKat kendisi anlıyor
+* OptiScaler'ın menüsünden Intel'in modeline geçilince KareKat artık NVIDIA değil Intel yazıyor
 
 ### 4.8
 

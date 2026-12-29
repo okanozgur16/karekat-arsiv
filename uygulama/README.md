@@ -12,6 +12,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.29.2 (NVIDIA)
+
+* Ayarlar > Destek altına çoklu sürüm geri dönüşü eklendi: 4.28, 4.27, 4.26 ve 4.29.1 sürümlerinden istediğini seçip sıfır hatayla dönebilirsin.
+* Oyun içi FPS göstergesine MSI Afterburner gerektirmeyen canlı GPU sıcaklığı (°C), GPU kullanımı (%), VRAM ve CPU kullanımı (%) eklendi.
+* Cloudflare SM86/mod kataloğuna hız sınırına takılmayan yedek arşiv koruması eklendi (502 hatası giderildi).
+* Arka plandaki başka programların crashpad_handler süreçleri yüzünden çıkan yanlış "Oyun şu anda açık" uyarısı ve açık oyunda ham kare sınırı kaydı düzeltildi.
+* KareKat FG (DirectX 11 + DirectX 12 + DLSS 5 yan yana) ve tam ekran oyun içi KareKat menüsü tüm çözünürlüklerde çalışır.
+* NVIDIA Reflex 2 saf DLL entegrasyonu tek tıkla kurulum sihirbazsız çalışır ve yalnızca aktif olduğu oyunlarda oyun içi menüde görünür.
+
 ### 4.29.1 (NVIDIA)
 
 * Tam ekran oyun içi KareKat menüsü DirectX 11, DirectX 12 ve Flip/Present1 oyunlarının tamamında, oyun küçülmeden 720p'den 4K'ya her çözünürlükte açılır.

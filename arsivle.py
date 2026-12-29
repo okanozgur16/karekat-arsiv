@@ -26,6 +26,8 @@ KAYNAKLAR = [
 ACIK = [
     {"ad": "OptiScaler", "depo": "optiscaler/OptiScaler", "lisans": "GPL-3.0", "metin": "GNU GENERAL PUBLIC LICENSE", "sec": r"\.(7z|zip)$"},
     {"ad": "DLSS5-Feeder", "depo": "jlrouzies-fr/DLSS5-Feeder", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"^DLSS5-Feeder.*\.zip$"},
+    {"ad": "Reflex2Warp", "depo": "JeanueOW/reflex2warp", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"^reflex2warp-.*\.zip$"},
+    {"ad": "FrameWarp", "depo": "chasmlol/reflex2-framewarp-reshade", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"\.addon64$"},
     # RenoDX her gün yeni derleme yayımlıyor: yalnızca DLSS parçaları, en çok ayda bir saklanır.
     {"ad": "RenoDX", "depo": "clshortfuse/renodx", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge", "sec": r"^renodx-dlss[\w\-+.]*\.addon(64|32)$", "gunluk": True},
 ]
@@ -37,6 +39,12 @@ SABIT = [
     {"ad": "OptiScaler (MFG-Unlocker derlemesi)", "etiket": "karekat-optiscaler-mfgunlocker-v1.8.1", "depo": "dashdogy/OptiScaler", "lisans": "GPL-3.0", "metin": "GNU GENERAL PUBLIC LICENSE",
      "adres": "https://github.com/dashdogy/OptiScaler/releases/download/mfgunlocker-v1.8.1/OptiScaler.dll",
      "sha256": "4851a6933f039a6048ff4adc04fc360782848dc2b15f94636aa23f09ffa13484", "kaynak": "mfgunlocker-v1.8.1"},
+    {"ad": "Reflex2Warp", "etiket": "karekat-reflex2warp-v0.8.0", "depo": "JeanueOW/reflex2warp", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge",
+     "adres": "https://github.com/JeanueOW/reflex2warp/releases/download/v0.8.0/reflex2warp-v0.8.0.zip",
+     "sha256": "9a13f39ab853c10295ab1b0cb80f0c247f18b4928bb38664843ed6a73089642f", "kaynak": "v0.8.0"},
+    {"ad": "FrameWarp (Cyberpunk 2077)", "etiket": "karekat-framewarp-v0.6.0", "depo": "chasmlol/reflex2-framewarp-reshade", "lisans": "MIT", "metin": "Permission is hereby granted, free of charge",
+     "adres": "https://github.com/chasmlol/reflex2-framewarp-reshade/releases/download/v0.6.0/FrameWarp.addon64",
+     "sha256": "b01a21ef6b5b3c5bb42eff6f1fc20a3a997dc2310ebe7a95d07f652a23d85c3c", "kaynak": "v0.6.0"},
 ]
 # KareKat'taki OptiScaler sürümleri: MFG-Unlocker yapımcısının derlemesi + onun derlendiği gecelik paket. Liste mfgu.json'da "optiscaler" altında durur.
 CIFT = {"derleme": "dashdogy/OptiScaler", "gecelik": "optiscaler/OptiScaler-nightly", "kod": "optiscaler/OptiScaler", "metin": "GNU GENERAL PUBLIC LICENSE", "en_az": (1, 8, 2)}

@@ -12,6 +12,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.29 (NVIDIA)
+
+* Tam ekran oyun içi KareKat menüsü eklendi: oyun küçülmeden, 720p'den 4K'ya her çözünürlükte açılır.
+* Yasal, temiz odada geliştirilen KareKat FG kare üretimi motoru programa yerleşik eklendi (hayaletlenme önleyici ve RCAS keskinleştirme ile).
+* NVIDIA Reflex 2 Frame Warp entegrasyonu eklendi: Cyberpunk 2077 ve DirectX 12 DLSS oyunlarında kare üretimiyle birlikte gecikmeyi düşürür, oyun içi menüden yönetilir.
+* RTX 2000, 3000 ve 4000 serisi kartlarda sürücü üzerinden doğrudan DLSS modeli (J, K, L, M, F, B, C) seçimi ve Smooth Motion açma/kapatma eklendi.
+* 8 GB ekran kartlarında DLSS 5 bellek taşması koruması, Arma 3 tek oyunculu (BattlEye kapalı) desteği ve RDR 2 Vulkan uyumu iyileştirildi.
+* Cloudflare hızlı katalog altyapısı ve Ayarlar > Destek altına yeni sürüm modüllerini temizleyerek önceki sürüme geri dönme eklendi.
+
 ### 4.28
 
 * "Sorun bildir" sayfasında o gün kaç bildirim hakkının kaldığı yazıyor. Günlük sınır 10 oldu.

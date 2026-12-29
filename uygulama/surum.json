@@ -9,5 +9,20 @@
   "Güncellemeler artık kartına göre gelir: AMD için çıkan sürüm yalnızca AMD kullananlara, NVIDIA için çıkan yalnızca NVIDIA kullananlara haber verilir.",
   "Oyunun kendi DLSS dosyası silinirse KareKat haber verir, \"Geri indir\" ile NVIDIA'nın GitHub sayfasından geri getirir."
  ],
- "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir"
+ "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
+ "nvidia": {
+  "surum": "4.29",
+  "tarih": "2026-12-29",
+  "dosya": "KareKatKurulum-4.29.exe",
+  "boyut": 2855424,
+  "sha256": "dc9b7adbf6595da04b355f9740bc106ae1560c98db18d64be7db39185e47f241",
+  "yenilikler": [
+   "Tam ekran oyun içi KareKat menüsü eklendi: oyun küçülmeden, 720p'den 4K'ya her çözünürlükte açılır.",
+   "Yasal, temiz odada geliştirilen KareKat FG kare üretimi motoru programa yerleşik eklendi (hayaletlenme önleyici ve RCAS keskinleştirme ile).",
+   "NVIDIA Reflex 2 Frame Warp entegrasyonu eklendi: Cyberpunk 2077 ve DirectX 12 DLSS oyunlarında kare üretimiyle birlikte gecikmeyi düşürür, oyun içi menüden yönetilir.",
+   "RTX 2000, 3000 ve 4000 serisi kartlarda sürücü üzerinden doğrudan DLSS modeli (J, K, L, M, F, B, C) seçimi ve Smooth Motion açma/kapatma eklendi.",
+   "8 GB ekran kartlarında DLSS 5 bellek taşması koruması, Arma 3 tek oyunculu (BattlEye kapalı) desteği ve RDR 2 Vulkan uyumu iyileştirildi.",
+   "Cloudflare hızlı katalog altyapısı ve Ayarlar > Destek altına yeni sürüm modüllerini temizleyerek önceki sürüme geri dönme eklendi."
+  ]
+ }
 }

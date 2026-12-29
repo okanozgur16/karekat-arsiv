@@ -12,6 +12,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.29.1 (NVIDIA)
+
+* Tam ekran oyun içi KareKat menüsü DirectX 11, DirectX 12 ve Flip/Present1 oyunlarının tamamında, oyun küçülmeden 720p'den 4K'ya her çözünürlükte açılır.
+* Yerleşik yasal KareKat FG motoruna DirectX 12 (D3D11On12) ve DLSS 5 yan yana çalışma desteği eklendi; DLSS 5 kurulu oyunlarda da kilitlenmeden doğrudan seçilir.
+* NVIDIA Reflex 2 saf DLL entegrasyonu eklendi: kurulum sihirbazı çalıştırmadan tek tıkla nvngx_latewarp.dll doğrulanıp oyuna entegre edilir ve yalnızca aktif olduğu oyunlarda oyun içi menüde görünür.
+* RTX 2000, 3000 ve 4000 serisi kartlarda sürücü üzerinden doğrudan DLSS modeli (J, K, L, M, F, B, C) seçimi ve Smooth Motion açma/kapatma eklendi.
+* 8 GB ekran kartlarında DLSS 5 bellek taşması koruması, Arma 3 tek oyunculu (BattlEye kapalı) desteği ve RDR 2 Vulkan uyumu iyileştirildi.
+* Cloudflare hızlı katalog altyapısı ve Ayarlar > Destek altına tüm 4.29 kayıtlarını temizleyerek 4.28 sürümüne sıfır hatayla geri dönme eklendi.
+
 ### 4.29 (NVIDIA)
 
 * Tam ekran oyun içi KareKat menüsü eklendi: oyun küçülmeden, 720p'den 4K'ya her çözünürlükte açılır.

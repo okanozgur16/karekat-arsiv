@@ -88,6 +88,61 @@
     }
    ],
    "depo_no": 753163587
+  },
+  "Reflex2Warp": {
+   "depo": "JeanueOW/reflex2warp",
+   "lisans": "MIT",
+   "surumler": [
+    {
+     "etiket": "v0.8.0",
+     "tarih": "2026-12-27",
+     "saklandi": "2026-12-29",
+     "dosyalar": [
+      {
+       "ad": "reflex2warp-v0.8.0.zip",
+       "sha256": "9a13f39ab853c10295ab1b0cb80f0c247f18b4928bb38664843ed6a73089642f",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-reflex2warp-v0.8.0/reflex2warp-v0.8.0.zip"
+      },
+      {
+       "ad": "kaynak-kod-v0.8.0.zip",
+       "sha256": "9b33370ae5f69f9bba45566d540b3de6f62e35be54ef851b2f1f25285b30e68f",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-reflex2warp-v0.8.0/kaynak-kod-v0.8.0.zip"
+      }
+     ],
+     "atlanan": []
+    }
+   ],
+   "depo_no": 1494716002
+  },
+  "FrameWarp": {
+   "depo": "chasmlol/reflex2-framewarp-reshade",
+   "lisans": "MIT",
+   "surumler": [
+    {
+     "etiket": "v0.6.0",
+     "tarih": "2026-12-13",
+     "saklandi": "2026-12-29",
+     "dosyalar": [
+      {
+       "ad": "00-FrameWarp-NGX-Compat.addon64",
+       "sha256": "356ea44933e58b7b3827c96e89d95154cd3fb0183fb5602261f2c626298c5afa",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-framewarp-v0.6.0/00-FrameWarp-NGX-Compat.addon64"
+      },
+      {
+       "ad": "FrameWarp.addon64",
+       "sha256": "b01a21ef6b5b3c5bb42eff6f1fc20a3a997dc2310ebe7a95d07f652a23d85c3c",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-framewarp-v0.6.0/FrameWarp.addon64"
+      },
+      {
+       "ad": "kaynak-kod-v0.6.0.zip",
+       "sha256": "25729d9af182f7d16c3312f734de3c93ebc073aaa0780d44c9a800363270b033",
+       "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/acik-framewarp-v0.6.0/kaynak-kod-v0.6.0.zip"
+      }
+     ],
+     "atlanan": []
+    }
+   ],
+   "depo_no": 1492012323
   }
  },
  "sabit": {
@@ -118,6 +173,36 @@
      "ad": "kaynak-kod-50dc2b12.zip",
      "sha256": "ad754ed755cb045b96b0d6d75ab0a900960a58a629674dfb865957f074955337",
      "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-optiscaler-mfgunlocker-v1.8.1/kaynak-kod-50dc2b12.zip"
+    }
+   ]
+  },
+  "karekat-reflex2warp-v0.8.0": {
+   "saklandi": "2026-12-29",
+   "dosyalar": [
+    {
+     "ad": "reflex2warp-v0.8.0.zip",
+     "sha256": "9a13f39ab853c10295ab1b0cb80f0c247f18b4928bb38664843ed6a73089642f",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-reflex2warp-v0.8.0/reflex2warp-v0.8.0.zip"
+    },
+    {
+     "ad": "kaynak-kod-4a658b31.zip",
+     "sha256": "bde783b640fcfe9a01657a02be140e7f1bd20848cf90ce8c1e8a438cf8079256",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-reflex2warp-v0.8.0/kaynak-kod-4a658b31.zip"
+    }
+   ]
+  },
+  "karekat-framewarp-v0.6.0": {
+   "saklandi": "2026-12-29",
+   "dosyalar": [
+    {
+     "ad": "FrameWarp.addon64",
+     "sha256": "b01a21ef6b5b3c5bb42eff6f1fc20a3a997dc2310ebe7a95d07f652a23d85c3c",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-framewarp-v0.6.0/FrameWarp.addon64"
+    },
+    {
+     "ad": "kaynak-kod-d102837c.zip",
+     "sha256": "abf37be85ece9682ce244a73500fbd86333a4b58d4002be4480f7ffd52aeedb5",
+     "adres": "https://github.com/okanozgur16/karekat-arsiv/releases/download/karekat-framewarp-v0.6.0/kaynak-kod-d102837c.zip"
     }
    ]
   }

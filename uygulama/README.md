@@ -12,6 +12,19 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.30 (NVIDIA)
+
+* Oyun tam ekrandayken panel tuşuna basınca oyun alta inmiyor, oyunun içindeki menü açılıyor.
+* Reflex 2 sekmesi geldi (deneme): mod GitHub'dan iner ya da elle eklenir. Oyundan sonra gerçekten çalışıp çalışmadığı yazar.
+* Ham kare sınırı 30'dan 60'a beşer beşer seçiliyor, istersen elle yazıyorsun.
+* Oyun içi menünün tuşu Ayarlar'dan değişiyor ve oyunu yeniden açınca sıfırlanmıyor.
+* Ekran kartının sıcaklığı, yükü ve belleği ile işlemci yükü oyunda gösteriliyor. Bellek dolunca haber veriliyor.
+* KareKat, oyunu bir kez normal açınca doğru EXE'yi kendisi buluyor.
+* 8 GB'lık kartlarda DLSS 5 ilk kurulumda %75 çözünürlükle başlıyor. G-Sync için uygun kare sınırı öneriliyor.
+* DLSS güncellemesi bildirimi artık görünüp kaybolmuyor. Başka programlar yüzünden "Oyun açık" hatası çıkmıyor.
+* Ayarlar, Destek bölümünden eski KareKat sürümüne dönülebiliyor.
+* 4.29'daki KareKat FG ve ikinci arayüz çıkarıldı: görüntüyü bozuyor ve bazı oyunlarda çöküyordu. Kalanları kendiliğinden temizlenir.
+
 ### 4.29.2 (NVIDIA)
 
 * Ayarlar > Destek altına çoklu sürüm geri dönüşü eklendi: 4.28, 4.27, 4.26 ve 4.29.1 sürümlerinden istediğini seçip sıfır hatayla dönebilirsin.

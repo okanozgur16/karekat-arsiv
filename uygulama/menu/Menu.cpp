@@ -15,7 +15,7 @@ static wchar_t Game[MAX_PATH * 2], Ini[MAX_PATH * 2], Control[MAX_PATH * 2], Sta
 
 struct Img { uint8_t* base; uint8_t* text; size_t size, all; };
 static Img img; static uint8_t** cfgPtr; static int32_t* firstTab;
-static int offFg = -1, offNv = -1, offXe = -1, offLim = -1, offOver = -1, offRatio = -1, offPre = -1, offShow = -1; static bool live, raw, thru;      // thru: kareyi oyunun kendi DLSS Kare Üretimi yapar, OptiScaler yalnızca çarpanını değiştirir
+static int offFg = -1, offNv = -1, offXe = -1, offLim = -1, offOver = -1, offRatio = -1, offPre = -1, offShow = -1, offKey = -1; static bool live, raw, thru;      // thru: kareyi oyunun kendi DLSS Kare Üretimi yapar, OptiScaler yalnızca çarpanını değiştirir
 
 static bool Image(void* any)
 {
@@ -55,7 +55,7 @@ static void Locate()
     for (int i = 0; i < 0x90; i++) { if (!cfg && f[i] == 0x48 && f[i + 1] == 0x8B && f[i + 2] == 0x05 && f[i + 7] == 0x48 && f[i + 8] == 0x85 && f[i + 9] == 0xC0) cfg = (uint8_t**)(f + i + 7 + I32(f + i + 3)); if (cfg && f[i] == 0x80 && f[i + 1] == 0xB8 && f[i + 6] == 0) { lim = I32(f + i + 2) - 4; break; } }
     if (!cfg || !In((uint8_t*)cfg, 8)) return;
     offLim = Field("Framerate", "FramerateLimit"); if (offLim < 0 || offLim != lim) { offLim = -1; return; }      // iki ayrı yoldan aynı alan çıkmalı
-    offFg = Field("FrameGen", "Enabled"); offNv = Field("DLSSG", "InterpolationCount"); offXe = Field("XeFG", "InterpolationCount"); offRatio = Field("DLSSG", "OverrideInterpolationCount"); offShow = Field("Menu", "ShowFps"); offOver = Field("DLSS", "RenderPresetOverride"); if (offOver > 0) offPre = (offOver + 6 + 3) & ~3; cfgPtr = cfg;
+    offFg = Field("FrameGen", "Enabled"); offNv = Field("DLSSG", "InterpolationCount"); offXe = Field("XeFG", "InterpolationCount"); offRatio = Field("DLSSG", "OverrideInterpolationCount"); offShow = Field("Menu", "ShowFps"); offKey = Field("Menu", "ShortcutKey"); offOver = Field("DLSS", "RenderPresetOverride"); if (offOver > 0) offPre = (offOver + 6 + 3) & ~3; cfgPtr = cfg;
     // Menü açılınca hangi sayfa gelsin: "mov r8d, [seçili]" ve hemen ardından "lea rax, [seçili]"
     int32_t* tab = 0; int n = 0; auto b = img.text;
     for (size_t i = 0; i + 0x40 < img.size; i++) if (b[i] == 0x44 && b[i + 1] == 0x8B && b[i + 2] == 0x05) { auto t = b + i + 7 + I32(b + i + 3); for (int k = 7; k < 0x20; k++) if (b[i + k] == 0x48 && b[i + k + 1] == 0x8D && b[i + k + 2] == 0x05 && b + i + k + 7 + I32(b + i + k + 3) == t) { bool plug = false; for (int q = 0; q < 0x900 && i + q + 7 < img.size; q++) if (b[i + q] == 0x48 && b[i + q + 1] == 0x8D && (b[i + q + 2] & 0xC7) == 0x05 && Text(b + i + q + 7 + I32(b + i + q + 3), "PLUGINS")) { plug = true; break; } if (plug && In(t, 4)) { tab = (int32_t*)t; n++; } break; } }
@@ -225,9 +225,11 @@ static void Draw(void*)
     }
     if (fgOut)
     {
-        api->Section("Ham kare sınırı"); static const int v[] = { 0, 30, 40, 50, 60, 70, 80, 90, 100, 120 }; const char* it[11]; static char t[11][24]; int now = Limit(), at = -1, n = 10;
-        for (int i = 0; i < 10; i++) { snprintf(t[i], 24, v[i] ? "%d kare" : "Sınır yok", v[i]); it[i] = t[i]; if (v[i] == now) at = i; } if (at < 0) { snprintf(t[10], 24, "%d kare", now); it[10] = t[10]; at = 10; n = 11; }
-        bool can = raw != thru; api->Disabled(!can); if (api->Combo("Oyunun çizdiği kare", &at, it, n, 0) && at < 10) SetLimit(v[at]); api->Disabled(false); int m = Mode();
+        api->Section("Ham kare sınırı"); static const int v[] = { 0, 30, 35, 40, 45, 50, 55, 60 }; const char* it[9]; static char t[9][24]; int now = Limit(), at = -1, n = 8;
+        for (int i = 0; i < 8; i++) { snprintf(t[i], 24, v[i] ? "%d kare" : "Sınır yok", v[i]); it[i] = t[i]; if (v[i] == now) at = i; } if (at < 0) { snprintf(t[8], 24, "%d kare", now); it[8] = t[8]; at = 8; n = 9; }
+        bool can = raw != thru; api->Disabled(!can); if (api->Combo("Oyunun çizdiği kare", &at, it, n, 0) && at < 8) SetLimit(v[at]);
+        // Listede olmayan sayı: sürgü bırakılınca geçer, Ctrl ile tıklayınca elle yazılır.
+        static int32_t own = 0; static bool drag = false; if (!drag) own = now > 0 ? now : 60; if (api->SliderInt("Elle ayarla", &own, 20, 240, "%d kare")) drag = true; if (api->ItemDeactivatedAfterEdit()) { drag = false; if (own >= 20 && own <= 1000) SetLimit(own); } api->ItemTooltip("İstediğin sayıya kaydır. Ctrl ile tıklarsan sayıyı elle yazarsın."); api->Disabled(false); int m = Mode();
         if (!can) api->TextDisabled(thru ? "Sınır için oyunu kapat, KareKat'ı bir kez aç." : "Sınırı KareKat'tan bir kez seç, sonra buradan değiştirirsin."); else if (now > 0 && m >= 2) { snprintf(s, sizeof s, "%d ham kare, %dx ile ekranda %d.", now, m, now * m); api->TextDisabled(s); } else api->TextDisabled("Kare üretimi eklenmeden önceki kare. Kare üretimi kapalıyken de geçerli.");
     }
     api->Section("DLSS"); { static const char* m[] = { "Oyun seçsin", "J", "K", "L", "M" }; static const int v[] = { 0, 10, 11, 12, 13 }; int now = Preset(), k = -1; for (int i = 0; i < 5; i++) if (v[i] == now) k = i; if (api->Combo("DLSS modeli", &k, m, 5, 0)) SetPreset(v[k]); api->ItemTooltip("Kalite ve Dengeli'de K, Performans'ta M, Ultra Performans'ta L önerilir."); }
@@ -257,7 +259,7 @@ static void Draw(void*)
     api->Section("KareKat"); if (api->Button("Kayıtları sakla")) KeepLogs(); api->ItemTooltip("Bu oyunun günlüklerini KareKat'ın kayıt klasörüne kopyalar.");
     if (saidAt && GetTickCount() - saidAt < 6000) { api->SameLine(); api->Text(said); }
     if (later) api->TextColored(1, 0.78f, 0.25f, 1, "Son seçimin bir kısmı oyunu yeniden açınca geçerli olur.");
-    api->TextDisabled("Seçimler kendiliğinden kaydedilir. Backspace ile kapanır.");
+    api->TextDisabled("Seçimler kendiliğinden kaydedilir. Menüyü açtığın tuşla kapanır.");
 }
 
 // ---------------------------------------------------------------- KareKat'ın paneli (Panel.cs)
@@ -280,6 +282,13 @@ static void Write()      // bellektekiler dosyaya: oyun bir dahaki sefere de bö
     int l = (int)(Chosen(offLim) + 0.5f); swprintf(s, 16, L"%d", l); IniSet(L"Framerate", L"FramerateLimit", l ? s : L"auto");
     if (offPre > 0) { int p = Preset(); swprintf(s, 16, L"%d", p); IniSet(L"DLSS", L"RenderPresetOverride", p ? L"true" : L"auto"); IniSet(L"DLSS", L"RenderPresetForAll", p ? s : L"auto"); }
 }
+// Menünün açma tuşu OptiScaler'ın kendi sayfasından değiştirildiyse: Rockstar'ın kilitlediği klasörde OptiScaler bunu kaydedemiyor, oyun yeniden açılınca Backspace'e dönüyordu.
+static void KeepKey()
+{
+    static int was = 0; if (offKey <= 0 || !Cfg()) return; int k = GetI(offKey); if (k <= 0 || k > 0xFE) return;
+    if (!was) { wchar_t v[32]; IniGet(L"Menu", L"ShortcutKey", v, 32); int f = wcscmp(v, L"auto") ? (int)wcstol(v, 0, 0) : k; if (f != k) { offKey = -1; return; } was = k; return; }      // bellekteki dosyadakiyle aynı değilse yer yanlıştır
+    if (k == was) return; was = k; wchar_t s[8]; swprintf(s, 8, L"0x%02x", k); IniSet(L"Menu", L"ShortcutKey", s);
+}
 static void Listen()
 {
     // 0 her zamanki ad, 1 süreç numaralı ad: ilki kilitlenirse ikincisi kullanılır.
@@ -287,7 +296,7 @@ static void Listen()
     DeleteFileW(cmds[0]);      // oyun kapalıyken kalmış eski komut
     for (int turn = 0;; turn++)
     {
-        Sleep(200); bool got = false;
+        Sleep(200); bool got = false; if (turn % 5 == 1) KeepKey();
         // Kilit oyun açıldıktan sonra gelir. Bir dakikada gelmediyse bu oyunda kilitleyen yoktur, ayar dosyası bırakılır.
         if (!shut && turn % 5 == 0) { seen = Locked(Ini) ? seen + 1 : 0; if (seen > 1) { shut = true; api->Log(self, OptiLog_Info, "KareKat: dosyalar kilitlendi, seçimler ayrı dosyada"); } }
         if (!shut && !moved && turn == 300 && grip != INVALID_HANDLE_VALUE) { HANDLE h = grip; grip = INVALID_HANDLE_VALUE; CloseHandle(h); }
@@ -310,7 +319,7 @@ static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
     Sleep(1500); Locate(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[200]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved); api->Log(self, OptiLog_Info, s); Listen(); return 0;
+    char s[240]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d, tus=%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved, offKey); api->Log(self, OptiLog_Info, s); Listen(); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {

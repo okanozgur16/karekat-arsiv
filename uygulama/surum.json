@@ -11,18 +11,22 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.29.2",
-  "tarih": "2026-12-29",
-  "dosya": "KareKatKurulum-4.29.2.exe",
-  "boyut": 2894336,
-  "sha256": "20583127d69e7d5d5fa453e9fc72e9cf08c35c7772322a444bda04ca6bd7283f",
+  "surum": "4.30",
+  "tarih": "2026-12-31",
+  "dosya": "KareKatKurulum-4.30.exe",
+  "boyut": 2364928,
+  "sha256": "1ec977e954216238a151a09c0f89e02bbfb95f3949bed39a1e61e1a84b4d4c81",
   "yenilikler": [
-   "Ayarlar > Destek altına çoklu sürüm geri dönüşü eklendi: 4.28, 4.27, 4.26 ve 4.29.1 sürümlerinden istediğini seçip sıfır hatayla dönebilirsin.",
-   "Oyun içi FPS göstergesine MSI Afterburner gerektirmeyen canlı GPU sıcaklığı (°C), GPU kullanımı (%), VRAM ve CPU kullanımı (%) eklendi.",
-   "Cloudflare SM86/mod kataloğuna hız sınırına takılmayan yedek arşiv koruması eklendi (502 hatası giderildi).",
-   "Arka plandaki başka programların crashpad_handler süreçleri yüzünden çıkan yanlış \"Oyun şu anda açık\" uyarısı ve açık oyunda ham kare sınırı kaydı düzeltildi.",
-   "KareKat FG (DirectX 11 + DirectX 12 + DLSS 5 yan yana) ve tam ekran oyun içi KareKat menüsü tüm çözünürlüklerde çalışır.",
-   "NVIDIA Reflex 2 saf DLL entegrasyonu tek tıkla kurulum sihirbazsız çalışır ve yalnızca aktif olduğu oyunlarda oyun içi menüde görünür."
+   "Oyun tam ekrandayken panel tuşuna basınca oyun alta inmiyor, oyunun içindeki menü açılıyor.",
+   "Reflex 2 sekmesi geldi (deneme): mod GitHub'dan iner ya da elle eklenir. Oyundan sonra gerçekten çalışıp çalışmadığı yazar.",
+   "Ham kare sınırı 30'dan 60'a beşer beşer seçiliyor, istersen elle yazıyorsun.",
+   "Oyun içi menünün tuşu Ayarlar'dan değişiyor ve oyunu yeniden açınca sıfırlanmıyor.",
+   "Ekran kartının sıcaklığı, yükü ve belleği ile işlemci yükü oyunda gösteriliyor. Bellek dolunca haber veriliyor.",
+   "KareKat, oyunu bir kez normal açınca doğru EXE'yi kendisi buluyor.",
+   "8 GB'lık kartlarda DLSS 5 ilk kurulumda %75 çözünürlükle başlıyor. G-Sync için uygun kare sınırı öneriliyor.",
+   "DLSS güncellemesi bildirimi artık görünüp kaybolmuyor. Başka programlar yüzünden \"Oyun açık\" hatası çıkmıyor.",
+   "Ayarlar, Destek bölümünden eski KareKat sürümüne dönülebiliyor.",
+   "4.29'daki KareKat FG ve ikinci arayüz çıkarıldı: görüntüyü bozuyor ve bazı oyunlarda çöküyordu. Kalanları kendiliğinden temizlenir."
   ]
  }
 }

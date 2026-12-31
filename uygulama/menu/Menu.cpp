@@ -209,6 +209,55 @@ static void KeepLogs()
     Say("Kayıtlar KareKat'a kaydedildi.");
 }
 
+// ---------------------------------------------------------------- fps ölçümü (Panel.cs, class Board)
+// OptiScaler iki süre tutar: oyunun kendi karesi ve ekrana çıkan kare (ms). İkisi art arda, aynı yerde yazılır; yeri oradan bulunur. Yalnızca okunur.
+// Sonuç bellekte paylaşılır: göstergeyi KareKat çizer, "Sadece FPS / FPS ve diğerleri" seçimi iki yönlü geçer.
+struct BoardMem { uint32_t magic, raw, shown, at, app, appAt, ask, fine, need; };      // kareler binde bir; app ve ask: 0 yok, 1 kapalı, 2 sadece fps, 3 hepsi
+static volatile BoardMem* board; static uint8_t** stPtr; static int offRaw = -1, offOut = -1;
+static bool FindTimes()
+{
+    auto b = img.text; int n = 0; if (!b) return false;
+    for (size_t i = 0; i + 0xC0 < img.size; i++)
+    {
+        if (b[i] != 0xF2 || b[i + 1] != 0x0F || b[i + 2] != 0x11 || (b[i + 3] & 0xC0) != 0x80 || (b[i + 3] & 7) == 4) continue; int d = I32(b + i + 4); if (d < 0x100 || d > 0x4000 || d & 7) continue;
+        uint8_t* p = 0; int same = 0; bool end = false;
+        for (size_t k = i + 8; k < i + 0x70 && !end; k++)
+        {
+            if (b[k] == 0x48 && b[k + 1] == 0x8B && b[k + 2] == 0x05 && b[k + 7] == 0x48 && b[k + 8] == 0x85 && b[k + 9] == 0xC0) { auto q = b + k + 7 + I32(b + k + 3); if (!p) p = q; if (q != p) break; same++; k += 9; }
+            else if (b[k] == 0xF2 && b[k + 1] == 0x0F && b[k + 2] == 0x11 && b[k + 3] == b[i + 3] && I32(b + k + 4) == d - 8) end = true;
+        }
+        if (end && same >= 2 && In(p, 8)) { if (++n > 1) return false; stPtr = (uint8_t**)p; offOut = d; offRaw = d - 8; }
+    }
+    if (n != 1) { stPtr = 0; offRaw = offOut = -1; } return n == 1;
+}
+static double Ms(int o) { auto s = *(uint8_t* volatile*)stPtr; if (!s) return 0; double v; memcpy(&v, s + o, 8); return v > 0.2 && v < 2000 ? v : 0; }
+// Her kare bu süreyi yeniden yazar: milisaniyede bir bakılıp değişmeler sayılır. Yalnızca gösterge ya da panel açıkken çalışır.
+struct Count { double last; int n; void See(double v) { if (v != last) n++; last = v; } double Take(double sec) { double r = n / sec; n = 0; return r; } };
+static Count ctRaw, ctOut;
+static double Clock() { static LARGE_INTEGER f; if (!f.QuadPart) QueryPerformanceFrequency(&f); LARGE_INTEGER n; QueryPerformanceCounter(&n); return (double)n.QuadPart / f.QuadPart; }
+static bool Wanted() { return board && board->appAt && GetTickCount() - board->appAt < 5000 && (board->app >= 2 || board->need); }
+// Oyunun kendi kare üretiminde OptiScaler yalnızca ekrana çıkan kareyi görür: ham kare, MFG-Unlocker'ın saydığı çarpana bölünür.
+static void Post(double sec)
+{
+    double r = ctRaw.Take(sec), o = ctOut.Take(sec); if (o < r) o = r; if (r <= 0) r = o;
+    if (runs && runN > 1 && o < r * 1.2) { if (thru) r = o / runN; else o = r * runN; }
+    if (board) { board->raw = (uint32_t)(r * 1000); board->shown = (uint32_t)(o * 1000); board->fine = stPtr != 0; board->at = GetTickCount(); }
+}
+static DWORD WINAPI Watch(void*)
+{
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL); HANDLE t = CreateWaitableTimerExW(0, 0, 2, TIMER_ALL_ACCESS);      // 2: ince aralıklı saat (Windows 10 1803); yoksa Sleep
+    for (;;)
+    {
+        while (!Wanted()) Sleep(250); ctRaw.See(Ms(offRaw)); ctOut.See(Ms(offOut)); ctRaw.n = ctOut.n = 0; double from = Clock(), now;
+        do { LARGE_INTEGER d; d.QuadPart = -10000; if (!t || !SetWaitableTimer(t, &d, 0, 0, 0, FALSE) || WaitForSingleObject(t, 100) == WAIT_FAILED) Sleep(1); ctRaw.See(Ms(offRaw)); ctOut.See(Ms(offOut)); now = Clock(); } while (now - from < 1); Post(now - from);
+    }
+}
+static void OpenBoard()
+{
+    wchar_t n[64]; swprintf(n, 64, L"Local\\KareKat-Fps-%lu", GetCurrentProcessId()); HANDLE m = CreateFileMappingW(INVALID_HANDLE_VALUE, 0, PAGE_READWRITE, 0, 4096, n); if (!m) return;
+    auto v = (volatile BoardMem*)MapViewOfFile(m, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(BoardMem)); if (!v) { CloseHandle(m); return; } v->fine = stPtr != 0; v->magic = 0x314B4B46; board = v; if (stPtr) { HANDLE t = CreateThread(0, 0, Watch, 0, 0, 0); if (t) CloseHandle(t); }      // oyun kapanınca Windows siler
+}
+
 // ---------------------------------------------------------------- menü
 
 static void Draw(void*)
@@ -231,6 +280,12 @@ static void Draw(void*)
         // Listede olmayan sayı: sürgü bırakılınca geçer, Ctrl ile tıklayınca elle yazılır.
         static int32_t own = 0; static bool drag = false; if (!drag) own = now > 0 ? now : 60; if (api->SliderInt("Elle ayarla", &own, 20, 240, "%d kare")) drag = true; if (api->ItemDeactivatedAfterEdit()) { drag = false; if (own >= 20 && own <= 1000) SetLimit(own); } api->ItemTooltip("İstediğin sayıya kaydır. Ctrl ile tıklarsan sayıyı elle yazarsın."); api->Disabled(false); int m = Mode();
         if (!can) api->TextDisabled(thru ? "Sınır için oyunu kapat, KareKat'ı bir kez aç." : "Sınırı KareKat'tan bir kez seç, sonra buradan değiştirirsin."); else if (now > 0 && m >= 2) { snprintf(s, sizeof s, "%d ham kare, %dx ile ekranda %d.", now, m, now * m); api->TextDisabled(s); } else api->TextDisabled("Kare üretimi eklenmeden önceki kare. Kare üretimi kapalıyken de geçerli.");
+    }
+    if (board && stPtr)
+    {
+        api->Section("Fps göstergesi"); static const char* m[] = { "Kapalı", "Sadece FPS", "FPS ve diğerleri" }; bool on = board->app && GetTickCount() - board->appAt < 5000; int k = (int)(board->ask ? board->ask : board->app) - 1; if (k < 0 || k > 2) k = 0;
+        api->Disabled(!on); if (api->Combo("Gösterge", &k, m, 3, 0)) board->ask = k + 1; api->Disabled(false); api->ItemTooltip("Diğerleri: ham kare, çarpan, ekran kartının sıcaklığı ve yükü, bellek, işlemci yükü ve ölçülebiliyorsa gecikme.");
+        if (!on) api->TextDisabled("Göstergeyi KareKat çizer: KareKat açık olmalı, bu oyunda paneli kapatılmamış olmalı.");
     }
     api->Section("DLSS"); { static const char* m[] = { "Oyun seçsin", "J", "K", "L", "M" }; static const int v[] = { 0, 10, 11, 12, 13 }; int now = Preset(), k = -1; for (int i = 0; i < 5; i++) if (v[i] == now) k = i; if (api->Combo("DLSS modeli", &k, m, 5, 0)) SetPreset(v[k]); api->ItemTooltip("Kalite ve Dengeli'de K, Performans'ta M, Ultra Performans'ta L önerilir."); }
     api->Section("DLSS 5");
@@ -318,8 +373,8 @@ static int doors; static volatile LONG grown;      // Widen: kaç yerden bağlan
 static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
-    Sleep(1500); Locate(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[240]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d, tus=%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved, offKey); api->Log(self, OptiLog_Info, s); Listen(); return 0;
+    Sleep(1500); Locate(); FindTimes(); OpenBoard(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
+    char s[300]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d, tus=%d, fps=%d/%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved, offKey, offRaw, offOut); api->Log(self, OptiLog_Info, s); Listen(); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {

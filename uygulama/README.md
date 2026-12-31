@@ -12,6 +12,13 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.32 (NVIDIA)
+
+* Yeni fps göstergesi: MFG-Unlocker ve OptiScaler'da aynı kutu. Fps büyük, altında ham kare, çarpan, ekran kartının sıcaklığı, yükü ve belleği, işlemci yükü. Gecikme, ölçülebilen oyunlarda yazar.
+* İstersen "Sadece FPS", istersen "FPS ve diğerleri": oyunun üstündeki panelden, Ayarlar'dan ve OptiScaler oyunlarında oyun içi KareKat menüsünden seçilir.
+* OptiScaler'ın DLSS sürümü yazan kendi göstergesinin yerine KareKat'ınki geçiyor.
+* Reflex 2 denemesi kaldırıldı, işe yaramıyordu. Oyunlara konmuş dosyaları oyun kapalıyken kendiliğinden temizlenir. Oyunların kendi Reflex ayarına dokunulmaz.
+
 ### 4.31 (NVIDIA)
 
 * Oyun içi menünün tuşu artık MFG-Unlocker'ın kendi menüsünde de değişiyor. Oyundan çıkıp girince Backspace'e dönmüyor.

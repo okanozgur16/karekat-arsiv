@@ -11,16 +11,16 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.31",
+  "surum": "4.32",
   "tarih": "2026-12-31",
-  "dosya": "KareKatKurulum-4.31.exe",
-  "boyut": 2370560,
-  "sha256": "f645caaeabc1af5fce0631bdf564c45cd5378cdec088f15d3a1afd7fd0b1d94a",
+  "dosya": "KareKatKurulum-4.32.exe",
+  "boyut": 2345472,
+  "sha256": "50f5cebabe687123b41d26be8544e305a639d8d691e334df43af6ce8e2587019",
   "yenilikler": [
-   "Oyun içi menünün tuşu artık MFG-Unlocker'ın kendi menüsünde de değişiyor. Oyundan çıkıp girince Backspace'e dönmüyor.",
-   "Tuşu Ayarlar'dan bir kez seçmen yeter: OptiScaler ve MFG-Unlocker kurulu bütün oyunlara uygulanır, oyunun içinden değiştirirsen o da hatırlanır.",
-   "Ayarlar, Destek bölümündeki \"Başka sürüme geç\" ile eski ve yeni KareKat sürümleri arasında geçebilirsin. Liste GitHub'dan gelir.",
-   "Fps göstergesinde fps, ham kare ve çarpanın yanında işlemci kullanımı da yazıyor. Panelin üst satırına da eklendi."
+   "Yeni fps göstergesi: MFG-Unlocker ve OptiScaler'da aynı kutu. Fps büyük, altında ham kare, çarpan, ekran kartının sıcaklığı, yükü ve belleği, işlemci yükü. Gecikme, ölçülebilen oyunlarda yazar.",
+   "İstersen \"Sadece FPS\", istersen \"FPS ve diğerleri\": oyunun üstündeki panelden, Ayarlar'dan ve OptiScaler oyunlarında oyun içi KareKat menüsünden seçilir.",
+   "OptiScaler'ın DLSS sürümü yazan kendi göstergesinin yerine KareKat'ınki geçiyor.",
+   "Reflex 2 denemesi kaldırıldı, işe yaramıyordu. Oyunlara konmuş dosyaları oyun kapalıyken kendiliğinden temizlenir. Oyunların kendi Reflex ayarına dokunulmaz."
   ]
  }
 }

@@ -12,6 +12,13 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.31 (NVIDIA)
+
+* Oyun içi menünün tuşu artık MFG-Unlocker'ın kendi menüsünde de değişiyor. Oyundan çıkıp girince Backspace'e dönmüyor.
+* Tuşu Ayarlar'dan bir kez seçmen yeter: OptiScaler ve MFG-Unlocker kurulu bütün oyunlara uygulanır, oyunun içinden değiştirirsen o da hatırlanır.
+* Ayarlar, Destek bölümündeki "Başka sürüme geç" ile eski ve yeni KareKat sürümleri arasında geçebilirsin. Liste GitHub'dan gelir.
+* Fps göstergesinde fps, ham kare ve çarpanın yanında işlemci kullanımı da yazıyor. Panelin üst satırına da eklendi.
+
 ### 4.30 (NVIDIA)
 
 * Oyun tam ekrandayken panel tuşuna basınca oyun alta inmiyor, oyunun içindeki menü açılıyor.

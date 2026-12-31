@@ -1,0 +1,59 @@
+[
+ {
+  "surum": "4.31",
+  "boyut": 2370560,
+  "sha256": "f645caaeabc1af5fce0631bdf564c45cd5378cdec088f15d3a1afd7fd0b1d94a",
+  "kart": "NVIDIA"
+ },
+ {
+  "surum": "4.30",
+  "boyut": 2364928,
+  "sha256": "1ec977e954216238a151a09c0f89e02bbfb95f3949bed39a1e61e1a84b4d4c81",
+  "kart": "NVIDIA"
+ },
+ {
+  "surum": "4.28",
+  "boyut": 2289664,
+  "sha256": "28a49aa991877f869f171a40c97d3f2e51f23c4914e26a5a3b5a6a1dbcae2d16"
+ },
+ {
+  "surum": "4.27",
+  "boyut": 2280448,
+  "sha256": "e773cd67099dbc7ff906e342b69f590ee6e0c92616cfb34efb16d9adb1acfca7"
+ },
+ {
+  "surum": "4.26",
+  "boyut": 2262528,
+  "sha256": "a63c7dc74296fb2e6f386982a48e893793b3667afb68954e42ff37102917278f"
+ },
+ {
+  "surum": "4.25",
+  "boyut": 2259456,
+  "sha256": "f5ccd9d5c5d594a2bfd88cb133f57402e8179db1e8f23e3983a00beda1eb148e"
+ },
+ {
+  "surum": "4.24",
+  "boyut": 2247680,
+  "sha256": "78bd4fc14dbf2a78abb8606ac9653620647ba7ddcef07930caf11a3b6d66021e"
+ },
+ {
+  "surum": "4.23",
+  "boyut": 2246656,
+  "sha256": "18aa3eef1d942a4e0f2543632b6b498422fdf00073c5c2cf443437a33c5896d4"
+ },
+ {
+  "surum": "4.22",
+  "boyut": 2243584,
+  "sha256": "bf24c7ab7e108bdc8c18bb7570d46a21554559fd0d3fb5a000b0e8a24eaef346"
+ },
+ {
+  "surum": "4.21",
+  "boyut": 2241536,
+  "sha256": "ea16d4b05ef1dafddcc79802b1fa5c28f5f3ae3b17727026a3c6780d7b3049f9"
+ },
+ {
+  "surum": "4.20",
+  "boyut": 2233856,
+  "sha256": "57a3553015834bf909b03bbe8486d7e98bd267a111b12e3ee7fa53671f287f34"
+ }
+]

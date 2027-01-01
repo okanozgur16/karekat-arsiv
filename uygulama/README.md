@@ -12,6 +12,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.33 (NVIDIA)
+
+* Takılma kaydı: oyun takılınca saati, süresi, o anki ayarlar ve olası sebep bilgisayarında saklanır. Yalnızca "Sorun bildir" ile gönderirsen gider.
+* Fps göstergesi bazı oyunlarda üretilen karelerin bir kısmını kaçırıyordu, düzeltildi. OptiScaler oyunlarında fps istersen oyunun içinde çizilir, tam ekranda kendiliğinden oraya geçer.
+* DLSS 5: 8 GB kartlarda %75 olması gereken çözünürlük %100'e çıkıyordu, düzeltildi. Ekran kartının belleği doluyken açar ya da büyütürsen uyarır.
+* SM86, OptiScaler'ın içindeyken çarpan oyun açıkken panelden değiştirilebilir. Yeni, oyunlarda henüz denenmedi.
+* Vulkan oyunlarında MFG-Unlocker ile kare üretimi denenebilir (Red Dead Redemption 2 hikâye modu gibi). Deneysel, oyunun DLSS'i açık olmalı.
+* İşlemci sıcaklığı: MSI Afterburner açıksa göstergede yazar.
+
 ### 4.32 (NVIDIA)
 
 * Yeni fps göstergesi: MFG-Unlocker ve OptiScaler'da aynı kutu. Fps büyük, altında ham kare, çarpan, ekran kartının sıcaklığı, yükü ve belleği, işlemci yükü. Gecikme, ölçülebilen oyunlarda yazar.

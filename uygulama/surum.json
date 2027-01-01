@@ -11,16 +11,18 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.32",
-  "tarih": "2026-12-31",
-  "dosya": "KareKatKurulum-4.32.exe",
-  "boyut": 2345472,
-  "sha256": "50f5cebabe687123b41d26be8544e305a639d8d691e334df43af6ce8e2587019",
+  "surum": "4.33",
+  "tarih": "2027-01-01",
+  "dosya": "KareKatKurulum-4.33.exe",
+  "boyut": 2363904,
+  "sha256": "8f6d3d3593c085c42d02c0da9b778f901b8092fcd8621c84ccbb1ff77477f3b5",
   "yenilikler": [
-   "Yeni fps göstergesi: MFG-Unlocker ve OptiScaler'da aynı kutu. Fps büyük, altında ham kare, çarpan, ekran kartının sıcaklığı, yükü ve belleği, işlemci yükü. Gecikme, ölçülebilen oyunlarda yazar.",
-   "İstersen \"Sadece FPS\", istersen \"FPS ve diğerleri\": oyunun üstündeki panelden, Ayarlar'dan ve OptiScaler oyunlarında oyun içi KareKat menüsünden seçilir.",
-   "OptiScaler'ın DLSS sürümü yazan kendi göstergesinin yerine KareKat'ınki geçiyor.",
-   "Reflex 2 denemesi kaldırıldı, işe yaramıyordu. Oyunlara konmuş dosyaları oyun kapalıyken kendiliğinden temizlenir. Oyunların kendi Reflex ayarına dokunulmaz."
+   "Takılma kaydı: oyun takılınca saati, süresi, o anki ayarlar ve olası sebep bilgisayarında saklanır. Yalnızca \"Sorun bildir\" ile gönderirsen gider.",
+   "Fps göstergesi bazı oyunlarda üretilen karelerin bir kısmını kaçırıyordu, düzeltildi. OptiScaler oyunlarında fps istersen oyunun içinde çizilir, tam ekranda kendiliğinden oraya geçer.",
+   "DLSS 5: 8 GB kartlarda %75 olması gereken çözünürlük %100'e çıkıyordu, düzeltildi. Ekran kartının belleği doluyken açar ya da büyütürsen uyarır.",
+   "SM86, OptiScaler'ın içindeyken çarpan oyun açıkken panelden değiştirilebilir. Yeni, oyunlarda henüz denenmedi.",
+   "Vulkan oyunlarında MFG-Unlocker ile kare üretimi denenebilir (Red Dead Redemption 2 hikâye modu gibi). Deneysel, oyunun DLSS'i açık olmalı.",
+   "İşlemci sıcaklığı: MSI Afterburner açıksa göstergede yazar."
   ]
  }
 }

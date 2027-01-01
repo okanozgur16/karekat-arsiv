@@ -132,7 +132,12 @@ static void IniSet(const wchar_t* sec, const wchar_t* key, const wchar_t* v)
     if (!shut) { WritePrivateProfileStringW(sec, key, v, Ini); return; }
     wchar_t w[256]; swprintf(w, 256, L"%ls\t%ls\t%ls\n", sec, key, v); char s[256]; int n = 0; for (; w[n] && n < 255; n++) s[n] = (char)w[n]; HANDLE h = CreateFileW(Rest, FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return; DWORD d; WriteFile(h, s, n, &d, 0); CloseHandle(h);
 }
-static void IniGet(const wchar_t* sec, const wchar_t* key, wchar_t* v, int n) { GetPrivateProfileStringW(sec, key, L"auto", v, n, Ini); CharLowerW(v); }
+// Kilitliyken yapılan seçim ayrı dosyada durur: okurken o geçerlidir, yoksa menü seçilenin yerine eskisini gösterir.
+static void IniGet(const wchar_t* sec, const wchar_t* key, wchar_t* v, int n)
+{
+    GetPrivateProfileStringW(sec, key, L"auto", v, n, Ini); char* b = shut ? Load(Rest) : 0;
+    if (b) { char k[128]; int len = snprintf(k, sizeof k, "%ls\t%ls\t", sec, key); for (char* p = b; p && *p; ) { char* e = strchr(p, '\n'); if (e && !strncmp(p, k, len)) { int i = 0; for (char* q = p + len; q < e && i < n - 1; q++) v[i++] = (wchar_t)(unsigned char)*q; v[i] = 0; } p = e ? e + 1 : 0; } free(b); } CharLowerW(v);
+}
 
 // ---------------------------------------------------------------- durum
 
@@ -435,7 +440,8 @@ static void Listen()
         if (!shut && !moved && turn == 300 && grip != INVALID_HANDLE_VALUE) { HANDLE h = grip; grip = INVALID_HANDLE_VALUE; CloseHandle(h); }
         for (int k = 0; k < 2; k++) if (GetFileAttributesW(cmds[k]) != INVALID_FILE_ATTRIBUTES)
         {
-            char* c = Load(cmds[k], 4000); if (c && DeleteFileW(cmds[k]))
+            char* c = Load(cmds[k], 4000); size_t cn = c ? strlen(c) : 0; if (cn && c[cn - 1] == '\n' && DeleteFileW(cmds[k]))      // yarım yazılmış komut silinmez, tamamı gelince okunur
+           
             {
                 got = true; aside = true; for (char* p = strtok(c, "\r\n"); p; p = strtok(0, "\r\n")) { char* e = strchr(p, '='); if (!e) continue; *e = 0; int v = atoi(e + 1); if (!strcmp(p, "mode") && v >= -1 && v <= 6 && v != 1) SetMode(v); else if (!strcmp(p, "limit") && v >= 0 && v <= 1000) SetLimit(v); else if (!strcmp(p, "preset") && v >= 0 && v <= 26) SetPreset(v); else if (!strcmp(p, "fps") && (v >= 0 && v <= 4 || v >= 11 && v <= 14)) SetShown(v); else if (!strcmp(p, "fpsboy") && v >= 50 && v <= 300) SetScale(v); } Write(); aside = false;
             }

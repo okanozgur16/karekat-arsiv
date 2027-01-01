@@ -12,6 +12,17 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.2 (NVIDIA)
+
+* Sürücüye yazılan ham kare sınırı, oyunun EXE'si değişmişse mod kaldırıldıktan sonra da kalabiliyordu. Artık yazıldığı yerden kaldırılıyor.
+* Çevrim içi bir oyun açıkken kapanan oyunun paneli ve göstergesi açık kalıyordu, düzeltildi.
+* Gelişmiş bölümünden doğru EXE'yi seçince oyun hemen yeniden değerlendiriliyor. Eski EXE'ye göre verilmiş "olmaz" kararı kalmıyor.
+* Steam sayfası açılamayan oyun "hile koruması yok" sayılmıyor, sonra yeniden bakılıyor.
+* Epic ve GOG oyunları ek paketin adıyla görünmüyor, "Oyna" doğru oyunu açıyor.
+* Denetleme artık OptiScaler'ın inen dosyalarına da bakıyor, bozuksa yeniden indiriyor.
+* Oyun açıkken yapılan bir seçim uygulanamazsa ötekileri durdurmuyor.
+* Oyun klasörü kilitliyken oyun içi menü seçtiğin değeri gösteriyor. SM86'da kapalı kare üretimi, çarpan seçince açılıyor.
+
 ### 4.35.1 (NVIDIA)
 
 * Oyunun içindeki menüden ya da panelden kapattığın kare üretimi, KareKat'ta başka bir ayarı değiştirince, güncellemede ya da onarımda kendiliğinden açılıyordu. Artık kapalı kalıyor.

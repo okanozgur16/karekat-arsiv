@@ -12,6 +12,13 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.8 (NVIDIA)
+
+* Panel tuşuna basınca Mafia gibi bazı oyunlar simge durumuna iniyordu. KareKat artık panel açıkken oyunu yerinde tutuyor, oyunun ekran ayarını değiştirmen gerekmiyor.
+* Oyun yine de alta inerse KareKat onu geri getirir ve panel yerine oyunun içindeki KareKat menüsünü açar.
+* DirectX 11 oyunlarında OptiScaler ile gösterge yalnızca ham kareyi ve "Kapalı" yazıyordu. Artık ekrandaki kareyi ve çarpanı gösterir.
+* Eski OptiScaler sürümlerinde ekrandaki kare eksik sayılabiliyordu. Düzeldi.
+
 ### 4.35.7 (NVIDIA)
 
 * Her oyunun Genel sayfasında "Tam ekran pencereli" düğmesi var. Açınca oyunun çerçevesi ve başlık çubuğu kalkar, oyun ekranı tam kaplar. Mod kurulu olmasa da çalışır, KareKat'ın açık kalması yeterli.

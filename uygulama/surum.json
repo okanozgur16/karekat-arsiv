@@ -11,17 +11,16 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35.7",
+  "surum": "4.35.8",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.7.exe",
-  "boyut": 2413056,
-  "sha256": "774ca03cb665b619a244a48aaffd8376c8bc2a59595fefb1ed95a72a09cd1c1b",
+  "dosya": "KareKatKurulum-4.35.8.exe",
+  "boyut": 2418176,
+  "sha256": "df824a50637f7a4da168e3824e603e6ba09fc146ce41d943fac62631ae98fd7c",
   "yenilikler": [
-   "Her oyunun Genel sayfasında \"Tam ekran pencereli\" düğmesi var. Açınca oyunun çerçevesi ve başlık çubuğu kalkar, oyun ekranı tam kaplar. Mod kurulu olmasa da çalışır, KareKat'ın açık kalması yeterli.",
-   "Mafia 1 ve 2 gibi DirectX 11 oyunlarında OptiScaler kuruluyken bu kendiliğinden açıktır. İstersen oyunun sayfasından kapatabilirsin.",
-   "OptiScaler'da tam ekran yerine kenarlıksız pencere kullanma düzeltmesi artık FSR modelinde de çalışıyor.",
-   "Oyunun kendi ayarı tam ekran ya da pencereli olabilir, değiştirmen gerekmez. Tam ekran açılan oyunu KareKat birkaç saniye içinde çerçevesize geçirir.",
-   "FSR modelinde oyun içinden kapatılan kare üretimi, mod onarılınca ya da yenilenince kendiliğinden açılıyordu. Düzeldi."
+   "Panel tuşuna basınca Mafia gibi bazı oyunlar simge durumuna iniyordu. KareKat artık panel açıkken oyunu yerinde tutuyor, oyunun ekran ayarını değiştirmen gerekmiyor.",
+   "Oyun yine de alta inerse KareKat onu geri getirir ve panel yerine oyunun içindeki KareKat menüsünü açar.",
+   "DirectX 11 oyunlarında OptiScaler ile gösterge yalnızca ham kareyi ve \"Kapalı\" yazıyordu. Artık ekrandaki kareyi ve çarpanı gösterir.",
+   "Eski OptiScaler sürümlerinde ekrandaki kare eksik sayılabiliyordu. Düzeldi."
   ]
  }
 }

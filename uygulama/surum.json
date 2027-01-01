@@ -11,20 +11,18 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35.2",
+  "surum": "4.35.3",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.2.exe",
-  "boyut": 2387456,
-  "sha256": "6921151f474c51a7d366ae9c1f01cdf2177135883d2f0204f670c49194b6642b",
+  "dosya": "KareKatKurulum-4.35.3.exe",
+  "boyut": 2389504,
+  "sha256": "bb5ddc534509222e909c5289b2509b035171cab30f81617ee71be4e32e34f945",
   "yenilikler": [
-   "Sürücüye yazılan ham kare sınırı, oyunun EXE'si değişmişse mod kaldırıldıktan sonra da kalabiliyordu. Artık yazıldığı yerden kaldırılıyor.",
-   "Çevrim içi bir oyun açıkken kapanan oyunun paneli ve göstergesi açık kalıyordu, düzeltildi.",
-   "Gelişmiş bölümünden doğru EXE'yi seçince oyun hemen yeniden değerlendiriliyor. Eski EXE'ye göre verilmiş \"olmaz\" kararı kalmıyor.",
-   "Steam sayfası açılamayan oyun \"hile koruması yok\" sayılmıyor, sonra yeniden bakılıyor.",
-   "Epic ve GOG oyunları ek paketin adıyla görünmüyor, \"Oyna\" doğru oyunu açıyor.",
-   "Denetleme artık OptiScaler'ın inen dosyalarına da bakıyor, bozuksa yeniden indiriyor.",
-   "Oyun açıkken yapılan bir seçim uygulanamazsa ötekileri durdurmuyor.",
-   "Oyun klasörü kilitliyken oyun içi menü seçtiğin değeri gösteriyor. SM86'da kapalı kare üretimi, çarpan seçince açılıyor."
+   "SM86'da üst çarpanı değiştirince ham kare sınırı eski çarpana göre kalıyordu. 2x'ten 4x'e geçince oyun seçtiğin sınırın yarısına inebiliyordu.",
+   "MFG-Unlocker'da \"Oyundan seçilsin\" açıkken güncelleme, onarım ya da ayar değişikliği ham kare sınırını yanlış çarpanla hesaplayabiliyordu, düzeltildi.",
+   "SM86'dan \"Yalnızca DLSS 5\"e geçince eski kare sınırı sürücüde kalıyordu, artık kalkıyor.",
+   "Yarıda kalan bir kurulumdan sonra eski mod geri geliyor, ama sürücüdeki kare sınırı gelmiyordu. Artık o da geliyor.",
+   "Oyun içinden kapattığın kare üretimi, menüyü KareKat'tan MFG-Unlocker'a ya da tersine çevirince açılmıyor.",
+   "Virüs taraması bir dosyayı o an tutuyorsa sağlam mod \"eksik ya da bozuk\" sayılmıyor."
   ]
  }
 }

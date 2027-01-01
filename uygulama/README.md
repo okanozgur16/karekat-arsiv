@@ -12,6 +12,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.3 (NVIDIA)
+
+* SM86'da üst çarpanı değiştirince ham kare sınırı eski çarpana göre kalıyordu. 2x'ten 4x'e geçince oyun seçtiğin sınırın yarısına inebiliyordu.
+* MFG-Unlocker'da "Oyundan seçilsin" açıkken güncelleme, onarım ya da ayar değişikliği ham kare sınırını yanlış çarpanla hesaplayabiliyordu, düzeltildi.
+* SM86'dan "Yalnızca DLSS 5"e geçince eski kare sınırı sürücüde kalıyordu, artık kalkıyor.
+* Yarıda kalan bir kurulumdan sonra eski mod geri geliyor, ama sürücüdeki kare sınırı gelmiyordu. Artık o da geliyor.
+* Oyun içinden kapattığın kare üretimi, menüyü KareKat'tan MFG-Unlocker'a ya da tersine çevirince açılmıyor.
+* Virüs taraması bir dosyayı o an tutuyorsa sağlam mod "eksik ya da bozuk" sayılmıyor.
+
 ### 4.35.2 (NVIDIA)
 
 * Sürücüye yazılan ham kare sınırı, oyunun EXE'si değişmişse mod kaldırıldıktan sonra da kalabiliyordu. Artık yazıldığı yerden kaldırılıyor.

@@ -12,6 +12,14 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.7 (NVIDIA)
+
+* Her oyunun Genel sayfasında "Tam ekran pencereli" düğmesi var. Açınca oyunun çerçevesi ve başlık çubuğu kalkar, oyun ekranı tam kaplar. Mod kurulu olmasa da çalışır, KareKat'ın açık kalması yeterli.
+* Mafia 1 ve 2 gibi DirectX 11 oyunlarında OptiScaler kuruluyken bu kendiliğinden açıktır. İstersen oyunun sayfasından kapatabilirsin.
+* OptiScaler'da tam ekran yerine kenarlıksız pencere kullanma düzeltmesi artık FSR modelinde de çalışıyor.
+* Oyunun kendi ayarı tam ekran ya da pencereli olabilir, değiştirmen gerekmez. Tam ekran açılan oyunu KareKat birkaç saniye içinde çerçevesize geçirir.
+* FSR modelinde oyun içinden kapatılan kare üretimi, mod onarılınca ya da yenilenince kendiliğinden açılıyordu. Düzeldi.
+
 ### 4.35.6 (NVIDIA)
 
 * Uzun takılmanın kayıtlara göre sebebi: DLSS 5 oyun yüklenirken ilk kez açılıyor ve oyunu bir kez 3-4 saniye durduruyor. Takılma kaydı artık bunu adıyla yazıyor, "sebep belli değil" demiyor.
@@ -450,6 +458,6 @@ Ham kare sınırı seçilen oyunlarda kurulan kopyada dört yer daha değişir: 
 
 DLSS'i olmayan oyunlara konan kopyada bir çağrı daha değişir: OptiScaler'ın eklenti DLSS'i, iç gövde yerine dışa açık `NVSDK_NGX_D3D12_EvaluateFeature` girişinden çalışır. Böylece MFG-Unlocker çağrıyı görür ve DLSS 5 bu oyunlarda da başlar.
 
-NVIDIA kartta bu kopyalarda bir karşılaştırma yedi yerde değişir: `FGHooks::UseBorderless`, OptiScaler'ın kendi `[XeFG] ForceBorderless` ayarı açıkken tam ekranı kenarlıksız pencereyle açma işini yalnızca Intel'in modelinde değil, NVIDIA'nınkinde de yapar. Aynı koşul görüntüyü açan altı yerde de (`DxgiFactoryHooks`, `DxgiFactoryWrappedCalls`) NVIDIA'nın modelini kapsar. DirectX 11 oyunlarında tam ekrana geçince görüntünün siyah kalmaması içindir.
+NVIDIA kartta bu kopyalarda bir karşılaştırma yedi yerde değişir: `FGHooks::UseBorderless`, OptiScaler'ın kendi `[XeFG] ForceBorderless` ayarı açıkken tam ekranı kenarlıksız pencereyle açma işini yalnızca Intel'in modelinde değil, NVIDIA'nınkinde ve FSR'da da yapar. Aynı koşul görüntüyü açan altı yerde de (`DxgiFactoryHooks`, `DxgiFactoryWrappedCalls`) bu modelleri kapsar. DirectX 11 oyunlarında tam ekrana geçince görüntünün siyah kalmaması ve oyunun sayfasındaki "Tam ekran pencereli" seçeneği içindir. AMD kartta yalnızca bu seçenek açılınca yapılır.
 
 Oyun içi KareKat menüsü ayrı bir eklentidir (`KareKat.asi`), OptiScaler'ın eklenti arayüzünü (`optiscaler_plugin.h`, MIT) kullanır. Kaynağı `uygulama/menu/Menu.cpp`. Çarpanı, kare sınırını ve DLSS modelini OptiScaler'ın bellekteki ayarlarından değiştirir. Derlemek için: `zig c++ -target x86_64-windows-gnu -O2 -s -shared -fno-exceptions -fno-rtti -o KareKat.asi Menu.cpp`

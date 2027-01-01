@@ -11,17 +11,17 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35.6",
+  "surum": "4.35.7",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.6.exe",
-  "boyut": 2400256,
-  "sha256": "0dc07cdee9ac39cfbcd30ad80efafcfdd33f66baa5a1d2218f8de41ffd14cee1",
+  "dosya": "KareKatKurulum-4.35.7.exe",
+  "boyut": 2413056,
+  "sha256": "774ca03cb665b619a244a48aaffd8376c8bc2a59595fefb1ed95a72a09cd1c1b",
   "yenilikler": [
-   "Uzun takılmanın kayıtlara göre sebebi: DLSS 5 oyun yüklenirken ilk kez açılıyor ve oyunu bir kez 3-4 saniye durduruyor. Takılma kaydı artık bunu adıyla yazıyor, \"sebep belli değil\" demiyor.",
-   "DLSS 5'in ya da kare üretiminin oyun içinde yeniden kurulması yüzünden olan takılmalar da kayıtta ayrı yazılıyor.",
-   "MFG-Unlocker'da Intel'in modeliyle panelden kapatılan kare üretimi, başka bir ayar değişince kendiliğinden açılıyordu. Ham kare sınırı da kapalıyken eski çarpana göre kalıyordu. Düzeldi.",
-   "SM86'da panelden seçilen ham kare sınırı için \"Uygulandı\" yazıyordu. Sınır oyun yeniden açılınca geçerli olur, artık öyle yazıyor.",
-   "\"Sorun bildir\" ile giden kayıtta kare üretiminin oyuna neden bağlanamadığını gösteren satırlar artık kesilmiyor."
+   "Her oyunun Genel sayfasında \"Tam ekran pencereli\" düğmesi var. Açınca oyunun çerçevesi ve başlık çubuğu kalkar, oyun ekranı tam kaplar. Mod kurulu olmasa da çalışır, KareKat'ın açık kalması yeterli.",
+   "Mafia 1 ve 2 gibi DirectX 11 oyunlarında OptiScaler kuruluyken bu kendiliğinden açıktır. İstersen oyunun sayfasından kapatabilirsin.",
+   "OptiScaler'da tam ekran yerine kenarlıksız pencere kullanma düzeltmesi artık FSR modelinde de çalışıyor.",
+   "Oyunun kendi ayarı tam ekran ya da pencereli olabilir, değiştirmen gerekmez. Tam ekran açılan oyunu KareKat birkaç saniye içinde çerçevesize geçirir.",
+   "FSR modelinde oyun içinden kapatılan kare üretimi, mod onarılınca ya da yenilenince kendiliğinden açılıyordu. Düzeldi."
   ]
  }
 }

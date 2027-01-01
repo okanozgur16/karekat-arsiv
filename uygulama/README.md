@@ -12,6 +12,15 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.34 (NVIDIA)
+
+* Takılma kaydı: oyunu simge durumuna alıp dönünce arkada geçen süre artık donma sayılmaz.
+* SM86, OptiScaler'ın içindeyken: panelden ham sınırı, sonra çarpanı değiştirince ham sınır eski haline dönüyordu, düzeltildi. Oyunlarda henüz denenmedi.
+* Panel ile oyun içi menüye aynı tuş verilemiyor. Aynı olunca tam ekranda menünün açılması bozulabiliyordu.
+* Vulkan oyunlarında mod kurulurken, o oyunda çalıştığı bilinen yükleyici öne alınıyor.
+* Paneli bir oyunda kapatınca oyunun içindeki fps yazısı da kapanıyor.
+* Ekran kartının belleği doluyken çıkan uyarı artık her düğme için ayrı soruluyor.
+
 ### 4.33 (NVIDIA)
 
 * Takılma kaydı: oyun takılınca saati, süresi, o anki ayarlar ve olası sebep bilgisayarında saklanır. Yalnızca "Sorun bildir" ile gönderirsen gider.

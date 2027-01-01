@@ -1,5 +1,11 @@
 [
  {
+  "surum": "4.34",
+  "boyut": 2365952,
+  "sha256": "d4d39e63b5045b990aa9b4c36a01a04fa4621bb9fb6f8e283ba02cd659b32fdd",
+  "kart": "NVIDIA"
+ },
+ {
   "surum": "4.33",
   "boyut": 2363904,
   "sha256": "8f6d3d3593c085c42d02c0da9b778f901b8092fcd8621c84ccbb1ff77477f3b5",

@@ -12,6 +12,14 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.6 (NVIDIA)
+
+* Uzun takılmanın kayıtlara göre sebebi: DLSS 5 oyun yüklenirken ilk kez açılıyor ve oyunu bir kez 3-4 saniye durduruyor. Takılma kaydı artık bunu adıyla yazıyor, "sebep belli değil" demiyor.
+* DLSS 5'in ya da kare üretiminin oyun içinde yeniden kurulması yüzünden olan takılmalar da kayıtta ayrı yazılıyor.
+* MFG-Unlocker'da Intel'in modeliyle panelden kapatılan kare üretimi, başka bir ayar değişince kendiliğinden açılıyordu. Ham kare sınırı da kapalıyken eski çarpana göre kalıyordu. Düzeldi.
+* SM86'da panelden seçilen ham kare sınırı için "Uygulandı" yazıyordu. Sınır oyun yeniden açılınca geçerli olur, artık öyle yazıyor.
+* "Sorun bildir" ile giden kayıtta kare üretiminin oyuna neden bağlanamadığını gösteren satırlar artık kesilmiyor.
+
 ### 4.35.5 (NVIDIA)
 
 * Red Dead Redemption 2 artık kendiliğinden DirectX 12'ye alınmıyor. OptiScaler Vulkan'da çalışmadığı için KareKat uyarır, "DirectX 12 yap" düğmesine basıp basmamak sana kalır.

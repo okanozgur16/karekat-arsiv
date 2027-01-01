@@ -11,16 +11,17 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35.5",
+  "surum": "4.35.6",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.5.exe",
-  "boyut": 2396672,
-  "sha256": "32c70a69b12df18889e9310ab6c46270d12ef76cb565fe1854d9cc2986d62cae",
+  "dosya": "KareKatKurulum-4.35.6.exe",
+  "boyut": 2400256,
+  "sha256": "0dc07cdee9ac39cfbcd30ad80efafcfdd33f66baa5a1d2218f8de41ffd14cee1",
   "yenilikler": [
-   "Red Dead Redemption 2 artık kendiliğinden DirectX 12'ye alınmıyor. OptiScaler Vulkan'da çalışmadığı için KareKat uyarır, \"DirectX 12 yap\" düğmesine basıp basmamak sana kalır.",
-   "DirectX 12'deki Red Dead Redemption 2'de \"Vulkan'a döndür\" düğmesi OptiScaler kuruluyken de görünüyor.",
-   "Siyah ekran düzeltmesi, görüntüsünü baştan tam ekran açan DirectX 11 oyunlarında eksik kalıyordu. Artık onlarda da kenarlıksız pencere kullanılıyor.",
-   "Takılma kaydı uzun donmaları da 3-4 saniye gösteriyordu. Artık donmanın gerçekte ne kadar sürdüğünü yazıyor."
+   "Uzun takılmanın kayıtlara göre sebebi: DLSS 5 oyun yüklenirken ilk kez açılıyor ve oyunu bir kez 3-4 saniye durduruyor. Takılma kaydı artık bunu adıyla yazıyor, \"sebep belli değil\" demiyor.",
+   "DLSS 5'in ya da kare üretiminin oyun içinde yeniden kurulması yüzünden olan takılmalar da kayıtta ayrı yazılıyor.",
+   "MFG-Unlocker'da Intel'in modeliyle panelden kapatılan kare üretimi, başka bir ayar değişince kendiliğinden açılıyordu. Ham kare sınırı da kapalıyken eski çarpana göre kalıyordu. Düzeldi.",
+   "SM86'da panelden seçilen ham kare sınırı için \"Uygulandı\" yazıyordu. Sınır oyun yeniden açılınca geçerli olur, artık öyle yazıyor.",
+   "\"Sorun bildir\" ile giden kayıtta kare üretiminin oyuna neden bağlanamadığını gösteren satırlar artık kesilmiyor."
   ]
  }
 }

@@ -11,18 +11,17 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35.3",
+  "surum": "4.35.4",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.3.exe",
-  "boyut": 2389504,
-  "sha256": "bb5ddc534509222e909c5289b2509b035171cab30f81617ee71be4e32e34f945",
+  "dosya": "KareKatKurulum-4.35.4.exe",
+  "boyut": 2395648,
+  "sha256": "eb54418e3685d67ed330b3fd915bb1dc239a62dd3dc179f97622268084b52628",
   "yenilikler": [
-   "SM86'da üst çarpanı değiştirince ham kare sınırı eski çarpana göre kalıyordu. 2x'ten 4x'e geçince oyun seçtiğin sınırın yarısına inebiliyordu.",
-   "MFG-Unlocker'da \"Oyundan seçilsin\" açıkken güncelleme, onarım ya da ayar değişikliği ham kare sınırını yanlış çarpanla hesaplayabiliyordu, düzeltildi.",
-   "SM86'dan \"Yalnızca DLSS 5\"e geçince eski kare sınırı sürücüde kalıyordu, artık kalkıyor.",
-   "Yarıda kalan bir kurulumdan sonra eski mod geri geliyor, ama sürücüdeki kare sınırı gelmiyordu. Artık o da geliyor.",
-   "Oyun içinden kapattığın kare üretimi, menüyü KareKat'tan MFG-Unlocker'a ya da tersine çevirince açılmıyor.",
-   "Virüs taraması bir dosyayı o an tutuyorsa sağlam mod \"eksik ya da bozuk\" sayılmıyor."
+   "Mafia: Definitive Edition gibi DirectX 11 oyunlarında OptiScaler ile tam ekrana geçince görüntü siyah kalıp donabiliyordu. Artık tam ekran yerine kenarlıksız pencere kullanılıyor.",
+   "Red Dead Redemption 2 Vulkan'dayken OptiScaler ile açılırken kapanıyordu. KareKat oyunu DirectX 12'ye alıyor, \"Vulkan'a döndür\" düğmesi OptiScaler kuruluyken çıkmıyor.",
+   "Siyah ekranda donan ya da açılırken kapanan oyuna \"çalıştı\" yazılmıyor. Ne olduğu ve ne yapılacağı yazıyor.",
+   "MFG-Unlocker ile çöken oyuna \"bir kayda gir\" yazılmıyor, oyunun çöktüğü söyleniyor.",
+   "Takılma kaydı, modun kendi dosyasını yenilemesini \"ayar değişti\" sanıp takılmaya yanlış sebep yazabiliyordu, düzeltildi."
   ]
  }
 }

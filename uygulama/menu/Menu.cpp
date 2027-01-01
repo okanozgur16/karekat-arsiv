@@ -214,7 +214,21 @@ static void KeepLogs()
 // Sonuç bellekte paylaşılır: göstergeyi KareKat çizer, "Sadece FPS / FPS ve diğerleri" seçimi iki yönlü geçer.
 struct BoardMem { uint32_t magic, raw, shown, at, app, appAt, ask, fine, need;      // kareler binde bir; app ve ask: 0 yok, 1 kapalı, 2 sadece fps, 3 hepsi
     uint32_t hits, move, ver, calm, spare[3]; struct { uint32_t at, ms, usual; } hit[16]; };      // takılma kaydı: kaç takılma oldu, son ham karenin anı, sürüm, ham kare (gösterge kapalıyken de), son 16 takılma (süreler binde bir ms)
-static volatile BoardMem* board; static uint8_t** stPtr; static int offRaw = -1, offOut = -1;
+static volatile BoardMem* board; static uint8_t** stPtr; static int offRaw = -1, offOut = -1, offCnt = -1, offAsk = -1;
+// offCnt: OptiScaler ekrana her kare çıkardığında bir artırdığı sayı. Süreyi yazdığı işlevde, süreden hemen sonra artar; aynı sayıyı başta günlüğüne de verir ("lea rax, [durum + yer]").
+static void FindCount(size_t i)
+{
+    auto b = img.text; int got = -1;
+    for (size_t k = i; k < i + 0xA00 && k + 7 < img.size; k++) { if (b[k] != 0x48 || b[k + 1] != 0xFF || (b[k + 2] & 0xF8) != 0x80 || b[k + 2] == 0x84) continue; int d = I32(b + k + 3); if (d < 0x100 || d > 0x4000 || d & 7) continue; if (got > 0 && got != d) return; got = d; }
+    if (got < 0) return; for (size_t k = i > 0x200 ? i - 0x200 : 0; k < i; k++) if ((b[k] & 0xFB) == 0x48 && b[k + 1] == 0x8D && (b[k + 2] & 0xC0) == 0x80 && I32(b + k + 3) == got) { offCnt = got; return; }
+}
+// offAsk: oyun DLSS Kare Üretimi'ni istiyor mu (1 bayt), ardından kaç kare istediği. Oyunun isteğini karşılayan işlev ikisini art arda karşılaştırır. Yalnızca OptiScaler'ın kendi yolunda (FGInput=dlssg) yazılır.
+static void FindAsk()
+{
+    auto b = img.text; int got = -1; if (!b) return;
+    for (size_t i = 0; i + 24 < img.size; i++) if (b[i] == 0x40 && b[i + 1] == 0x3A && (b[i + 2] & 0xC0) == 0x80 && b[i + 7] == 0x75 && b[i + 9] == 0x3B && (b[i + 10] & 0xC0) == 0x80 && b[i + 15] == 0x0F && b[i + 16] == 0x84) { int d = I32(b + i + 3); if (I32(b + i + 11) != d + 4 || d < 0x100 || d > 0x4000) continue; if (got > 0) return; got = d; }
+    offAsk = got;
+}
 static bool FindTimes()
 {
     auto b = img.text; int n = 0; if (!b) return false;
@@ -227,10 +241,13 @@ static bool FindTimes()
             if (b[k] == 0x48 && b[k + 1] == 0x8B && b[k + 2] == 0x05 && b[k + 7] == 0x48 && b[k + 8] == 0x85 && b[k + 9] == 0xC0) { auto q = b + k + 7 + I32(b + k + 3); if (!p) p = q; if (q != p) break; same++; k += 9; }
             else if (b[k] == 0xF2 && b[k + 1] == 0x0F && b[k + 2] == 0x11 && b[k + 3] == b[i + 3] && I32(b + k + 4) == d - 8) end = true;
         }
-        if (end && same >= 2 && In(p, 8)) { if (++n > 1) return false; stPtr = (uint8_t**)p; offOut = d; offRaw = d - 8; }
+        if (end && same >= 2 && In(p, 8)) { if (++n > 1) { offCnt = -1; return false; } stPtr = (uint8_t**)p; offOut = d; offRaw = d - 8; FindCount(i); }
     }
-    if (n != 1) { stPtr = 0; offRaw = offOut = -1; } return n == 1;
+    if (n != 1) { stPtr = 0; offRaw = offOut = offCnt = -1; } else FindAsk(); return n == 1;
 }
+static uint64_t Made() { if (offCnt < 0) return 0; auto s = *(uint8_t* volatile*)stPtr; uint64_t v = 0; if (s) memcpy(&v, s + offCnt, 8); return v; }
+// Oyun kare üretimini istiyor mu: 1 evet, 0 hayır, -1 bilinmiyor
+static int Asked() { if (offAsk < 0 || !stPtr || !fgIn || thru) return -1; auto s = *(uint8_t* volatile*)stPtr; return !s || s[offAsk] > 1 ? -1 : s[offAsk]; }
 static double Ms(int o) { auto s = *(uint8_t* volatile*)stPtr; if (!s) return 0; double v; memcpy(&v, s + o, 8); return v > 0.2 && v < 2000 ? v : 0; }
 // Her kare bu süreyi yeniden yazar: gösterge ya da panel açıkken milisaniyede bir bakılıp değişmeler sayılır.
 // Gösterge kapalıyken dört milisaniyede bir yalnızca ham kareye bakılır (takılma kaydı). KareKat açık değilse hiç bakılmaz.
@@ -254,28 +271,44 @@ struct Hitch
     }
 };
 static Hitch slow;
-// Oyunun kendi kare üretiminde OptiScaler yalnızca ekrana çıkan kareyi görür: ham kare, MFG-Unlocker'ın saydığı çarpana bölünür.
-static void Post(double sec)
+// bound: kare üretimi oyunun ekranına bağlandı mı, 1 evet, 0 hayır, -1 bilinmiyor. OptiScaler ham kareyi, oyun karelerini onun kare üreten ekranından gösterdiğinde yazar.
+// O ekran açılmış ama oyun başka birinden gösteriyorsa hiç yazmaz: kare üretilmez, ham kare sınırı da tutmaz (Black Flag, 1 Ocak 2027). Oyun yeniden açılınca düzelir.
+static volatile int bound = -1;
+// Ekrandaki kare. Üretilen kareler arka arkaya, 1 ms'den kısa aralıkla çıkar; sürenin değişmesini saymak bir kısmını kaçırır (KCD2: 5x'te 160 yerine 110, 3x sanılıyordu).
+// Bu yüzden OptiScaler'ın kendi kare sayısı (sure, saniyedeki artış) geçerlidir. O bulunamazsa: kare üretiliyorsa çarpan MFG-Unlocker'ın saydığı, o da yoksa seçilendir.
+// Oyunun kendi kare üretiminde (thru) OptiScaler yalnızca ekrana çıkan kareyi görür: ham kare, çarpana bölünerek bulunur.
+static void Post(double sec, double sure = 0)
 {
-    double r = ctRaw.Take(sec), o = ctOut.Take(sec); if (o < r) o = r; if (r <= 0) r = o;
-    if (runs && runN > 1 && o < r * 1.2) { if (thru) r = o / runN; else o = r * runN; }
-    // Üretilen kareler birbirine 1 ms'den yakın çıkarsa biri gözden kaçar (KCD2: 4x'te 160 yerine 120). Seçili çarpanın çoğu sayıldıysa tamamı çıkmıştır.
-    else { int m = runs && runN > 1 ? runN : live && fgOut != 1 ? Mode() : 0; if (m >= 2 && m <= 6 && o < r * m && o > r * m * 0.7) o = r * m; }
+    double r = ctRaw.Take(sec), o = ctOut.Take(sec); if (o < r) o = r; bool none = r <= 0; if (none) r = o;      // none: ham kare hiç yazılmadı, kare üretimi yok
+    bool made = runs && runN > 1; int m = made ? runN > 6 ? 6 : runN : Mode(); if (!made && fgOut == 1 && m >= 2) m = 2; bool good = sure > 0 && sure > o * 0.95 - 2;
+    if (thru) { if (good) o = sure; if (m >= 2 && (made || !control)) r = o / m; else r = o; }
+    else
+    {
+        // DirectX 11 oyunlarında OptiScaler aynı kareyi iki kez sayabilir: üretim olduğuna dair başka iz yoksa fazlası yok sayılır.
+        bool twice = good && !made && o < r * 1.2 && sure > r * 1.2 && (control || m == 0);
+        if (good && !twice) o = sure; else if (!made && m >= 2 && o >= r * 1.25 && o < r * m) o = r * m;
+        if (made && (!good || o < r * 1.2) && o < r * m) o = r * m; else if (none && !made) r = o;
+    }
     if (board) { board->raw = (uint32_t)(r * 1000); board->shown = (uint32_t)(o * 1000); board->fine = stPtr != 0; board->at = GetTickCount(); }
 }
 static DWORD WINAPI Watch(void*)
 {
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL); HANDLE t = CreateWaitableTimerExW(0, 0, 2, TIMER_ALL_ACCESS);      // 2: ince aralıklı saat (Windows 10 1803); yoksa Sleep
+    // blind: ham kare hiç yazılmıyor (bound 0), yalnızca ekrandaki yazılıyor. Kare üretilmediği için ikisi aynıdır, takılma kaydı ekrandakine bakar.
+    bool blind = false; Count back = {}; int lost = 0;
     for (;;)
     {
-        if (!Near()) { slow.Reset(); while (!Near()) Sleep(250); board->move = GetTickCount(); } bool full = Wanted(); ctRaw.See(Ms(offRaw)); ctOut.See(Ms(offOut)); ctRaw.n = ctOut.n = 0; double from = Clock(), now;
+        if (!Near()) { slow.Reset(); while (!Near()) Sleep(250); board->move = GetTickCount(); } bool full = Wanted(); ctRaw.See(Ms(blind ? offOut : offRaw)); back.See(Ms(offRaw)); back.n = 0; double out0 = Ms(offOut); ctOut.See(Ms(offOut)); ctRaw.n = ctOut.n = 0; uint64_t had = Made(); double from = Clock(), now;
         do
         {
             LARGE_INTEGER d; d.QuadPart = full ? -10000 : -40000; if (!t || !SetWaitableTimer(t, &d, 0, 0, 0, FALSE) || WaitForSingleObject(t, 100) == WAIT_FAILED) Sleep(full ? 1 : 4);
-            double v = Ms(offRaw); int was = ctRaw.n; ctRaw.See(v); now = Clock(); if (ctRaw.n != was) board->move = GetTickCount(); slow.See(v, now); if (full) ctOut.See(Ms(offOut));
+            double v = Ms(blind ? offOut : offRaw); if (blind) back.See(Ms(offRaw)); int was = ctRaw.n; ctRaw.See(v); now = Clock(); if (ctRaw.n != was) board->move = GetTickCount(); slow.See(v, now); if (full) ctOut.See(Ms(offOut));
         } while (now - from < 1);
-        double sec = now - from, r = ctRaw.n / sec; if (thru && runs && runN > 1) r /= runN; else if (thru && !control && Mode() >= 2) r /= Mode();      // SM86 sayı vermez, seçili çarpan geçerli
-        board->calm = (uint32_t)(r * 1000); if (full) Post(sec);
+        uint64_t have = Made(); double sec = now - from, r = ctRaw.n / sec, sure = offCnt > 0 && have > had && have - had < 5000 ? (have - had) / sec : 0; if (thru && sure > r) r = sure; if (thru && runs && runN > 1) r /= runN; else if (thru && !control && Mode() >= 2) r /= Mode();      // SM86 sayı vermez, seçili çarpan geçerli
+        if (blind && !thru && sure > r && sure < r * 1.3) { r = sure; ctRaw.n = (int)(sure * sec + 0.5); }      // eşit süren iki kare tek değişme görünür, kesin sayı varsa o geçerli
+        bool dark = blind ? back.n < 3 : ctRaw.n == 0 && Ms(offOut) != out0; if (dark != blind) { blind = dark; slow.Reset(); }
+        if (!fgOut || thru) bound = -1; else if (!blind && ctRaw.n > 2) { bound = 1; lost = 0; } else if (blind && ctRaw.n > 2 && ++lost >= 5) bound = 0;
+        board->calm = (uint32_t)(r * 1000); if (full) Post(sec, sure);
     }
 }
 static void OpenBoard()
@@ -296,6 +329,8 @@ static void Draw(void*)
         const char* it[8]; int val[8], n = 0; it[n] = "Kapalı"; val[n++] = 0; if (fgIn) { it[n] = "Oyunun kendi ayarı"; val[n++] = -1; } it[n] = "2x"; val[n++] = 2; if (fgOut != 1) { static const char* x[] = { "3x", "4x", "5x", "6x" }; for (int i = 0; i < 4; i++) { it[n] = x[i]; val[n++] = i + 3; } }
         int now = Mode(), at = -1; for (int i = 0; i < n; i++) if (val[i] == now) at = i; if (api->Combo("Çarpan", &at, it, n, 0)) SetMode(val[at]); api->ItemTooltip(thru ? "Oyunun grafik ayarlarında DLSS Kare Üretimi açık olmalı." : "Oyun son seçtiğin çarpanla açılır.");
         if (thru && now != 0) { if (!control) api->TextDisabled("Oyunun grafik ayarlarında DLSS Kare Üretimi açık olmalı."); else if (runs) { snprintf(s, sizeof s, "Çalışıyor, %dx", runN > 6 ? 6 : runN); api->TextColored(0.42f, 0.8f, 0.37f, 1, s); } else api->TextColored(1, 0.78f, 0.25f, 1, "Oyunun grafik ayarlarından DLSS Kare Üretimi'ni aç. Açıksa oyunda birkaç saniye bekle."); }
+        else if (now != 0 && bound == 0) api->TextColored(1, 0.78f, 0.25f, 1, "Kare üretimi bu açılışta oyuna bağlanamadı. Oyunu kapatıp yeniden aç.");
+        else if (now != 0 && fgIn && !runs && Asked() == 0) api->TextColored(1, 0.78f, 0.25f, 1, "Kare üretilmiyor: oyunun kendi DLSS Kare Üretimi ayarı kapalı. Oyunun grafik ayarlarından aç.");
         if (fgOut == 2 && control) { static const char* m[] = { "A (kaliteli)", "B", "C (hızlı)", "NVIDIA App'teki" }; static const int v[] = { 1, 2, 3, 0 }; int k = -1; for (int i = 0; i < 4; i++) if (v[i] == fgModel) k = i; if (api->Combo("Kare üretimi modeli", &k, m, 4, 0)) { char q[8]; snprintf(q, 8, "%d", v[k]); Put("dlssgPreset", q); Read(true); if (!liveModel) later = 1; } api->ItemTooltip("A: daha temiz görüntü. B: yazı ve harita daha net. C: daha çok kare. Oyun açıkken değişir."); }
     }
     if (fgOut)
@@ -350,9 +385,26 @@ static void Draw(void*)
 static int Corner() { return offShow > 0 ? (offShow + 6 + 3) & ~3 : -1; }
 static bool CanShow() { if (!Cfg() || offShow <= 0) return false; auto c = Cfg(); int p = Corner(); return c[offShow] <= 1 && c[offShow + 1] <= 1 && c[offShow + 2] <= 1 && I32(c + p + 8) == 0 && I32(c + p + 24 + 8) == 5; }
 static int Shown() { if (!CanShow()) return -1; if (!GetB(offShow)) return 0; int p = GetI(Corner()); return p >= 0 && p <= 3 ? p + 1 : 1; }
-static void SetShown(int n)      // 0 kapalı, 1..4 köşe, 11..14 köşe ve yalnızca fps sayısı
+// Göstergenin yazı boyu: "FpsScale" okunduktan sonra yazıldığı alan ("mov byte [ayar + yer + 20], 0" ve "mov [ayar + yer], rax"). Tek yerde bulunmazsa boyuta dokunulmaz.
+static int offScale = -1;
+static void FindScale()
 {
-    if (!CanShow()) return; if (n > 0) { int only = n > 10, p = (n -= only * 10) - 1, type = !only; if (only || !Has(Corner() + 24, 4)) Set4(Corner() + 24, &type); Set4(Corner(), &p); wchar_t s[8]; swprintf(s, 8, L"%d", p); IniSet(L"Menu", L"FpsOverlayPos", s); swprintf(s, 8, L"%d", GetI(Corner() + 24)); IniSet(L"Menu", L"FpsOverlayType", s); }
+    auto b = img.text; int got = -1; if (!b || offShow <= 0) return;
+    for (size_t i = 0; i + 0x140 < img.size; i++)
+    {
+        if (b[i] != 0x48 || b[i + 1] != 0x8D || b[i + 2] != 0x15 || !Text(b + i + 7 + I32(b + i + 3), "FpsScale")) continue;
+        for (size_t k = i + 7; k < i + 0x120; k++) { if (b[k] != 0xC6 || (b[k + 1] & 0xF8) != 0x80 || b[k + 6] != 0) continue; int d = I32(b + k + 2) - 20; bool put = false; for (size_t q = k; q < k + 0x40; q++) if (b[q] == 0x48 && b[q + 1] == 0x89 && (b[q + 2] & 0xF8) == 0x80 && I32(b + q + 3) == d) put = true; if (!put) break; if (got > 0 && got != d) return; got = d; break; }
+    }
+    if (got > Corner() + 24 && got < Corner() + 0x400 && !(got & 3)) offScale = got;
+}
+static void SetScale(int n)      // yüzde; 100: OptiScaler'ın kendi boyu
+{
+    if (!CanShow() || offScale < 0) return; auto c = Cfg() + offScale; if (c[4] > 1 || (c[4] && !(GetF(offScale) >= 0.4f && GetF(offScale) <= 3.1f))) return;
+    if (n == 100) { c[20] = 0; c[4] = 0; IniSet(L"Menu", L"FpsScale", L"auto"); return; } float f = n / 100.0f; Set4(offScale, &f); wchar_t s[8]; swprintf(s, 8, L"%d.%02d", n / 100, n % 100); IniSet(L"Menu", L"FpsScale", s);
+}
+static void SetShown(int n)      // 0 kapalı, 1..4 köşe ve ayrıntılar, 11..14 köşe ve yalnızca fps sayısı
+{
+    if (!CanShow()) return; if (n > 0) { int only = n > 10, p = (n -= only * 10) - 1, type = only ? 0 : 2; if (only || !Has(Corner() + 24, 4) || GetI(Corner() + 24) == 0) Set4(Corner() + 24, &type); Set4(Corner(), &p); wchar_t s[8]; swprintf(s, 8, L"%d", p); IniSet(L"Menu", L"FpsOverlayPos", s); swprintf(s, 8, L"%d", GetI(Corner() + 24)); IniSet(L"Menu", L"FpsOverlayType", s); }
     SetB(offShow, n > 0); IniSet(L"Menu", L"ShowFps", n > 0 ? L"true" : L"false");
 }
 static void Write()      // bellektekiler dosyaya: oyun bir dahaki sefere de böyle açılsın
@@ -385,11 +437,11 @@ static void Listen()
         {
             char* c = Load(cmds[k], 4000); if (c && DeleteFileW(cmds[k]))
             {
-                got = true; aside = true; for (char* p = strtok(c, "\r\n"); p; p = strtok(0, "\r\n")) { char* e = strchr(p, '='); if (!e) continue; *e = 0; int v = atoi(e + 1); if (!strcmp(p, "mode") && v >= -1 && v <= 6 && v != 1) SetMode(v); else if (!strcmp(p, "limit") && v >= 0 && v <= 1000) SetLimit(v); else if (!strcmp(p, "preset") && v >= 0 && v <= 26) SetPreset(v); else if (!strcmp(p, "fps") && (v >= 0 && v <= 4 || v >= 11 && v <= 14)) SetShown(v); } Write(); aside = false;
+                got = true; aside = true; for (char* p = strtok(c, "\r\n"); p; p = strtok(0, "\r\n")) { char* e = strchr(p, '='); if (!e) continue; *e = 0; int v = atoi(e + 1); if (!strcmp(p, "mode") && v >= -1 && v <= 6 && v != 1) SetMode(v); else if (!strcmp(p, "limit") && v >= 0 && v <= 1000) SetLimit(v); else if (!strcmp(p, "preset") && v >= 0 && v <= 26) SetPreset(v); else if (!strcmp(p, "fps") && (v >= 0 && v <= 4 || v >= 11 && v <= 14)) SetShown(v); else if (!strcmp(p, "fpsboy") && v >= 50 && v <= 300) SetScale(v); } Write(); aside = false;
             }
             free(c);
         }
-        if (!got && turn % 3) continue; Read(false); if (!got) Follow(); char s[400]; snprintf(s, sizeof s, "pid=%lu\nmode=%d\nlimit=%d\npreset=%d\nlive=%d\ncan=%d\nlater=%d\nfps=%d\nruns=%d\ntimes=%d\n", GetCurrentProcessId(), Mode(), Limit(), Preset(), live, raw != thru, later, Shown(), runs, runN);
+        if (!got && turn % 3) continue; Read(false); if (!got) Follow(); char s[400]; snprintf(s, sizeof s, "pid=%lu\nmode=%d\nlimit=%d\npreset=%d\nlive=%d\ncan=%d\nlater=%d\nfps=%d\nruns=%d\ntimes=%d\nasks=%d\nbound=%d\n", GetCurrentProcessId(), Mode(), Limit(), Preset(), live, raw != thru, later, Shown(), runs, runN, Asked(), bound);
         if (shut && !own) { own = true; *was = 0; }
         if (got || strcmp(s, was)) { strcpy(was, s); if (!Save(anss[own], s) && !own) { own = true; Save(anss[1], s); } }
     }
@@ -399,8 +451,8 @@ static int doors; static volatile LONG grown;      // Widen: kaç yerden bağlan
 static DWORD WINAPI Start(void*)
 {
     // OptiScaler yüklenirken menüye dokunulmaz. Sona kaydolan sayfa en alttadır, menü onunla açılır.
-    Sleep(1500); Locate(); FindTimes(); OpenBoard(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
-    char s[300]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d, tus=%d, fps=%d/%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved, offKey, offRaw, offOut); api->Log(self, OptiLog_Info, s); Listen(); return 0;
+    Sleep(1500); Locate(); FindTimes(); FindScale(); OpenBoard(); Boot(); bool ok = api->RegisterTab(self, "KareKat", "Çarpan, ham kare, model ve DLSS 5", &Draw, 0); if (ok && firstTab && *firstTab == 0) *firstTab = 0x7FFFFFFF;
+    char s[300]; snprintf(s, sizeof s, "KareKat menusu: kayit=%d, ayarlar=%d/%d/%d/%d/%d/%d, ham=%d, dogrudan=%d, gosterge=%d, ilk sayfa=%d, canli=%d, yigin=%d/%ld, kilitli=%d/%d, tus=%d, fps=%d/%d/%d, istek=%d, boy=%d", ok, offFg, offNv, offXe, offLim, offOver, offRatio, raw, thru, offShow, firstTab != 0, live, doors, grown, shut, moved, offKey, offRaw, offOut, offCnt, offAsk, offScale); api->Log(self, OptiLog_Info, s); Listen(); return 0;
 }
 extern "C" __declspec(dllexport) bool OptiPluginInit(const OptiPluginApi* a, OptiPlugin* p)
 {

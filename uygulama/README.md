@@ -12,6 +12,18 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35 (NVIDIA)
+
+* Fps göstergesi, kare üretimi açıkken ekrandaki kareyi eksik sayıyor ve çarpanı yanlış yazıyordu (5x seçiliyken 3x gibi). Artık OptiScaler'ın kendi kare sayısını okuyor.
+* Kare üretilmiyorsa nedeni yazıyor: oyunun kendi kare üretimi kapalı, oyun bekliyor ya da mod bu açılışta oyuna bağlanamadı. Bağlanamadıysa oyunu yeniden açman yeter. Oyunlarda henüz denenmedi.
+* Ham kare sınırı AMD kartlarda ve Intel'in kare üretimi modelinde çalışmıyordu, düzeltildi. Oyunlarda henüz denenmedi.
+* Gösterge "Oyunun içinde" seçiliyken "FPS ve diğerleri" ve yazı boyutu değişmiyordu, düzeltildi.
+* Takılma kaydı bazı oyunlarda boş kalıyordu, düzeltildi.
+* SM86: panelden seçtiğin model ve çarpan sınırı sonraki ayar değişikliğinde, onarımda ya da güncellemede eski haline dönüyordu, düzeltildi. B seçiliyken Normal görünmesi de düzeldi.
+* Silinen DLSS dosyası geri konurken oyunun kendi dosyasının yedeği silinebiliyordu. Artık duruyor.
+* Eski bir KareKat sürümüne geçip dönünce menü tuşu ve göstergenin yeri sıfırlanmıyor.
+* "Sorun bildir": uzun kayıtlarda asıl bilgi artık kesilmiyor.
+
 ### 4.34 (NVIDIA)
 
 * Takılma kaydı: oyunu simge durumuna alıp dönünce arkada geçen süre artık donma sayılmaz.

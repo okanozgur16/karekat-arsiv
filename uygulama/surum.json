@@ -11,18 +11,21 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.34",
+  "surum": "4.35",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.34.exe",
-  "boyut": 2365952,
-  "sha256": "d4d39e63b5045b990aa9b4c36a01a04fa4621bb9fb6f8e283ba02cd659b32fdd",
+  "dosya": "KareKatKurulum-4.35.exe",
+  "boyut": 2378752,
+  "sha256": "c5eccc14648dbdcde3dcee211bc4f80905feebd04d48657a7f9a88ff562828c9",
   "yenilikler": [
-   "Takılma kaydı: oyunu simge durumuna alıp dönünce arkada geçen süre artık donma sayılmaz.",
-   "SM86, OptiScaler'ın içindeyken: panelden ham sınırı, sonra çarpanı değiştirince ham sınır eski haline dönüyordu, düzeltildi. Oyunlarda henüz denenmedi.",
-   "Panel ile oyun içi menüye aynı tuş verilemiyor. Aynı olunca tam ekranda menünün açılması bozulabiliyordu.",
-   "Vulkan oyunlarında mod kurulurken, o oyunda çalıştığı bilinen yükleyici öne alınıyor.",
-   "Paneli bir oyunda kapatınca oyunun içindeki fps yazısı da kapanıyor.",
-   "Ekran kartının belleği doluyken çıkan uyarı artık her düğme için ayrı soruluyor."
+   "Fps göstergesi, kare üretimi açıkken ekrandaki kareyi eksik sayıyor ve çarpanı yanlış yazıyordu (5x seçiliyken 3x gibi). Artık OptiScaler'ın kendi kare sayısını okuyor.",
+   "Kare üretilmiyorsa nedeni yazıyor: oyunun kendi kare üretimi kapalı, oyun bekliyor ya da mod bu açılışta oyuna bağlanamadı. Bağlanamadıysa oyunu yeniden açman yeter. Oyunlarda henüz denenmedi.",
+   "Ham kare sınırı AMD kartlarda ve Intel'in kare üretimi modelinde çalışmıyordu, düzeltildi. Oyunlarda henüz denenmedi.",
+   "Gösterge \"Oyunun içinde\" seçiliyken \"FPS ve diğerleri\" ve yazı boyutu değişmiyordu, düzeltildi.",
+   "Takılma kaydı bazı oyunlarda boş kalıyordu, düzeltildi.",
+   "SM86: panelden seçtiğin model ve çarpan sınırı sonraki ayar değişikliğinde, onarımda ya da güncellemede eski haline dönüyordu, düzeltildi. B seçiliyken Normal görünmesi de düzeldi.",
+   "Silinen DLSS dosyası geri konurken oyunun kendi dosyasının yedeği silinebiliyordu. Artık duruyor.",
+   "Eski bir KareKat sürümüne geçip dönünce menü tuşu ve göstergenin yeri sıfırlanmıyor.",
+   "\"Sorun bildir\": uzun kayıtlarda asıl bilgi artık kesilmiyor."
   ]
  }
 }

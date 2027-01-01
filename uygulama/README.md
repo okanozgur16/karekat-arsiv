@@ -12,6 +12,13 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.5 (NVIDIA)
+
+* Red Dead Redemption 2 artık kendiliğinden DirectX 12'ye alınmıyor. OptiScaler Vulkan'da çalışmadığı için KareKat uyarır, "DirectX 12 yap" düğmesine basıp basmamak sana kalır.
+* DirectX 12'deki Red Dead Redemption 2'de "Vulkan'a döndür" düğmesi OptiScaler kuruluyken de görünüyor.
+* Siyah ekran düzeltmesi, görüntüsünü baştan tam ekran açan DirectX 11 oyunlarında eksik kalıyordu. Artık onlarda da kenarlıksız pencere kullanılıyor.
+* Takılma kaydı uzun donmaları da 3-4 saniye gösteriyordu. Artık donmanın gerçekte ne kadar sürdüğünü yazıyor.
+
 ### 4.35.4 (NVIDIA)
 
 * Mafia: Definitive Edition gibi DirectX 11 oyunlarında OptiScaler ile tam ekrana geçince görüntü siyah kalıp donabiliyordu. Artık tam ekran yerine kenarlıksız pencere kullanılıyor.
@@ -435,6 +442,6 @@ Ham kare sınırı seçilen oyunlarda kurulan kopyada dört yer daha değişir: 
 
 DLSS'i olmayan oyunlara konan kopyada bir çağrı daha değişir: OptiScaler'ın eklenti DLSS'i, iç gövde yerine dışa açık `NVSDK_NGX_D3D12_EvaluateFeature` girişinden çalışır. Böylece MFG-Unlocker çağrıyı görür ve DLSS 5 bu oyunlarda da başlar.
 
-NVIDIA kartta bu kopyalarda bir karşılaştırma daha değişir: `FGHooks::UseBorderless`, OptiScaler'ın kendi `[XeFG] ForceBorderless` ayarı açıkken tam ekranı kenarlıksız pencereyle açma işini yalnızca Intel'in modelinde değil, NVIDIA'nınkinde de yapar. DirectX 11 oyunlarında tam ekrana geçince görüntünün siyah kalmaması içindir.
+NVIDIA kartta bu kopyalarda bir karşılaştırma yedi yerde değişir: `FGHooks::UseBorderless`, OptiScaler'ın kendi `[XeFG] ForceBorderless` ayarı açıkken tam ekranı kenarlıksız pencereyle açma işini yalnızca Intel'in modelinde değil, NVIDIA'nınkinde de yapar. Aynı koşul görüntüyü açan altı yerde de (`DxgiFactoryHooks`, `DxgiFactoryWrappedCalls`) NVIDIA'nın modelini kapsar. DirectX 11 oyunlarında tam ekrana geçince görüntünün siyah kalmaması içindir.
 
 Oyun içi KareKat menüsü ayrı bir eklentidir (`KareKat.asi`), OptiScaler'ın eklenti arayüzünü (`optiscaler_plugin.h`, MIT) kullanır. Kaynağı `uygulama/menu/Menu.cpp`. Çarpanı, kare sınırını ve DLSS modelini OptiScaler'ın bellekteki ayarlarından değiştirir. Derlemek için: `zig c++ -target x86_64-windows-gnu -O2 -s -shared -fno-exceptions -fno-rtti -o KareKat.asi Menu.cpp`

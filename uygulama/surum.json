@@ -11,17 +11,16 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35.4",
+  "surum": "4.35.5",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.4.exe",
-  "boyut": 2395648,
-  "sha256": "eb54418e3685d67ed330b3fd915bb1dc239a62dd3dc179f97622268084b52628",
+  "dosya": "KareKatKurulum-4.35.5.exe",
+  "boyut": 2396672,
+  "sha256": "32c70a69b12df18889e9310ab6c46270d12ef76cb565fe1854d9cc2986d62cae",
   "yenilikler": [
-   "Mafia: Definitive Edition gibi DirectX 11 oyunlarında OptiScaler ile tam ekrana geçince görüntü siyah kalıp donabiliyordu. Artık tam ekran yerine kenarlıksız pencere kullanılıyor.",
-   "Red Dead Redemption 2 Vulkan'dayken OptiScaler ile açılırken kapanıyordu. KareKat oyunu DirectX 12'ye alıyor, \"Vulkan'a döndür\" düğmesi OptiScaler kuruluyken çıkmıyor.",
-   "Siyah ekranda donan ya da açılırken kapanan oyuna \"çalıştı\" yazılmıyor. Ne olduğu ve ne yapılacağı yazıyor.",
-   "MFG-Unlocker ile çöken oyuna \"bir kayda gir\" yazılmıyor, oyunun çöktüğü söyleniyor.",
-   "Takılma kaydı, modun kendi dosyasını yenilemesini \"ayar değişti\" sanıp takılmaya yanlış sebep yazabiliyordu, düzeltildi."
+   "Red Dead Redemption 2 artık kendiliğinden DirectX 12'ye alınmıyor. OptiScaler Vulkan'da çalışmadığı için KareKat uyarır, \"DirectX 12 yap\" düğmesine basıp basmamak sana kalır.",
+   "DirectX 12'deki Red Dead Redemption 2'de \"Vulkan'a döndür\" düğmesi OptiScaler kuruluyken de görünüyor.",
+   "Siyah ekran düzeltmesi, görüntüsünü baştan tam ekran açan DirectX 11 oyunlarında eksik kalıyordu. Artık onlarda da kenarlıksız pencere kullanılıyor.",
+   "Takılma kaydı uzun donmaları da 3-4 saniye gösteriyordu. Artık donmanın gerçekte ne kadar sürdüğünü yazıyor."
   ]
  }
 }

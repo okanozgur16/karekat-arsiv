@@ -12,6 +12,16 @@ Gerekenler: Windows 10 ya da 11, NVIDIA RTX ekran kartı, 580 ya da üstü sür�
 
 ## Neler değişti
 
+### 4.35.1 (NVIDIA)
+
+* Oyunun içindeki menüden ya da panelden kapattığın kare üretimi, KareKat'ta başka bir ayarı değiştirince, güncellemede ya da onarımda kendiliğinden açılıyordu. Artık kapalı kalıyor.
+* Bir oyunda mod değiştirince o oyun için seçtiğin model ve çarpan da yeni moda geçiyor.
+* Modun silinen dosyası, ardından bir ayar değişince unutuluyordu ve onarım istenmiyordu, düzeltildi. "Böyle kalsın" seçimi de artık unutulmuyor.
+* DLSS 5: dosya değiştirirken yenisi bozuksa eldeki dosya silinmiyor. Paneldeki "Geri al" bazı ayarları geri almıyordu, düzeltildi.
+* Intel modelinde panel, seçtiğin çarpan yerine eskisini gösterebiliyordu, düzeltildi.
+* Ban uyarısından mod kaldırınca, yenilenmiş kare üretimi dosyası oyunda kalıyordu. Artık oyunun kendi dosyası geri geliyor. Açık olan bir oyun ötekileri kaldırmayı durdurmuyor.
+* Oyun içi menüde çubuğu sürüklerken menü kapanırsa sayı takılı kalmıyor. Yarıda kesilen onarımdan sonra düğmeler kilitli kalmıyor.
+
 ### 4.35 (NVIDIA)
 
 * Fps göstergesi, kare üretimi açıkken ekrandaki kareyi eksik sayıyor ve çarpanı yanlış yazıyordu (5x seçiliyken 3x gibi). Artık OptiScaler'ın kendi kare sayısını okuyor.

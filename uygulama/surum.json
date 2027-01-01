@@ -11,21 +11,19 @@
  ],
  "bildir": "https://karekat-kayit.okan-counter.workers.dev/bildir",
  "nvidia": {
-  "surum": "4.35",
+  "surum": "4.35.1",
   "tarih": "2027-01-01",
-  "dosya": "KareKatKurulum-4.35.exe",
-  "boyut": 2378752,
-  "sha256": "c5eccc14648dbdcde3dcee211bc4f80905feebd04d48657a7f9a88ff562828c9",
+  "dosya": "KareKatKurulum-4.35.1.exe",
+  "boyut": 2383872,
+  "sha256": "44fe5302bc4191730431be8fd825e570b7629be085055f4e0ef92fcd1cf54b3b",
   "yenilikler": [
-   "Fps göstergesi, kare üretimi açıkken ekrandaki kareyi eksik sayıyor ve çarpanı yanlış yazıyordu (5x seçiliyken 3x gibi). Artık OptiScaler'ın kendi kare sayısını okuyor.",
-   "Kare üretilmiyorsa nedeni yazıyor: oyunun kendi kare üretimi kapalı, oyun bekliyor ya da mod bu açılışta oyuna bağlanamadı. Bağlanamadıysa oyunu yeniden açman yeter. Oyunlarda henüz denenmedi.",
-   "Ham kare sınırı AMD kartlarda ve Intel'in kare üretimi modelinde çalışmıyordu, düzeltildi. Oyunlarda henüz denenmedi.",
-   "Gösterge \"Oyunun içinde\" seçiliyken \"FPS ve diğerleri\" ve yazı boyutu değişmiyordu, düzeltildi.",
-   "Takılma kaydı bazı oyunlarda boş kalıyordu, düzeltildi.",
-   "SM86: panelden seçtiğin model ve çarpan sınırı sonraki ayar değişikliğinde, onarımda ya da güncellemede eski haline dönüyordu, düzeltildi. B seçiliyken Normal görünmesi de düzeldi.",
-   "Silinen DLSS dosyası geri konurken oyunun kendi dosyasının yedeği silinebiliyordu. Artık duruyor.",
-   "Eski bir KareKat sürümüne geçip dönünce menü tuşu ve göstergenin yeri sıfırlanmıyor.",
-   "\"Sorun bildir\": uzun kayıtlarda asıl bilgi artık kesilmiyor."
+   "Oyunun içindeki menüden ya da panelden kapattığın kare üretimi, KareKat'ta başka bir ayarı değiştirince, güncellemede ya da onarımda kendiliğinden açılıyordu. Artık kapalı kalıyor.",
+   "Bir oyunda mod değiştirince o oyun için seçtiğin model ve çarpan da yeni moda geçiyor.",
+   "Modun silinen dosyası, ardından bir ayar değişince unutuluyordu ve onarım istenmiyordu, düzeltildi. \"Böyle kalsın\" seçimi de artık unutulmuyor.",
+   "DLSS 5: dosya değiştirirken yenisi bozuksa eldeki dosya silinmiyor. Paneldeki \"Geri al\" bazı ayarları geri almıyordu, düzeltildi.",
+   "Intel modelinde panel, seçtiğin çarpan yerine eskisini gösterebiliyordu, düzeltildi.",
+   "Ban uyarısından mod kaldırınca, yenilenmiş kare üretimi dosyası oyunda kalıyordu. Artık oyunun kendi dosyası geri geliyor. Açık olan bir oyun ötekileri kaldırmayı durdurmuyor.",
+   "Oyun içi menüde çubuğu sürüklerken menü kapanırsa sayı takılı kalmıyor. Yarıda kesilen onarımdan sonra düğmeler kilitli kalmıyor."
   ]
  }
 }
